@@ -22,7 +22,7 @@ const hasHero = Boolean(hero?.lines?.some((line) => line.text));
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
 ---
 
-<BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode}>
+<BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode} filmGrain={slug === 'accueil'}>
   <main id="contenu" class="page">
     {
       hasHero && hero ? (

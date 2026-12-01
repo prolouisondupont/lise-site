@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { VisualEditing } from '@sanity/astro/visual-editing';
 import Nav, { type NavItem } from '../components/Nav.astro';
 import DisableDraftMode from '../components/DisableDraftMode.astro';
+import FilmGrain from '../components/FilmGrain.astro';
 
 interface Props {
   /** Valeurs déjà nettoyées du stega (jamais de stega dans <head>). */
@@ -11,10 +12,12 @@ interface Props {
   image?: string | undefined;
   noindex?: boolean;
   draftMode?: boolean;
+  /** Grain de film animé plein écran. */
+  filmGrain?: boolean;
   nav: NavItem[];
 }
 
-const { title, description, image, noindex = false, draftMode = false, nav } = Astro.props;
+const { title, description, image, noindex = false, draftMode = false, filmGrain = false, nav } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
@@ -56,6 +59,7 @@ const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.sit
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <Nav items={nav} />
     <slot />
+    {filmGrain && <FilmGrain />}
     <VisualEditing enabled={draftMode} />
     {draftMode && <DisableDraftMode />}
   </body>

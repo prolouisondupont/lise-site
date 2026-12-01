@@ -3,41 +3,39 @@
 // Valeurs reprises des composants Figma « Fond dégradé/… » (page Style Guide) :
 // couleur de base + halos elliptiques (position/taille en % du cadre 400 × 520),
 // flou gaussien σ = 55 px à cette échelle, qui suit la taille du cadre (contrainte Scale).
-// Les halos dérivent lentement (« respiration ») ; immobiles avec prefers-reduced-motion.
+//
+// Mouvement : chaque halo suit une trajectoire en boucle (3 étapes + retour), avec des durées
+// différentes pour que le fond « coule » sans jamais se répéter à l'identique.
+// Les trajectoires sont validées par simulation : le texte posé sur le fond garde son contraste
+// AA sur toutes les combinaisons de positions (cf. docs/AVANCEMENT.md).
+// Immobile avec prefers-reduced-motion.
 
 export type GradientVariant = 'lavande';
 
-interface Halo {
+/** Étape de trajectoire : décalage (dx, dy) en unités du cadre 400 × 520 et échelle. */
+type Step = [dx: number, dy: number, scale: number];
+
+interface HaloDef {
   color: string;
-  /** Rectangle englobant de l'ellipse, en % du cadre. */
-  left: number;
-  top: number;
-  width: number;
-  height: number;
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  path: [Step, Step, Step];
+  duration: number;
 }
 
 const FRAME = { width: 400, height: 520 };
 
-/** Ellipse Figma (cx, cy, rx, ry dans le cadre 400 × 520) → rectangle en %. */
-function halo(color: string, cx: number, cy: number, rx: number, ry: number): Halo {
-  return {
-    color,
-    left: ((cx - rx) / FRAME.width) * 100,
-    top: ((cy - ry) / FRAME.height) * 100,
-    width: ((2 * rx) / FRAME.width) * 100,
-    height: ((2 * ry) / FRAME.height) * 100,
-  };
-}
-
-const VARIANTS: Record<GradientVariant, { base: string; halos: Halo[] }> = {
+const VARIANTS: Record<GradientVariant, { base: string; halos: HaloDef[] }> = {
   // Figma 27:28 « Fond dégradé/Lavande » — bandes horizontales lavande / pervenche.
   lavande: {
     base: '#b6a7c3',
     halos: [
-      halo('#837cab', 200, 50, 260, 130),
-      halo('#c9b7c7', 200, 260, 240, 90),
-      halo('#938bb4', 180, 400, 260, 100),
-      halo('#d8c5cc', 240, 500, 200, 100),
+      { color: '#837cab', cx: 200, cy: 50, rx: 260, ry: 130, duration: 16, path: [[40, 25, 1.08], [-35, 15, 0.95], [20, -10, 1.04]] },
+      { color: '#c9b7c7', cx: 200, cy: 260, rx: 240, ry: 90, duration: 19, path: [[-45, 20, 1.1], [30, -15, 0.95], [-15, 30, 1.05]] },
+      { color: '#938bb4', cx: 180, cy: 400, rx: 260, ry: 100, duration: 23, path: [[35, -25, 1.06], [-40, 10, 1.1], [10, 25, 0.96]] },
+      { color: '#d8c5cc', cx: 240, cy: 500, rx: 200, ry: 100, duration: 17, path: [[-50, -20, 1.12], [40, -35, 1], [-20, 10, 1.06]] },
     ],
   },
 };
@@ -50,17 +48,29 @@ interface Props {
 const { variant = 'lavande', class: className } = Astro.props;
 const { base, halos } = VARIANTS[variant] ?? VARIANTS.lavande;
 const pct = (n: number) => `${n.toFixed(3)}%`;
+
+/** Styles en ligne d'un halo : rectangle englobant (en % du cadre) + trajectoire (en % du halo). */
+function haloStyle(h: HaloDef, index: number) {
+  const w = 2 * h.rx;
+  const hh = 2 * h.ry;
+  const vars = h.path
+    .map(([dx, dy, s], i) => `--p${i + 1}x: ${pct((dx / w) * 100)}; --p${i + 1}y: ${pct((dy / hh) * 100)}; --p${i + 1}s: ${s};`)
+    .join(' ');
+  return [
+    `--gb-color: ${h.color};`,
+    `left: ${pct(((h.cx - h.rx) / FRAME.width) * 100)};`,
+    `top: ${pct(((h.cy - h.ry) / FRAME.height) * 100)};`,
+    `width: ${pct((w / FRAME.width) * 100)};`,
+    `height: ${pct((hh / FRAME.height) * 100)};`,
+    `--gb-duration: ${h.duration}s;`,
+    `--gb-delay: ${-index * 4.5}s;`,
+    vars,
+  ].join(' ');
+}
 ---
 
 <div class:list={['gradient-bg', className]} style={`--gb-base: ${base}`} data-variant={variant} aria-hidden="true">
-  {
-    halos.map((h, i) => (
-      <span
-        class="gradient-bg__halo"
-        style={`--gb-color: ${h.color}; left: ${pct(h.left)}; top: ${pct(h.top)}; width: ${pct(h.width)}; height: ${pct(h.height)}; --gb-i: ${i};`}
-      />
-    ))
-  }
+  {halos.map((h, i) => <span class="gradient-bg__halo" style={haloStyle(h, i)} />)}
 </div>
 
 <style>
@@ -85,42 +95,26 @@ const pct = (n: number) => `${n.toFixed(3)}%`;
     filter: blur(9vmax);
     filter: blur(9cqmax);
     will-change: transform;
-    animation: gb-breathe var(--gb-duration, 22s) var(--ease-breathe, ease-in-out) infinite alternate;
-    animation-delay: calc(var(--gb-i) * -5s);
+    animation: gb-flow var(--gb-duration, 20s) ease-in-out var(--gb-delay, 0s) infinite;
   }
 
-  /* Durées et amplitudes différentes par halo pour éviter un mouvement synchrone. */
-  .gradient-bg__halo:nth-child(1) {
-    --gb-duration: 19s;
-    --gb-dx: 3%;
-    --gb-dy: 6%;
-  }
-  .gradient-bg__halo:nth-child(2) {
-    --gb-duration: 23s;
-    --gb-dx: -4%;
-    --gb-dy: 5%;
-  }
-  .gradient-bg__halo:nth-child(3) {
-    --gb-duration: 27s;
-    --gb-dx: 4%;
-    --gb-dy: -5%;
-  }
-  .gradient-bg__halo:nth-child(4) {
-    --gb-duration: 21s;
-    --gb-dx: -5%;
-    --gb-dy: -4%;
-  }
-
-  @keyframes gb-breathe {
-    from {
+  @keyframes gb-flow {
+    0%,
+    100% {
       transform: translate3d(0, 0, 0) scale(1);
     }
-    to {
-      transform: translate3d(var(--gb-dx, 0), var(--gb-dy, 0), 0) scale(1.06);
+    25% {
+      transform: translate3d(var(--p1x), var(--p1y), 0) scale(var(--p1s));
+    }
+    50% {
+      transform: translate3d(var(--p2x), var(--p2y), 0) scale(var(--p2s));
+    }
+    75% {
+      transform: translate3d(var(--p3x), var(--p3y), 0) scale(var(--p3s));
     }
   }
 
-  /* Grain : bruit SVG (feTurbulence) en superposition, faible opacité. */
+  /* Grain fixe du composant Figma (le grain de film animé est un calque séparé : FilmGrain). */
   .gradient-bg::after {
     content: '';
     position: absolute;

@@ -99,11 +99,15 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   - Titre `<h1>` « DANSER / REGARDER / RACONTER » (Mango SemiBold, violet intense / encre / rose pâle),
     texte de démarche (Kalice 20 px, violet intense). Textes de démo = textes de la maquette.
   - Fond `<GradientBackground variant="lavande">` : valeurs exactes du composant Figma 27:28 (base #B6A7C3,
-    halos #837CAB / #C9B7C7 / #938BB4 / #D8C5CC, flou σ 55 px à l'échelle 400 × 520), grain SVG, respiration.
+    halos #837CAB / #C9B7C7 / #938BB4 / #D8C5CC, flou σ 55 px à l'échelle 400 × 520), grain SVG fixe.
+    Le dégradé **bouge** : chaque halo suit une trajectoire en boucle (3 étapes, ≈ 140 px d'amplitude en
+    1440 px, cycles de 16 à 23 s décalés). Demandé par Louison le 2026-12-01.
+  - **Grain de film animé** plein écran sur l'Accueil (`<FilmGrain>`, inspiré de l'effet « film grain » d'Osmo) :
+    bruit SVG fin en fusion overlay, ~12 sauts/s, CSS seul. Activé par `filmGrain` sur le layout (Accueil uniquement).
   - Survol d'un verbe → sa photo (280 × 380, coins 6 px) apparaît sous le curseur et le suit (GSAP),
     derrière le texte. Ordinateur uniquement ; rien avec `prefers-reduced-motion` ; contenu complet sans JS.
-  - Photos : REGARDER = photo du CCNT (importée de la maquette). DANSER = photo de Lise **à ajouter dans le
-    Studio** (import automatique refusé). RACONTER = pas de photo pour l'instant (décision du 2026-12-01).
+  - Photos : REGARDER = photo du CCNT (importée de la maquette), DANSER = photo de Lise (ajoutée par Louison
+    dans le Studio). RACONTER = pas de photo pour l'instant (décision du 2026-12-01).
   - Sanity : champ `hero` (type `heroPage`) sur `page` : lignes (texte, couleur parmi violet intense / encre /
     rose pâle, photo de survol), intro, fond.
   - Vérifié : rendu desktop 1440 × 900 et mobile 390 × 844 conformes à la maquette, pas de débordement,
@@ -112,8 +116,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     mobile Perf 100 · Accessibilité 96 (seul écart : RACONTER rose pâle, choix assumé) · Bonnes pratiques 100.
     SEO 63 dans les deux cas, uniquement à cause de l'en-tête `X-Robots-Tag: noindex` ajouté par Vercel sur
     l'adresse *.vercel.app (disparaîtra avec un domaine personnalisé).
-  - Contrastes mesurés sur le fond reconstitué (y compris pendant la dérive des halos) : DANSER ≥ 3,35:1,
-    REGARDER ≥ 7,8:1, texte de démarche ≥ 4,61:1 (AA). **RACONTER rose pâle ≈ 1,8:1 : choix de design
+  - Contrastes mesurés sur le fond reconstitué, sur toutes les combinaisons de positions des halos en mouvement :
+    DANSER ≥ 3,25:1, REGARDER ≥ 7,2:1, texte de démarche ≥ 4,57:1 (AA, marge faible : ne pas assombrir le fond
+    ni amplifier les trajectoires sans refaire la simulation). **RACONTER rose pâle ≈ 1,8:1 : choix de design
     assumé** (validé par Louison le 2026-12-01), sous le seuil AA de 3:1 pour le très grand texte.
 
 ### Supabase (préparé, inactif)
@@ -158,7 +163,7 @@ src/pages/[...slug].astro       Pages publiques (pré-rendues)
 src/pages/preview/[...slug].astro  Prévisualisation (SSR)
 src/pages/api/                  draft-mode (enable/disable), visit
 src/layouts/BaseLayout.astro    Gabarit HTML commun
-src/components/                 Nav, PageView, GradientBackground, DisableDraftMode
+src/components/                 Nav, PageView, GradientBackground, FilmGrain, DisableDraftMode
 src/components/sections/        Composants de section (HeroPage)
 src/styles/                     tokens, polices, reset, styles de base
 supabase/migrations/            SQL

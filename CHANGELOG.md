@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Ajouté
+- **Grain de film animé** (composant `<FilmGrain>`) sur l'Accueil : calque plein écran, bruit SVG fin
+  en fusion « overlay » qui saute ~12 fois/s ; CSS uniquement, immobile avec `prefers-reduced-motion`.
 - **Hero de l'Accueil** (Figma V2 37:286) : « DANSER / REGARDER / RACONTER » en Mango SemiBold
   (200 px desktop → 72 px mobile), texte de démarche en Kalice, contenu éditable dans Sanity
   (champ `hero` de la page : lignes du titre avec couleur et photo de survol, intro, fond).
@@ -15,6 +17,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 - Utilitaire d'images Sanity (`urlFor`, `srcSetFor`).
 
 ### Modifié
+- Fond dégradé : les halos suivent de vraies trajectoires en boucle (≈ 140 px d'amplitude en 1440 px,
+  cycles de 16 à 23 s, décalés) au lieu d'une légère respiration. Trajectoires validées par simulation :
+  contraste du texte toujours conforme (texte de démarche ≥ 4,57:1).
 - Nav : texte à 22 px (Figma) ; liens inactifs en lilas à 82 % (au lieu de 55 %) pour le contraste AA.
 - Polices : Kalice est utilisée via `local()` quand la version d'essai (Kalice Trial) est installée
   sur l'ordinateur (usage autorisé par la licence d'essai). Aucun fichier Trial n'est publié ;
