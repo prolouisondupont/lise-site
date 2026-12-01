@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-01** · Version 0.1.1 · Étape : initialisation terminée, aucune section intégrée.
+> **Dernière mise à jour : 2026-12-01** · Version 0.1.1 · Étape : initialisation terminée et validée en production, aucune section intégrée.
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -70,6 +70,7 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 - [x] Dépôt GitHub, projet Vercel importé et déployé (production OK : 4 pages, Studio, routes de prévisualisation).
 - [x] Vercel : variables de production (`SANITY_API_READ_TOKEN`, `PUBLIC_SANITY_VISUAL_EDITING_ENABLED`, `PUBLIC_SITE_URL`), Deploy Hook, Vercel Authentication désactivée (site public).
 - [x] Webhook Sanity → Deploy Hook Vercel (publication = rebuild).
+- [x] **Testé en production le 2026-12-01** : Aperçu en direct (clic-pour-éditer, rechargement à la modification) et publication → rebuild Vercel → site public mis à jour. La chaîne Sanity → Astro → Vercel est validée.
 - [x] Projet Sanity `l6lwv33x` (organisation Glas Design), dataset `production` (public).
 - [x] CORS Sanity (avec credentials) : `http://localhost:4321`, `http://localhost:3333`, URL de production Vercel.
 
@@ -106,16 +107,14 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 - **Polices Kalice** : seuls des fichiers d'essai (« KaliceTrial ») sont disponibles. Leur licence
   interdit l'usage sur un site web → le texte courant s'affiche en Georgia en attendant les fichiers
   sous licence web (`Kalice-Regular.woff2`, `Kalice-Italic.woff2`).
-- **Visual Editing et webhook à tester en conditions réelles** (connexion au Studio dans un navigateur, publication → rebuild).
 
 ## Prochaines étapes
 
-1. Tester en production : Aperçu en direct dans le Studio, puis publication → rebuild Vercel.
-2. Intégrer les sections une par une, page par page (méthode CLAUDE.md §9) :
+1. Intégrer les sections une par une, page par page (méthode CLAUDE.md §9) :
    lire la section dans Figma → schéma Sanity + contenu de démo → composant Astro + requête GROQ →
    animation → vérifications (desktop/mobile, contraste, clavier, `prefers-reduced-motion`, Lighthouse) → commit.
    Première section prévue : **hero de l'Accueil** (« DANSER / REGARDER / RACONTER », Figma node 37:278).
-3. Plus tard : schémas `format`, `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
+2. Plus tard : schémas `format`, `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
    fond `<GradientBackground>` ; animations ; activation du suivi Supabase.
 
 ## Questions ouvertes

@@ -8,6 +8,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ### Configuration
 - Mise en ligne sur Vercel (production publique), variables d'environnement, Deploy Hook,
   webhook Sanity → Vercel, CORS Sanity pour le domaine de production.
+- Chaîne Sanity → Astro → Vercel validée en production (Aperçu en direct + publication → rebuild).
 
 ## [0.1.1] — 2026-12-01
 
