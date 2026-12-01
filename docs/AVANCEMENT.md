@@ -108,6 +108,10 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     rose pâle, photo de survol), intro, fond.
   - Vérifié : rendu desktop 1440 × 900 et mobile 390 × 844 conformes à la maquette, pas de débordement,
     survol testé, `astro check` et build OK.
+  - Lighthouse (production, 2026-12-01) : desktop Perf 100 · Accessibilité 100 · Bonnes pratiques 100 ;
+    mobile Perf 100 · Accessibilité 96 (seul écart : RACONTER rose pâle, choix assumé) · Bonnes pratiques 100.
+    SEO 63 dans les deux cas, uniquement à cause de l'en-tête `X-Robots-Tag: noindex` ajouté par Vercel sur
+    l'adresse *.vercel.app (disparaîtra avec un domaine personnalisé).
   - Contrastes mesurés sur le fond reconstitué (y compris pendant la dérive des halos) : DANSER ≥ 3,35:1,
     REGARDER ≥ 7,8:1, texte de démarche ≥ 4,61:1 (AA). **RACONTER rose pâle ≈ 1,8:1 : choix de design
     assumé** (validé par Louison le 2026-12-01), sous le seuil AA de 3:1 pour le très grand texte.
