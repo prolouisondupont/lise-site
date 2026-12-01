@@ -1,0 +1,47 @@
+/*
+ * Polices du site — fichiers dans public/fonts/.
+ * Ne jamais remplacer Mango Grotesque / Kalice par une autre police (cf. CLAUDE.md).
+ */
+
+/* Mango Grotesque — capitales uniquement : titres, repères, labels, navigation. */
+@font-face {
+  font-family: 'Mango Grotesque';
+  src: url('/fonts/mango-grotesque/MangoGrotesque-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mango Grotesque';
+  src: url('/fonts/mango-grotesque/MangoGrotesque-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * Kalice (+ italique) — récits, citations, texte courant.
+ *
+ * TODO(polices) : déposer les fichiers Kalice SOUS LICENCE WEB dans public/fonts/kalice/
+ * avec ces noms exacts :
+ *   Kalice-Regular.woff2 · Kalice-Italic.woff2
+ * Ne pas utiliser les fichiers « KaliceTrial » : leur licence interdit tout usage
+ * sur un site web, la conversion en woff2 et la publication.
+ * En attendant, le texte s'affiche dans la police de secours (Georgia).
+ */
+@font-face {
+  font-family: 'Kalice';
+  src: url('/fonts/kalice/Kalice-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kalice';
+  src: url('/fonts/kalice/Kalice-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}

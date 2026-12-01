@@ -1,0 +1,126 @@
+@import './fonts.css';
+@import './reset.css';
+@import './tokens.css';
+
+/* ---- Base ---- */
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: 100%;
+}
+
+body {
+  font-size: var(--step-body);
+  line-height: var(--leading-body);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--lilas);
+  color: var(--encre);
+}
+
+/* ---- Rôles typographiques (cf. Style Guide) ---- */
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3,
+.t-chiffre,
+.t-label {
+  font-family: var(--font-display);
+  text-transform: uppercase; /* Mango : capitales uniquement */
+  font-weight: 400;
+}
+
+.t-display {
+  font-size: var(--step-display);
+  line-height: var(--leading-display);
+  font-weight: 600;
+}
+
+.t-h1 {
+  font-size: var(--step-h1);
+  line-height: var(--leading-h1);
+}
+
+.t-h2 {
+  font-size: var(--step-h2);
+  line-height: var(--leading-h2);
+}
+
+.t-h3 {
+  font-size: var(--step-h3);
+  line-height: var(--leading-h3);
+}
+
+.t-chiffre {
+  font-size: var(--step-chiffre);
+  line-height: var(--leading-chiffre);
+}
+
+.t-label {
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
+}
+
+.t-lead {
+  font-size: var(--step-lead);
+  line-height: var(--leading-lead);
+}
+
+.t-quote {
+  font-size: var(--step-lead);
+  line-height: var(--leading-lead);
+  font-style: italic;
+}
+
+.t-caption {
+  font-size: var(--step-caption);
+  font-style: italic;
+}
+
+/* ---- Utilitaires ---- */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content-max));
+  margin-inline: auto;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-s);
+  inset-inline-start: var(--space-s);
+  z-index: calc(var(--z-nav) + 1);
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background-color: var(--encre);
+  color: var(--creme-50);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}

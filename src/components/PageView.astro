@@ -1,0 +1,40 @@
+---
+// Rendu commun d'une page, utilisé par la route publique (pré-rendue)
+// et par la route de prévisualisation (SSR, draft mode).
+import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildMeta, buildNav } from '../lib/page-view';
+import { PAGES, type PageSlug } from '../lib/routes';
+
+interface Props {
+  data: PAGE_VIEW_QUERY_RESULT;
+  slug: PageSlug;
+  preview?: boolean;
+  draftMode?: boolean;
+}
+
+const { data, slug, preview = false, draftMode = false } = Astro.props;
+const meta = buildMeta(data, slug);
+const nav = buildNav(data, slug, preview);
+const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
+---
+
+<BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode}>
+  <main id="contenu" class="page">
+    <header class="page__header container">
+      <h1 class="t-display page__title">{heading}</h1>
+    </header>
+    <!-- Les sections de la page seront intégrées une par une (cf. CLAUDE.md §9). -->
+  </main>
+</BaseLayout>
+
+<style>
+  .page {
+    min-height: 100svh;
+    padding-block: calc(var(--space-2xl) + 2rem) var(--space-xl);
+  }
+
+  .page__title {
+    color: var(--color-heading);
+  }
+</style>

@@ -1,0 +1,90 @@
+/*
+ * Design tokens — source : Figma « Lise - Site », page Style Guide
+ * (typographie 19:13, couleurs 27:41) et CLAUDE.md §3.
+ */
+:root {
+  /* ---- Couleurs : palette de base (moodboard) ---- */
+  --prune-900: #2a1b3a;
+  --prune-700: #553570;
+  --violet-500: #935fb0;
+  --pervenche-500: #867eac;
+  --lavande-300: #aa98c3;
+  --mauve-200: #c1abc7;
+  --rose-poudre-200: #d0b4bd;
+  --peche-200: #edc6b0;
+  --creme-50: #f5eeea;
+
+  /* ---- Couleurs ajoutées par Lise (prioritaires sur titres et nav) ---- */
+  --violet-intense: #470098;
+  --encre: #1a0637;
+  --rose-pale: #ffdcd9; /* titres display uniquement : contraste insuffisant en texte courant */
+  --lilas: #caadff;
+
+  /* ---- Rôles ---- */
+  --color-bg: var(--creme-50);
+  --color-text: var(--encre);
+  --color-heading: var(--violet-intense);
+  --color-accent: var(--violet-intense);
+  --color-focus: var(--violet-intense);
+  --nav-bg: var(--violet-intense);
+  --nav-link: var(--lilas);
+  --nav-link-active: var(--rose-pale);
+
+  /* ---- Polices ---- */
+  --font-display: 'Mango Grotesque', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Kalice', Georgia, 'Times New Roman', serif;
+
+  /*
+   * ---- Échelle typographique fluide ----
+   * Valeurs desktop du Style Guide (viewport 1440 px), interpolées depuis le mobile
+   * (viewport 375 px) : clamp(min, rem + vw, max). rem + vw pour respecter le zoom.
+   */
+  --step-display: clamp(4.5rem, 1.683rem + 12.019vw, 12.5rem); /* 72 → 200 px */
+  --step-h1: clamp(3.5rem, 2.092rem + 6.009vw, 7.5rem); /* 56 → 120 px */
+  --step-h2: clamp(2.5rem, 1.796rem + 3.005vw, 4.5rem); /* 40 → 72 px */
+  --step-h3: clamp(1.75rem, 1.398rem + 1.502vw, 2.75rem); /* 28 → 44 px */
+  --step-chiffre: clamp(3rem, 1.944rem + 4.507vw, 6rem); /* 48 → 96 px */
+  --step-label: clamp(1rem, 0.868rem + 0.563vw, 1.375rem); /* 16 → 22 px */
+  --step-lead: clamp(1.5rem, 1.148rem + 1.502vw, 2.5rem); /* 24 → 40 px */
+  --step-body: clamp(1.0625rem, 0.997rem + 0.282vw, 1.25rem); /* 17 → 20 px */
+  --step-caption: clamp(0.875rem, 0.853rem + 0.094vw, 0.9375rem); /* 14 → 15 px */
+
+  --leading-display: 0.9;
+  --leading-h1: 0.9;
+  --leading-h2: 0.95;
+  --leading-h3: 1;
+  --leading-chiffre: 0.9;
+  --leading-lead: 1.2;
+  --leading-body: 1.4;
+  --tracking-label: 0.06em;
+
+  /* ---- Espacements & mise en page ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --space-xl: clamp(3rem, 2rem + 4vw, 6rem);
+  --space-2xl: clamp(5rem, 3rem + 8vw, 10rem);
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --content-max: 90rem;
+  --measure: 65ch;
+
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+
+  /* ---- Plans ---- */
+  --z-nav: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

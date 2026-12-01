@@ -1,0 +1,21 @@
+---
+// Pages publiques : pré-rendues au build (contenu publié uniquement).
+// Rebuild déclenché par le webhook Sanity → Deploy Hook Vercel.
+import type { GetStaticPaths } from 'astro';
+import PageView from '../components/PageView.astro';
+import { loadPageView } from '../lib/page-view';
+import { PAGES, type PageSlug } from '../lib/routes';
+
+export const prerender = true;
+
+export const getStaticPaths = (() =>
+  PAGES.map((page) => ({
+    params: { slug: page.slug === 'accueil' ? undefined : page.slug },
+    props: { slug: page.slug },
+  }))) satisfies GetStaticPaths;
+
+const { slug } = Astro.props as { slug: PageSlug };
+const { data } = await loadPageView(slug);
+---
+
+<PageView data={data} slug={slug} />

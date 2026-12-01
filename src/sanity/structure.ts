@@ -1,0 +1,34 @@
+import type { StructureResolver } from 'sanity/structure';
+import { CogIcon } from '@sanity/icons/Cog';
+import { DocumentIcon } from '@sanity/icons/Document';
+import { DocumentsIcon } from '@sanity/icons/Documents';
+import { PAGES } from '../lib/routes';
+
+export const structure: StructureResolver = (S) =>
+  S.list()
+    .title('Contenu')
+    .items([
+      S.listItem()
+        .title('Pages')
+        .id('pages')
+        .icon(DocumentsIcon)
+        .child(
+          S.list()
+            .title('Pages')
+            .items(
+              PAGES.map((page) =>
+                S.listItem()
+                  .title(page.title)
+                  .id(page.id)
+                  .icon(DocumentIcon)
+                  .child(S.document().schemaType('page').documentId(page.id).title(page.title)),
+              ),
+            ),
+        ),
+      S.divider(),
+      S.listItem()
+        .title('Réglages du site')
+        .id('settings')
+        .icon(CogIcon)
+        .child(S.document().schemaType('settings').documentId('settings').title('Réglages du site')),
+    ]);

@@ -1,0 +1,28 @@
+<a id="disable-draft-mode" href="/api/draft-mode/disable" hidden>Quitter l’aperçu des brouillons</a>
+
+<script>
+  // Visible uniquement hors du Presentation Tool (page non affichée dans une iframe).
+  if (window.self === window.top) {
+    document.getElementById('disable-draft-mode')?.removeAttribute('hidden');
+  }
+</script>
+
+<style>
+  #disable-draft-mode {
+    position: fixed;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 1000;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background-color: #101112;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  #disable-draft-mode[hidden] {
+    display: none;
+  }
+</style>

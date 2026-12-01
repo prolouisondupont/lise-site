@@ -1,0 +1,48 @@
+import { defineField, defineType } from 'sanity';
+import { DocumentIcon } from '@sanity/icons/Document';
+
+// Les 4 pages du site sont des documents fixes (page-accueil, page-danser, …) :
+// pas de création ni de suppression depuis le Studio (voir sanity.config.ts).
+// Le hero et le tableau de sections seront ajoutés section par section.
+export const page = defineType({
+  name: 'page',
+  title: 'Page',
+  type: 'document',
+  icon: DocumentIcon,
+  groups: [
+    { name: 'content', title: 'Contenu', default: true },
+    { name: 'seo', title: 'Référencement' },
+  ],
+  fields: [
+    defineField({
+      name: 'title',
+      title: 'Titre de la page',
+      type: 'string',
+      group: 'content',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Adresse (slug)',
+      description: 'Fixée par le site, non modifiable.',
+      type: 'slug',
+      group: 'content',
+      readOnly: true,
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'seo',
+      title: 'Référencement de la page',
+      description: 'Laisser vide pour reprendre les réglages par défaut du site.',
+      type: 'seo',
+      group: 'seo',
+    }),
+  ],
+  preview: {
+    select: { title: 'title', slug: 'slug.current' },
+    prepare: ({ title, slug }) => ({
+      title: title || 'Page sans titre',
+      subtitle: slug === 'accueil' ? '/' : slug ? `/${slug}` : undefined,
+    }),
+  },
+});

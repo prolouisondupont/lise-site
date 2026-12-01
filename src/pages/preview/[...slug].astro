@@ -1,0 +1,27 @@
+---
+// Prévisualisation (Presentation Tool) : rendue à chaque requête, brouillons + stega
+// quand le cookie de draft mode est présent. Sans cookie, renvoie vers la page publique.
+import PageView from '../../components/PageView.astro';
+import { getDraftModeProps, isDraftMode } from '../../sanity/lib/draft-mode';
+import { loadPageView } from '../../lib/page-view';
+import { isPageSlug, pagePath, slugFromParam } from '../../lib/routes';
+
+export const prerender = false;
+
+const slug = slugFromParam(Astro.params.slug);
+
+if (!isPageSlug(slug)) {
+  return new Response('Page introuvable', { status: 404 });
+}
+
+if (!isDraftMode(Astro.cookies)) {
+  return Astro.redirect(pagePath(slug), 307);
+}
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const { data } = await loadPageView(slug, getDraftModeProps(Astro.cookies).perspectiveCookie);
+---
+
+<PageView data={data} slug={slug} preview draftMode />

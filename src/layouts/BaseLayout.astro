@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { VisualEditing } from '@sanity/astro/visual-editing';
+import Nav, { type NavItem } from '../components/Nav.astro';
+import DisableDraftMode from '../components/DisableDraftMode.astro';
+
+interface Props {
+  /** Valeurs déjà nettoyées du stega (jamais de stega dans <head>). */
+  title: string;
+  description?: string | undefined;
+  image?: string | undefined;
+  noindex?: boolean;
+  draftMode?: boolean;
+  nav: NavItem[];
+}
+
+const { title, description, image, noindex = false, draftMode = false, nav } = Astro.props;
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {image && <meta property="og:image" content={`${image}?w=1200&h=630&fit=crop`} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="preload"
+      href="/fonts/mango-grotesque/MangoGrotesque-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/mango-grotesque/MangoGrotesque-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Nav items={nav} />
+    <slot />
+    <VisualEditing enabled={draftMode} />
+    {draftMode && <DisableDraftMode />}
+  </body>
+</html>

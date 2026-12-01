@@ -1,0 +1,4 @@
+# node_modules à plat (sans liens symboliques) :
+# - le build Vercel local fonctionne sous Windows (pas d'EPERM sur les symlinks),
+# - Vite et le Studio Sanity embarqué résolvent leurs dépendances transitives.
+nodeLinker: hoisted
