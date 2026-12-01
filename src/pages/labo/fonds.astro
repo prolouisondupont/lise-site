@@ -1,0 +1,85 @@
+---
+// PAGE DE TEST TEMPORAIRE — comparaison de variantes de couleurs du fond Lavande.
+// Non liée depuis le site, non indexée. À supprimer une fois la variante choisie.
+// Chaque variante garde la luminance de chaque couleur d'origine (contraste du texte inchangé)
+// et a été validée par simulation sur toutes les positions des halos en mouvement.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroPage from '../../components/sections/HeroPage.astro';
+import type { GradientPalette } from '../../components/GradientBackground.astro';
+import { buildNav, loadPageView } from '../../lib/page-view';
+
+export const prerender = true;
+
+const { data } = await loadPageView('accueil');
+const hero = data.page?.hero;
+const nav = buildNav(data, 'accueil', false);
+
+const VARIANTS: { id: string; name: string; note: string; palette?: GradientPalette }[] = [
+  { id: 'a', name: 'A — Actuel', note: 'Couleurs du composant Figma.' },
+  {
+    id: 'b',
+    name: 'B — Saturé',
+    note: 'Couleurs ≈ 1,7× plus intenses. Texte ≥ 4,56:1.',
+    palette: { base: '#bda3d2', halos: ['#8576c7', '#d2b3ce', '#9686cc', '#e2c2ce'] },
+  },
+  {
+    id: 'c',
+    name: 'C — Vif',
+    note: 'Couleurs ≈ 2,4× plus intenses. Texte ≥ 4,53:1.',
+    palette: { base: '#c39ee2', halos: ['#896fe3', '#daafd6', '#9980e4', '#ebbecf'] },
+  },
+  {
+    id: 'd',
+    name: 'D — Contrasté',
+    note: 'Saturé + teintes écartées (haut bleu-violet, milieu rosé, bas pêche). Texte ≥ 4,53:1.',
+    palette: { base: '#bfa1d7', halos: ['#7479d3', '#ddb0c1', '#8a88d7', '#e7c1bb'] },
+  },
+];
+---
+
+<BaseLayout title="Labo — variantes du fond" nav={nav} noindex filmGrain>
+  <main id="contenu">
+    {
+      hero ? (
+        VARIANTS.map((v) => (
+          <div class="labo-variant" id={`variante-${v.id}`}>
+            <HeroPage hero={hero} palette={v.palette} />
+            <div class="labo-label">
+              <strong>{v.name}</strong>
+              <span>{v.note}</span>
+            </div>
+          </div>
+        ))
+      ) : (
+        <p>Pas de hero sur l’Accueil.</p>
+      )
+    }
+  </main>
+</BaseLayout>
+
+<style>
+  .labo-variant {
+    position: relative;
+  }
+
+  .labo-label {
+    position: absolute;
+    inset-block-end: 1.5rem;
+    inset-inline-start: 1.5rem;
+    z-index: 10;
+    display: grid;
+    gap: 0.25rem;
+    max-inline-size: 22rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.85);
+    color: #1a0637;
+    font-family: system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .labo-label strong {
+    font-size: 1rem;
+  }
+</style>

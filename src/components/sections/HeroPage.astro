@@ -5,16 +5,18 @@
 // (ordinateur uniquement, désactivé avec prefers-reduced-motion).
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
-import GradientBackground, { type GradientVariant } from '../GradientBackground.astro';
+import GradientBackground, { type GradientPalette, type GradientVariant } from '../GradientBackground.astro';
 import { srcSetFor, urlFor } from '../../sanity/lib/image';
 
 type Hero = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['hero']>;
 
 interface Props {
   hero: Hero;
+  /** Surcharge des couleurs du fond (page de test /labo/fonds uniquement). */
+  palette?: GradientPalette | undefined;
 }
 
-const { hero } = Astro.props;
+const { hero, palette } = Astro.props;
 const lines = (hero.lines ?? []).filter((line) => line.text);
 const background = (stegaClean(hero.background) || 'lavande') as GradientVariant;
 
@@ -24,7 +26,7 @@ const PHOTO_WIDTHS = [280, 420, 560];
 ---
 
 <section class="hero" data-hero aria-labelledby="hero-title">
-  <GradientBackground variant={background} />
+  <GradientBackground variant={background} palette={palette} />
 
   <div class="hero__inner container">
     <h1 id="hero-title" class="hero__title">

@@ -40,13 +40,22 @@ const VARIANTS: Record<GradientVariant, { base: string; halos: HaloDef[] }> = {
   },
 };
 
+/** Surcharge des couleurs (page de test /labo/fonds) : même géométrie, autres teintes. */
+export interface GradientPalette {
+  base: string;
+  halos: string[];
+}
+
 interface Props {
   variant?: GradientVariant;
+  palette?: GradientPalette | undefined;
   class?: string;
 }
 
-const { variant = 'lavande', class: className } = Astro.props;
-const { base, halos } = VARIANTS[variant] ?? VARIANTS.lavande;
+const { variant = 'lavande', palette, class: className } = Astro.props;
+const definition = VARIANTS[variant] ?? VARIANTS.lavande;
+const base = palette?.base ?? definition.base;
+const halos = definition.halos.map((h, i) => ({ ...h, color: palette?.halos[i] ?? h.color }));
 const pct = (n: number) => `${n.toFixed(3)}%`;
 
 /** Styles en ligne d'un halo : rectangle englobant (en % du cadre) + trajectoire (en % du halo). */
