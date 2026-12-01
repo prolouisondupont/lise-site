@@ -1,6 +1,6 @@
 ---
 // Navigation principale en pilule — Figma « Mid-fi — Accueil », frame 37:301
-// (367 × 38 px, à 24 px du haut, padding 10 / 28 px, 36 px entre les liens).
+// (à 24 px du haut, padding 10 / 28 px, 36 px entre les liens, Mango 22 px, +6 %).
 export interface NavItem {
   key: string;
   label: string;
@@ -55,7 +55,7 @@ const { items } = Astro.props;
     display: block;
     color: var(--nav-link);
     font-family: var(--font-display);
-    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    font-size: var(--step-label); /* 22 px desktop (Figma), 16 px mobile */
     font-weight: 400;
     line-height: 1;
     letter-spacing: var(--tracking-label);

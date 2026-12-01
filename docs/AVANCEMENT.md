@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-01** · Version 0.1.1 · Étape : initialisation terminée et validée en production, aucune section intégrée.
+> **Dernière mise à jour : 2026-12-01** · Version 0.1.1 · Étape : section 1 intégrée — hero de l'Accueil.
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -40,7 +40,7 @@ autour d'une pièce fictive « MUE » (Jour J : vendredi 26 février 2027). Site
 | pnpm | 12.25.1 | Gestionnaire de paquets (node_modules « hoisted ») |
 | Node.js | 24.x | Local et Vercel |
 
-Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Transitions d'Astro.
+GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transitions d'Astro.
 
 ## Architecture — décisions prises
 
@@ -90,9 +90,27 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
       `.t-quote`, `.t-caption`.
 - [x] Police Mango Grotesque (Regular 400, SemiBold 600) en woff2.
 - [x] Layout de base : `<html lang="fr">`, métadonnées SEO / Open Graph, lien « Aller au contenu ».
-- [x] Navigation en pilule (Figma frame 37:301) : fond `--violet-intense`, liens `--lilas`, page active
-      `--rose-pale`. Contrastes vérifiés : 6,35:1 et 9,58:1 (AA).
-- [x] Chaque page affiche pour l'instant uniquement son titre (placeholder).
+- [x] Navigation en pilule (Figma frame 37:301) : fond `--violet-intense`, Mango 22 px, page active
+      `--rose-pale` (9,58:1), autres liens lilas à 82 % (≈ 4,6:1 ; Figma : 55 %, relevé pour l'AA, validé).
+- [x] Pages Danser / Regarder / Raconter : affichent pour l'instant uniquement leur titre (placeholder).
+
+### Sections intégrées
+- [x] **Hero de l'Accueil** (Figma V2 37:286 ; photos d'après la V1 32:171) :
+  - Titre `<h1>` « DANSER / REGARDER / RACONTER » (Mango SemiBold, violet intense / encre / rose pâle),
+    texte de démarche (Kalice 20 px, violet intense). Textes de démo = textes de la maquette.
+  - Fond `<GradientBackground variant="lavande">` : valeurs exactes du composant Figma 27:28 (base #B6A7C3,
+    halos #837CAB / #C9B7C7 / #938BB4 / #D8C5CC, flou σ 55 px à l'échelle 400 × 520), grain SVG, respiration.
+  - Survol d'un verbe → sa photo (280 × 380, coins 6 px) apparaît sous le curseur et le suit (GSAP),
+    derrière le texte. Ordinateur uniquement ; rien avec `prefers-reduced-motion` ; contenu complet sans JS.
+  - Photos : REGARDER = photo du CCNT (importée de la maquette). DANSER = photo de Lise **à ajouter dans le
+    Studio** (import automatique refusé). RACONTER = pas de photo pour l'instant (décision du 2026-12-01).
+  - Sanity : champ `hero` (type `heroPage`) sur `page` : lignes (texte, couleur parmi violet intense / encre /
+    rose pâle, photo de survol), intro, fond.
+  - Vérifié : rendu desktop 1440 × 900 et mobile 390 × 844 conformes à la maquette, pas de débordement,
+    survol testé, `astro check` et build OK.
+  - Contrastes mesurés sur le fond reconstitué (y compris pendant la dérive des halos) : DANSER ≥ 3,35:1,
+    REGARDER ≥ 7,8:1, texte de démarche ≥ 4,61:1 (AA). **RACONTER rose pâle ≈ 1,8:1 : choix de design
+    assumé** (validé par Louison le 2026-12-01), sous le seuil AA de 3:1 pour le très grand texte.
 
 ### Supabase (préparé, inactif)
 - [x] Migration SQL `supabase/migrations/20261201000000_create_visits.sql` : table `visits`
@@ -114,7 +132,7 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 1. Intégrer les sections une par une, page par page (méthode CLAUDE.md §9) :
    lire la section dans Figma → schéma Sanity + contenu de démo → composant Astro + requête GROQ →
    animation → vérifications (desktop/mobile, contraste, clavier, `prefers-reduced-motion`, Lighthouse) → commit.
-   Première section prévue : **hero de l'Accueil** (« DANSER / REGARDER / RACONTER », Figma node 37:278).
+   Prochaine section : **texte de démarche / suite de l'Accueil** ou **hero de Danser** (Figma 32:199), à confirmer.
 2. Plus tard : schémas `format`, `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
    fond `<GradientBackground>` ; animations ; activation du suivi Supabase.
 
@@ -122,8 +140,7 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 
 - Achat de la licence web Kalice (prévu par Louison).
 - Domaine personnalisé pour le site ?
-- Liens inactifs de la nav : Figma = lilas à 55 % d'opacité (contraste 2,75:1, sous le seuil AA 4,5:1).
-  Proposition : 82 % (≈ 4,6:1). En attente de décision.
+- Photo de survol pour RACONTER (à fournir plus tard).
 
 ## Arborescence clé
 
@@ -137,7 +154,8 @@ src/pages/[...slug].astro       Pages publiques (pré-rendues)
 src/pages/preview/[...slug].astro  Prévisualisation (SSR)
 src/pages/api/                  draft-mode (enable/disable), visit
 src/layouts/BaseLayout.astro    Gabarit HTML commun
-src/components/                 Nav, PageView, DisableDraftMode
+src/components/                 Nav, PageView, GradientBackground, DisableDraftMode
+src/components/sections/        Composants de section (HeroPage)
 src/styles/                     tokens, polices, reset, styles de base
 supabase/migrations/            SQL
 ```

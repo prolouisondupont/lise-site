@@ -22,6 +22,14 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
+export type HeroLineImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
 export type Seo = {
   _type: "seo";
   title?: string;
@@ -34,6 +42,19 @@ export type Seo = {
     alt?: string;
     _type: "image";
   };
+};
+
+export type HeroPage = {
+  _type: "heroPage";
+  lines?: Array<{
+    text?: string;
+    color?: "violet-intense" | "encre" | "rose-pale";
+    image?: HeroLineImage;
+    _type: "heroLine";
+    _key: string;
+  }>;
+  intro?: string;
+  background?: "lavande";
 };
 
 export type SanityFileAssetReference = {
@@ -85,6 +106,7 @@ export type Page = {
   _rev: string;
   title?: string;
   slug?: Slug;
+  hero?: HeroPage;
   seo?: Seo;
 };
 
@@ -247,7 +269,9 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
+  | HeroLineImage
   | Seo
+  | HeroPage
   | SanityFileAssetReference
   | PageReference
   | Settings
@@ -268,7 +292,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: PAGE_VIEW_QUERY
-// Query: {  "settings": *[_type == "settings"][0]{    siteName,    nav[]{ _key, label, "slug": page->slug.current },    seo{ title, description, "image": image.asset->url }  },  "page": *[_type == "page" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    seo{ title, description, "image": image.asset->url }  }}
+// Query: {  "settings": *[_type == "settings"][0]{    siteName,    nav[]{ _key, label, "slug": page->slug.current },    seo{ title, description, "image": image.asset->url }  },  "page": *[_type == "page" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    hero{      background,      intro,      lines[]{        _key,        text,        color,        image{          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },          hotspot,          crop        }      }    },    seo{ title, description, "image": image.asset->url }  }}
 export type PAGE_VIEW_QUERY_RESULT = {
   settings: {
     siteName: string | null;
@@ -288,6 +312,31 @@ export type PAGE_VIEW_QUERY_RESULT = {
     _type: "page";
     title: string | null;
     slug: string | null;
+    hero: {
+      background: "lavande" | null;
+      intro: string | null;
+      lines: Array<{
+        _key: string;
+        text: string | null;
+        color: "encre" | "rose-pale" | "violet-intense" | null;
+        image: {
+          asset: {
+            _id: string;
+            url: string | null;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number | null;
+                height: number | null;
+                aspectRatio: number | null;
+              } | null;
+            } | null;
+          } | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+        } | null;
+      }> | null;
+    } | null;
     seo: {
       title: string | null;
       description: string | null;
@@ -299,7 +348,7 @@ export type PAGE_VIEW_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '{\n  "settings": *[_type == "settings"][0]{\n    siteName,\n    nav[]{ _key, label, "slug": page->slug.current },\n    seo{ title, description, "image": image.asset->url }\n  },\n  "page": *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    seo{ title, description, "image": image.asset->url }\n  }\n}': PAGE_VIEW_QUERY_RESULT;
+    '{\n  "settings": *[_type == "settings"][0]{\n    siteName,\n    nav[]{ _key, label, "slug": page->slug.current },\n    seo{ title, description, "image": image.asset->url }\n  },\n  "page": *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    hero{\n      background,\n      intro,\n      lines[]{\n        _key,\n        text,\n        color,\n        image{\n          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n          hotspot,\n          crop\n        }\n      }\n    },\n    seo{ title, description, "image": image.asset->url }\n  }\n}': PAGE_VIEW_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

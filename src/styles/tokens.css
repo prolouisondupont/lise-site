@@ -27,7 +27,8 @@
   --color-accent: var(--violet-intense);
   --color-focus: var(--violet-intense);
   --nav-bg: var(--violet-intense);
-  --nav-link: var(--lilas);
+  /* Figma : lilas à 55 % d'opacité (2,75:1). Relevé à 82 % pour le contraste AA (≈ 4,6:1). */
+  --nav-link: color-mix(in srgb, var(--lilas) 82%, var(--violet-intense));
   --nav-link-active: var(--rose-pale);
 
   /* ---- Polices ---- */

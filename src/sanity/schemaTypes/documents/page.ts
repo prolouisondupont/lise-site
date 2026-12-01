@@ -3,7 +3,7 @@ import { DocumentIcon } from '@sanity/icons/Document';
 
 // Les 4 pages du site sont des documents fixes (page-accueil, page-danser, …) :
 // pas de création ni de suppression depuis le Studio (voir sanity.config.ts).
-// Le hero et le tableau de sections seront ajoutés section par section.
+// Le tableau de sections sera ajouté section par section.
 export const page = defineType({
   name: 'page',
   title: 'Page',
@@ -29,6 +29,12 @@ export const page = defineType({
       group: 'content',
       readOnly: true,
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'hero',
+      title: 'En-tête (hero)',
+      type: 'heroPage',
+      group: 'content',
     }),
     defineField({
       name: 'seo',

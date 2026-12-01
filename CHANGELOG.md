@@ -5,7 +5,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Ajouté
+- **Hero de l'Accueil** (Figma V2 37:286) : « DANSER / REGARDER / RACONTER » en Mango SemiBold
+  (200 px desktop → 72 px mobile), texte de démarche en Kalice, contenu éditable dans Sanity
+  (champ `hero` de la page : lignes du titre avec couleur et photo de survol, intro, fond).
+- Composant `<GradientBackground variant="lavande">` : base + 4 halos floutés repris du composant Figma
+  27:28, grain SVG, « respiration » lente des halos (immobile avec `prefers-reduced-motion`).
+- Effet de survol (GSAP) : la photo d'un verbe apparaît sous le curseur et le suit (ordinateur uniquement).
+- Utilitaire d'images Sanity (`urlFor`, `srcSetFor`).
+
 ### Modifié
+- Nav : texte à 22 px (Figma) ; liens inactifs en lilas à 82 % (au lieu de 55 %) pour le contraste AA.
 - Polices : Kalice est utilisée via `local()` quand la version d'essai (Kalice Trial) est installée
   sur l'ordinateur (usage autorisé par la licence d'essai). Aucun fichier Trial n'est publié ;
   les woff2 sous licence web prendront le relais après achat.

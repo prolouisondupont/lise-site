@@ -1,0 +1,139 @@
+---
+// Fond « dégradé + flou + grain » (CLAUDE.md §3).
+// Valeurs reprises des composants Figma « Fond dégradé/… » (page Style Guide) :
+// couleur de base + halos elliptiques (position/taille en % du cadre 400 × 520),
+// flou gaussien σ = 55 px à cette échelle, qui suit la taille du cadre (contrainte Scale).
+// Les halos dérivent lentement (« respiration ») ; immobiles avec prefers-reduced-motion.
+
+export type GradientVariant = 'lavande';
+
+interface Halo {
+  color: string;
+  /** Rectangle englobant de l'ellipse, en % du cadre. */
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+const FRAME = { width: 400, height: 520 };
+
+/** Ellipse Figma (cx, cy, rx, ry dans le cadre 400 × 520) → rectangle en %. */
+function halo(color: string, cx: number, cy: number, rx: number, ry: number): Halo {
+  return {
+    color,
+    left: ((cx - rx) / FRAME.width) * 100,
+    top: ((cy - ry) / FRAME.height) * 100,
+    width: ((2 * rx) / FRAME.width) * 100,
+    height: ((2 * ry) / FRAME.height) * 100,
+  };
+}
+
+const VARIANTS: Record<GradientVariant, { base: string; halos: Halo[] }> = {
+  // Figma 27:28 « Fond dégradé/Lavande » — bandes horizontales lavande / pervenche.
+  lavande: {
+    base: '#b6a7c3',
+    halos: [
+      halo('#837cab', 200, 50, 260, 130),
+      halo('#c9b7c7', 200, 260, 240, 90),
+      halo('#938bb4', 180, 400, 260, 100),
+      halo('#d8c5cc', 240, 500, 200, 100),
+    ],
+  },
+};
+
+interface Props {
+  variant?: GradientVariant;
+  class?: string;
+}
+
+const { variant = 'lavande', class: className } = Astro.props;
+const { base, halos } = VARIANTS[variant] ?? VARIANTS.lavande;
+const pct = (n: number) => `${n.toFixed(3)}%`;
+---
+
+<div class:list={['gradient-bg', className]} style={`--gb-base: ${base}`} data-variant={variant} aria-hidden="true">
+  {
+    halos.map((h, i) => (
+      <span
+        class="gradient-bg__halo"
+        style={`--gb-color: ${h.color}; left: ${pct(h.left)}; top: ${pct(h.top)}; width: ${pct(h.width)}; height: ${pct(h.height)}; --gb-i: ${i};`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .gradient-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background-color: var(--gb-base);
+    container-type: size;
+    pointer-events: none;
+  }
+
+  .gradient-bg__halo {
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--gb-color);
+    /*
+     * σ Figma = 55 px pour un cadre 400 × 520, mis à l'échelle du cadre réel.
+     * 9cqmax approche la moyenne des deux facteurs d'échelle (≈ 130 px en 1440 × 900).
+     */
+    filter: blur(9vmax);
+    filter: blur(9cqmax);
+    will-change: transform;
+    animation: gb-breathe var(--gb-duration, 22s) var(--ease-breathe, ease-in-out) infinite alternate;
+    animation-delay: calc(var(--gb-i) * -5s);
+  }
+
+  /* Durées et amplitudes différentes par halo pour éviter un mouvement synchrone. */
+  .gradient-bg__halo:nth-child(1) {
+    --gb-duration: 19s;
+    --gb-dx: 3%;
+    --gb-dy: 6%;
+  }
+  .gradient-bg__halo:nth-child(2) {
+    --gb-duration: 23s;
+    --gb-dx: -4%;
+    --gb-dy: 5%;
+  }
+  .gradient-bg__halo:nth-child(3) {
+    --gb-duration: 27s;
+    --gb-dx: 4%;
+    --gb-dy: -5%;
+  }
+  .gradient-bg__halo:nth-child(4) {
+    --gb-duration: 21s;
+    --gb-dx: -5%;
+    --gb-dy: -4%;
+  }
+
+  @keyframes gb-breathe {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(var(--gb-dx, 0), var(--gb-dy, 0), 0) scale(1.06);
+    }
+  }
+
+  /* Grain : bruit SVG (feTurbulence) en superposition, faible opacité. */
+  .gradient-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    opacity: 0.22;
+    mix-blend-mode: soft-light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gradient-bg__halo {
+      animation: none;
+    }
+  }
+</style>

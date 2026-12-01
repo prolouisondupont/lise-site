@@ -3,6 +3,7 @@
 // et par la route de prévisualisation (SSR, draft mode).
 import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
 import { PAGES, type PageSlug } from '../lib/routes';
 
@@ -16,20 +17,28 @@ interface Props {
 const { data, slug, preview = false, draftMode = false } = Astro.props;
 const meta = buildMeta(data, slug);
 const nav = buildNav(data, slug, preview);
+const hero = data.page?.hero;
+const hasHero = Boolean(hero?.lines?.some((line) => line.text));
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
 ---
 
 <BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode}>
   <main id="contenu" class="page">
-    <header class="page__header container">
-      <h1 class="t-display page__title">{heading}</h1>
-    </header>
+    {
+      hasHero && hero ? (
+        <HeroPage hero={hero} />
+      ) : (
+        <header class="page__header container">
+          <h1 class="t-display page__title">{heading}</h1>
+        </header>
+      )
+    }
     <!-- Les sections de la page seront intégrées une par une (cf. CLAUDE.md §9). -->
   </main>
 </BaseLayout>
 
 <style>
-  .page {
+  .page__header {
     min-height: 100svh;
     padding-block: calc(var(--space-2xl) + 2rem) var(--space-xl);
   }

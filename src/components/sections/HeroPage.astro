@@ -1,0 +1,224 @@
+---
+// Hero de page — Figma « Mid-fi — Accueil » V2 (37:286), photos de survol d'après la V1 (32:171).
+// Titre en très grand (une ligne par verbe), texte d'introduction, fond dégradé.
+// Effet : au survol d'un verbe, sa photo apparaît sous le curseur et le suit
+// (ordinateur uniquement, désactivé avec prefers-reduced-motion).
+import { stegaClean } from '@sanity/client/stega';
+import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
+import GradientBackground, { type GradientVariant } from '../GradientBackground.astro';
+import { srcSetFor, urlFor } from '../../sanity/lib/image';
+
+type Hero = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['hero']>;
+
+interface Props {
+  hero: Hero;
+}
+
+const { hero } = Astro.props;
+const lines = (hero.lines ?? []).filter((line) => line.text);
+const background = (stegaClean(hero.background) || 'lavande') as GradientVariant;
+
+// Format des photos (Figma V1 : 280 × 380 px).
+const PHOTO_RATIO = 280 / 380;
+const PHOTO_WIDTHS = [280, 420, 560];
+---
+
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <GradientBackground variant={background} />
+
+  <div class="hero__inner container">
+    <h1 id="hero-title" class="hero__title">
+      {
+        lines.map((line, index) => (
+          <>
+            <span class="hero__line" data-color={stegaClean(line.color) || 'violet-intense'}>
+              <span class="hero__word" data-hero-word={line.image?.asset ? line._key : undefined}>
+                {line.text}
+              </span>
+            </span>
+            {index < lines.length - 1 && ' '}
+          </>
+        ))
+      }
+    </h1>
+    {hero.intro && <p class="hero__intro">{hero.intro}</p>}
+  </div>
+
+  {
+    lines.map(
+      (line) =>
+        line.image?.asset && (
+          <img
+            class="hero__photo"
+            data-hero-photo={line._key}
+            src={urlFor(line.image).width(560).height(Math.round(560 / PHOTO_RATIO)).fit('crop').url()}
+            srcset={srcSetFor(line.image, PHOTO_WIDTHS, PHOTO_RATIO)}
+            sizes="(min-width: 1440px) 280px, 19.5vw"
+            width="280"
+            height="380"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+        ),
+    )
+  }
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function initHero(hero: HTMLElement) {
+    const photos = new Map<string, HTMLElement>();
+    hero.querySelectorAll<HTMLElement>('[data-hero-photo]').forEach((photo) => {
+      if (photo.dataset.heroPhoto) photos.set(photo.dataset.heroPhoto, photo);
+    });
+    if (photos.size === 0) return;
+
+    hero.classList.add('is-interactive');
+    gsap.set([...photos.values()], { xPercent: -50, yPercent: -50, scale: 0.8, rotate: -6, autoAlpha: 0 });
+
+    const followers = [...photos.values()].map((photo) => ({
+      x: gsap.quickTo(photo, 'x', { duration: 0.6, ease: 'power3' }),
+      y: gsap.quickTo(photo, 'y', { duration: 0.6, ease: 'power3' }),
+    }));
+
+    const pointer = { x: 0, y: 0 };
+    const updatePointer = (event: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+      updatePointer(event);
+      followers.forEach(({ x, y }) => {
+        x(pointer.x);
+        y(pointer.y);
+      });
+    });
+
+    hero.querySelectorAll<HTMLElement>('[data-hero-word]').forEach((word) => {
+      const photo = word.dataset.heroWord ? photos.get(word.dataset.heroWord) : undefined;
+      if (!photo) return;
+
+      word.addEventListener('pointerenter', (event) => {
+        updatePointer(event);
+        // Photo cachée : on la place directement sous le curseur avant de l'afficher.
+        if (gsap.getProperty(photo, 'autoAlpha') === 0) gsap.set(photo, { x: pointer.x, y: pointer.y });
+        gsap.to(photo, { autoAlpha: 1, scale: 1, rotate: -2, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
+      });
+
+      word.addEventListener('pointerleave', () => {
+        gsap.to(photo, { autoAlpha: 0, scale: 0.8, rotate: -6, duration: 0.35, ease: 'power2.in', overwrite: 'auto' });
+      });
+    });
+  }
+
+  if (canHover.matches && !reducedMotion.matches) {
+    document.querySelectorAll<HTMLElement>('[data-hero]').forEach(initHero);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding-block: clamp(5rem, 4rem + 4vw, 8rem) var(--space-xl);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ---- Titre : Mango SemiBold 200 px / 90 %, 28 px entre les lignes (Figma) ---- */
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: var(--step-display);
+    font-weight: 600;
+    line-height: var(--leading-display);
+    text-transform: uppercase;
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  /* Figma rogne les blocs de texte à la hauteur des capitales : on fait de même quand c'est possible. */
+  @supports (text-box: trim-both cap alphabetic) {
+    .hero__title {
+      gap: 0.14em;
+    }
+    .hero__line {
+      text-box: trim-both cap alphabetic;
+    }
+  }
+
+  .hero__line[data-color='violet-intense'] {
+    color: var(--violet-intense);
+  }
+  .hero__line[data-color='encre'] {
+    color: var(--encre);
+  }
+  /* Rose pâle : choix de design assumé (contraste < 3:1 sur ce fond, cf. docs/AVANCEMENT.md). */
+  .hero__line[data-color='rose-pale'] {
+    color: var(--rose-pale);
+  }
+
+  .hero__word {
+    display: inline-block;
+  }
+
+  .hero.is-interactive .hero__word[data-hero-word] {
+    cursor: default;
+  }
+
+  /* ---- Texte de démarche : Kalice 20 px / 140 %, violet intense ---- */
+  .hero__intro {
+    max-inline-size: 36em;
+    margin-block-start: 1.75rem;
+    color: var(--violet-intense);
+    font-size: var(--step-body);
+    line-height: var(--leading-body);
+    text-wrap: balance;
+  }
+
+  /* ---- Photos de survol (280 × 380 px, coins 6 px) ---- */
+  .hero__photo {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: clamp(11rem, 19.5vw, 17.5rem);
+    block-size: auto;
+    aspect-ratio: 280 / 380;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: var(--mauve-200);
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  @media not ((hover: hover) and (pointer: fine)) {
+    .hero__photo {
+      display: none;
+    }
+  }
+</style>
