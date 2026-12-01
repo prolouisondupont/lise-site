@@ -8,7 +8,7 @@ Vercel · Supabase (suivi des consultations, pas encore activé) · CSS natif.
 
 ## Démarrage
 
-Prérequis : Node.js 24 LTS (voir `.nvmrc`, Node ≥ 22.23.4) et pnpm.
+Prérequis : Node.js 24 (voir `.nvmrc`) et pnpm 12.
 
 ```sh
 pnpm install
@@ -90,3 +90,9 @@ supabase/migrations/        SQL de la table `visits`
 
 Table `visits` : RLS activé, aucune policy (aucune lecture publique). Pas d'IP ni de cookie ;
 user agent haché, referrer réduit au nom de domaine.
+
+## Suivi du projet
+
+- [CHANGELOG.md](CHANGELOG.md) : historique des versions.
+- [docs/AVANCEMENT.md](docs/AVANCEMENT.md) : état du projet, décisions et prochaines étapes
+  (à partager avec Claude chat via son lien GitHub « raw »).

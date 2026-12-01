@@ -1,0 +1,36 @@
+# Changelog
+
+Toutes les évolutions notables du site sont consignées ici.
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; dates au format AAAA-MM-JJ.
+
+## [Non publié]
+
+## [0.1.1] — 2026-12-01
+
+### Corrigé
+- Build Vercel : échec `PUBLIC_SANITY_PROJECT_ID is missing`. Le project ID et le dataset Sanity
+  (publics) ont désormais une valeur par défaut, le site public se construit sans variables.
+- Node.js fixé à `24.x` (`engines`) : Vercel utilisait la 26.x, non supportée par ses fonctions.
+
+### Ajouté
+- `CHANGELOG.md` et `docs/AVANCEMENT.md` (état du projet, à partager avec Claude chat).
+
+## [0.1.0] — 2026-12-01
+
+Initialisation du projet — aucune section de contenu encore intégrée.
+
+### Ajouté
+- Astro 7.4 en TypeScript strict, pnpm 12 (`nodeLinker: hoisted`), adapter Vercel :
+  pages publiques pré-rendues, routes `/preview/*` et `/api/*` rendues côté serveur.
+- Sanity 6 : projet « Lise — CCNT » (`l6lwv33x`, dataset `production`), Studio embarqué sur `/admin`
+  en français, Presentation Tool (« Aperçu en direct »), draft mode par cookie, overlays Visual Editing.
+- Schémas `settings` (singleton) et `page` (4 documents fixes : accueil, danser, regarder, raconter),
+  objet `seo`. Contenu initial créé et publié. Types générés avec TypeGen.
+- Fondations design : tokens de couleurs, échelle typographique fluide (`clamp()`),
+  `@font-face` Mango Grotesque (woff2), reset, layout de base `lang="fr"`, navigation en pilule
+  (d'après Figma, frame 37:301), lien d'évitement « Aller au contenu ».
+- Supabase : migration de la table `visits` (RLS sans policy) et endpoint `/api/visit`, désactivé.
+- `.env.example`, README de démarrage.
+
+### À faire
+- Polices Kalice sous licence web (les fichiers « Trial » sont interdits sur un site).

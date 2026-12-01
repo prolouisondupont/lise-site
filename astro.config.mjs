@@ -9,6 +9,11 @@ import { loadEnv } from 'vite';
 // on lit les variables publiques Sanity via loadEnv (fichiers .env + process.env).
 const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
 
+// Identifiants publics (non secrets) : valeurs par défaut pour que le build passe
+// même sans variables d'environnement. Garder en phase avec src/sanity/env.ts.
+const SANITY_PROJECT_ID = env.PUBLIC_SANITY_PROJECT_ID || 'l6lwv33x';
+const SANITY_DATASET = env.PUBLIC_SANITY_DATASET || 'production';
+
 export default defineConfig({
   site: env.PUBLIC_SITE_URL || undefined,
 
@@ -19,8 +24,8 @@ export default defineConfig({
 
   integrations: [
     sanity({
-      projectId: env.PUBLIC_SANITY_PROJECT_ID,
-      dataset: env.PUBLIC_SANITY_DATASET || 'production',
+      projectId: SANITY_PROJECT_ID,
+      dataset: SANITY_DATASET,
       apiVersion: '2026-12-01',
       useCdn: false,
       // Studio embarqué. En output static, le Studio est une page unique
@@ -34,8 +39,8 @@ export default defineConfig({
 
   env: {
     schema: {
-      PUBLIC_SANITY_PROJECT_ID: envField.string({ context: 'client', access: 'public' }),
-      PUBLIC_SANITY_DATASET: envField.string({ context: 'client', access: 'public', default: 'production' }),
+      PUBLIC_SANITY_PROJECT_ID: envField.string({ context: 'client', access: 'public', default: SANITY_PROJECT_ID }),
+      PUBLIC_SANITY_DATASET: envField.string({ context: 'client', access: 'public', default: SANITY_DATASET }),
       PUBLIC_SANITY_VISUAL_EDITING_ENABLED: envField.boolean({ context: 'server', access: 'public', default: false }),
       SANITY_API_READ_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
       VISITS_TRACKING_ENABLED: envField.boolean({ context: 'server', access: 'public', default: false }),
