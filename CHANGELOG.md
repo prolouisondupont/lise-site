@@ -5,6 +5,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Modifié
+- Polices : Kalice est utilisée via `local()` quand la version d'essai (Kalice Trial) est installée
+  sur l'ordinateur (usage autorisé par la licence d'essai). Aucun fichier Trial n'est publié ;
+  les woff2 sous licence web prendront le relais après achat.
+
 ### Configuration
 - Mise en ligne sur Vercel (production publique), variables d'environnement, Deploy Hook,
   webhook Sanity → Vercel, CORS Sanity pour le domaine de production.

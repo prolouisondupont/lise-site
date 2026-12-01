@@ -23,16 +23,22 @@
 /*
  * Kalice (+ italique) — récits, citations, texte courant.
  *
- * TODO(polices) : déposer les fichiers Kalice SOUS LICENCE WEB dans public/fonts/kalice/
- * avec ces noms exacts :
- *   Kalice-Regular.woff2 · Kalice-Italic.woff2
- * Ne pas utiliser les fichiers « KaliceTrial » : leur licence interdit tout usage
- * sur un site web, la conversion en woff2 et la publication.
- * En attendant, le texte s'affiche dans la police de secours (Georgia).
+ * 1. local('Kalice Trial …') : en attendant la licence, la police d'essai INSTALLÉE sur
+ *    l'ordinateur (usage autorisé par la licence d'essai) est utilisée par le navigateur.
+ *    Aucun fichier Trial n'est embarqué, converti ni publié avec le site.
+ * 2. url(…woff2) : TODO(polices) — après achat de la licence web, déposer dans
+ *    public/fonts/kalice/ : Kalice-Regular.woff2 · Kalice-Italic.woff2
+ *    (puis retirer les lignes local('Kalice Trial …')).
+ * Sans l'un ni l'autre, le texte s'affiche dans la police de secours (Georgia).
  */
 @font-face {
   font-family: 'Kalice';
-  src: url('/fonts/kalice/Kalice-Regular.woff2') format('woff2');
+  src:
+    local('Kalice Regular'),
+    local('Kalice-Regular'),
+    local('Kalice Trial Regular'),
+    local('KaliceTrial-Regular'),
+    url('/fonts/kalice/Kalice-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -40,7 +46,12 @@
 
 @font-face {
   font-family: 'Kalice';
-  src: url('/fonts/kalice/Kalice-Italic.woff2') format('woff2');
+  src:
+    local('Kalice Italic'),
+    local('Kalice-Italic'),
+    local('Kalice Trial Italic'),
+    local('KaliceTrial-Italic'),
+    url('/fonts/kalice/Kalice-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;

@@ -104,9 +104,10 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 
 - **Lise pas encore invitée** dans le projet Sanity (rôle Editor).
 - Variables Vercel définies pour Production uniquement (les déploiements de branche n'ont pas la prévisualisation).
-- **Polices Kalice** : seuls des fichiers d'essai (« KaliceTrial ») sont disponibles. Leur licence
-  interdit l'usage sur un site web → le texte courant s'affiche en Georgia en attendant les fichiers
-  sous licence web (`Kalice-Regular.woff2`, `Kalice-Italic.woff2`).
+- **Polices Kalice** : licence web pas encore achetée (prévu). En attendant, le site utilise Kalice via
+  `local('Kalice Trial')` : elle s'affiche sur les ordinateurs où la version d'essai est installée
+  (celui de Louison), Georgia ailleurs. Aucun fichier Trial n'est publié (licence d'essai : interdit sur
+  un site). Après achat : déposer `Kalice-Regular.woff2` et `Kalice-Italic.woff2` dans `public/fonts/kalice/`.
 
 ## Prochaines étapes
 
@@ -119,10 +120,10 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 
 ## Questions ouvertes
 
-- Achat de la licence web Kalice (ou fichiers déjà disponibles chez Lise ?).
+- Achat de la licence web Kalice (prévu par Louison).
 - Domaine personnalisé pour le site ?
-- Couleur des liens inactifs de la nav : la maquette Figma semble plus sombre que `--lilas` (#CAADFF) ;
-  on a suivi CLAUDE.md (lilas). À confirmer avec Lise.
+- Liens inactifs de la nav : Figma = lilas à 55 % d'opacité (contraste 2,75:1, sous le seuil AA 4,5:1).
+  Proposition : 82 % (≈ 4,6:1). En attente de décision.
 
 ## Arborescence clé
 
