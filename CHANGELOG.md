@@ -5,6 +5,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Corrigé
+- Fond dégradé fidèle à Figma : les halos sont dessinés dans le cadre 400 × 520 puis le cadre est étiré
+  (flou anisotrope comme la contrainte « Scale » de Figma) → bandes nettes au lieu d'un dégradé délavé.
+- Grain neutre : textures de bruit calculées en sRGB et opaques ; elles n'éclaircissent plus le fond
+  (auparavant +11 de luminosité). Grain de film à 35 % en overlay.
+
+### Modifié (fond)
+- Grandes trajectoires lentes : la bande sombre du haut traverse l'écran (≈ ± 470 px en 1440 px) et
+  descend derrière le titre ; cycles de 26 à 34 s. Contraste validé (DANSER ≥ 3,20:1, démarche ≥ 4,57:1).
+- Page de test /labo/fonds retirée.
+
 ### Ajouté
 - **Grain de film animé** (composant `<FilmGrain>`) sur l'Accueil : calque plein écran, bruit SVG fin
   en fusion « overlay » qui saute ~12 fois/s ; CSS uniquement, immobile avec `prefers-reduced-motion`.

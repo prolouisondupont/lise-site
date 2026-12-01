@@ -1,85 +1,75 @@
 ---
-// Fond « dégradé + flou + grain » (CLAUDE.md §3).
-// Valeurs reprises des composants Figma « Fond dégradé/… » (page Style Guide) :
-// couleur de base + halos elliptiques (position/taille en % du cadre 400 × 520),
-// flou gaussien σ = 55 px à cette échelle, qui suit la taille du cadre (contrainte Scale).
+// Fond « dégradé + flou + grain » (CLAUDE.md §3) — rendu identique au composant Figma.
 //
-// Mouvement : chaque halo suit une trajectoire en boucle (3 étapes + retour), avec des durées
-// différentes pour que le fond « coule » sans jamais se répéter à l'identique.
-// Les trajectoires sont validées par simulation : le texte posé sur le fond garde son contraste
-// AA sur toutes les combinaisons de positions (cf. docs/AVANCEMENT.md).
+// Comme dans Figma, les halos sont dessinés dans un cadre de 400 × 520 px (valeurs exactes du
+// composant « Fond dégradé/… »), floutés à σ = 55 px, puis le cadre entier est ÉTIRÉ à la taille
+// du conteneur (contrainte « Scale ») : sur un écran large, le flou devient très large
+// horizontalement et plus serré verticalement, ce qui donne les bandes nettes de la maquette.
+//
+// Mouvement : chaque halo suit une grande trajectoire lente en boucle (3 étapes + retour) ;
+// le halo sombre du haut traverse l'écran et descend derrière le titre. Les trajectoires sont
+// validées par simulation : le texte garde son contraste AA sur toutes les positions
+// (cf. docs/AVANCEMENT.md — ne pas les amplifier sans refaire la simulation).
 // Immobile avec prefers-reduced-motion.
 
 export type GradientVariant = 'lavande';
 
-/** Étape de trajectoire : décalage (dx, dy) en unités du cadre 400 × 520 et échelle. */
+/** Étape de trajectoire : décalage (dx, dy) en px du cadre 400 × 520, et échelle. */
 type Step = [dx: number, dy: number, scale: number];
 
 interface HaloDef {
   color: string;
+  /** Ellipse Figma : centre et rayons en px du cadre 400 × 520. */
   cx: number;
   cy: number;
   rx: number;
   ry: number;
   path: [Step, Step, Step];
+  /** Durée d'une boucle, en secondes. */
   duration: number;
 }
-
-const FRAME = { width: 400, height: 520 };
 
 const VARIANTS: Record<GradientVariant, { base: string; halos: HaloDef[] }> = {
   // Figma 27:28 « Fond dégradé/Lavande » — bandes horizontales lavande / pervenche.
   lavande: {
     base: '#b6a7c3',
     halos: [
-      { color: '#837cab', cx: 200, cy: 50, rx: 260, ry: 130, duration: 16, path: [[40, 25, 1.08], [-35, 15, 0.95], [20, -10, 1.04]] },
-      { color: '#c9b7c7', cx: 200, cy: 260, rx: 240, ry: 90, duration: 19, path: [[-45, 20, 1.1], [30, -15, 0.95], [-15, 30, 1.05]] },
-      { color: '#938bb4', cx: 180, cy: 400, rx: 260, ry: 100, duration: 23, path: [[35, -25, 1.06], [-40, 10, 1.1], [10, 25, 0.96]] },
-      { color: '#d8c5cc', cx: 240, cy: 500, rx: 200, ry: 100, duration: 17, path: [[-50, -20, 1.12], [40, -35, 1], [-20, 10, 1.06]] },
+      // Bande sombre du haut : traverse l'écran et descend derrière le titre.
+      { color: '#837cab', cx: 200, cy: 50, rx: 260, ry: 130, duration: 30, path: [[-120, 60, 1.05], [80, 150, 0.95], [130, 30, 1.08]] },
+      { color: '#c9b7c7', cx: 200, cy: 260, rx: 240, ry: 90, duration: 26, path: [[90, -40, 1.1], [-100, 30, 1], [40, 60, 1.05]] },
+      // Bande sombre du bas : glisse surtout latéralement (texte de démarche au-dessus).
+      { color: '#938bb4', cx: 180, cy: 400, rx: 260, ry: 100, duration: 34, path: [[-110, 10, 1.05], [70, -10, 1], [120, 20, 1.08]] },
+      { color: '#d8c5cc', cx: 240, cy: 500, rx: 200, ry: 100, duration: 28, path: [[-110, -40, 1.1], [70, -60, 1.05], [-50, 0, 1.12]] },
     ],
   },
 };
 
-/** Surcharge des couleurs (page de test /labo/fonds) : même géométrie, autres teintes. */
-export interface GradientPalette {
-  base: string;
-  halos: string[];
-}
-
 interface Props {
   variant?: GradientVariant;
-  palette?: GradientPalette | undefined;
   class?: string;
 }
 
-const { variant = 'lavande', palette, class: className } = Astro.props;
-const definition = VARIANTS[variant] ?? VARIANTS.lavande;
-const base = palette?.base ?? definition.base;
-const halos = definition.halos.map((h, i) => ({ ...h, color: palette?.halos[i] ?? h.color }));
-const pct = (n: number) => `${n.toFixed(3)}%`;
+const { variant = 'lavande', class: className } = Astro.props;
+const { base, halos } = VARIANTS[variant] ?? VARIANTS.lavande;
 
-/** Styles en ligne d'un halo : rectangle englobant (en % du cadre) + trajectoire (en % du halo). */
 function haloStyle(h: HaloDef, index: number) {
-  const w = 2 * h.rx;
-  const hh = 2 * h.ry;
-  const vars = h.path
-    .map(([dx, dy, s], i) => `--p${i + 1}x: ${pct((dx / w) * 100)}; --p${i + 1}y: ${pct((dy / hh) * 100)}; --p${i + 1}s: ${s};`)
+  const steps = h.path
+    .map(([dx, dy, s], i) => `--p${i + 1}x: ${dx}px; --p${i + 1}y: ${dy}px; --p${i + 1}s: ${s};`)
     .join(' ');
   return [
     `--gb-color: ${h.color};`,
-    `left: ${pct(((h.cx - h.rx) / FRAME.width) * 100)};`,
-    `top: ${pct(((h.cy - h.ry) / FRAME.height) * 100)};`,
-    `width: ${pct((w / FRAME.width) * 100)};`,
-    `height: ${pct((hh / FRAME.height) * 100)};`,
-    `--gb-duration: ${h.duration}s;`,
-    `--gb-delay: ${-index * 4.5}s;`,
-    vars,
+    `left: ${h.cx - h.rx}px; top: ${h.cy - h.ry}px;`,
+    `width: ${2 * h.rx}px; height: ${2 * h.ry}px;`,
+    `--gb-duration: ${h.duration}s; --gb-delay: ${-index * 7}s;`,
+    steps,
   ].join(' ');
 }
 ---
 
 <div class:list={['gradient-bg', className]} style={`--gb-base: ${base}`} data-variant={variant} aria-hidden="true">
-  {halos.map((h, i) => <span class="gradient-bg__halo" style={haloStyle(h, i)} />)}
+  <div class="gradient-bg__stage">
+    {halos.map((h, i) => <span class="gradient-bg__halo" style={haloStyle(h, i)} />)}
+  </div>
 </div>
 
 <style>
@@ -93,18 +83,25 @@ function haloStyle(h: HaloDef, index: number) {
     pointer-events: none;
   }
 
+  /* Cadre Figma 400 × 520, étiré à la taille du conteneur (largeur / 400, hauteur / 520). */
+  .gradient-bg__stage {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 400px;
+    height: 520px;
+    transform-origin: 0 0;
+    transform: scale(3.6, 1.731); /* repli : 1440 × 900 */
+    transform: scale(tan(atan2(100cqw, 400px)), tan(atan2(100cqh, 520px)));
+  }
+
   .gradient-bg__halo {
     position: absolute;
     border-radius: 50%;
     background-color: var(--gb-color);
-    /*
-     * σ Figma = 55 px pour un cadre 400 × 520, mis à l'échelle du cadre réel.
-     * 9cqmax approche la moyenne des deux facteurs d'échelle (≈ 130 px en 1440 × 900).
-     */
-    filter: blur(9vmax);
-    filter: blur(9cqmax);
+    filter: blur(55px); /* σ du composant Figma, dans le cadre 400 × 520 */
     will-change: transform;
-    animation: gb-flow var(--gb-duration, 20s) ease-in-out var(--gb-delay, 0s) infinite;
+    animation: gb-flow var(--gb-duration, 30s) ease-in-out var(--gb-delay, 0s) infinite;
   }
 
   @keyframes gb-flow {
@@ -128,9 +125,10 @@ function haloStyle(h: HaloDef, index: number) {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Bruit neutre (calcul sRGB, opaque) : texture sans éclaircir ni griser le dégradé. */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27g%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270.33%200.33%200.33%200%200%200.33%200.33%200.33%200%200%200.33%200.33%200.33%200%200%200%200%200%200%201%27%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%27linear%27%20slope%3D%271.6%27%20intercept%3D%27-0.3%27%2F%3E%3CfeFuncG%20type%3D%27linear%27%20slope%3D%271.6%27%20intercept%3D%27-0.3%27%2F%3E%3CfeFuncB%20type%3D%27linear%27%20slope%3D%271.6%27%20intercept%3D%27-0.3%27%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23g)%27%2F%3E%3C%2Fsvg%3E");
     background-size: 220px 220px;
-    opacity: 0.22;
+    opacity: 0.35;
     mix-blend-mode: soft-light;
   }
 

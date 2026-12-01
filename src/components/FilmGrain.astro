@@ -10,7 +10,7 @@ interface Props {
   intensity?: number;
 }
 
-const { intensity = 0.55 } = Astro.props;
+const { intensity = 0.35 } = Astro.props;
 ---
 
 <div class="film-grain" style={`--film-grain-opacity: ${intensity}`} aria-hidden="true"></div>
@@ -22,7 +22,7 @@ const { intensity = 0.55 } = Astro.props;
     z-index: 150;
     overflow: hidden;
     pointer-events: none;
-    opacity: var(--film-grain-opacity, 0.55);
+    opacity: var(--film-grain-opacity, 0.35);
     mix-blend-mode: overlay;
   }
 
@@ -30,8 +30,11 @@ const { intensity = 0.55 } = Astro.props;
     content: '';
     position: absolute;
     inset: -50%;
-    /* Bruit fin et contrasté, en niveaux de gris centrés sur le gris moyen (neutre en overlay). */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    /*
+     * Bruit fin et contrasté, en niveaux de gris centrés sur le gris moyen, opaque, calculé en sRGB
+     * (color-interpolation-filters) : neutre en « overlay », les couleurs du fond restent celles de Figma.
+     */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27g%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%272%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270.33%200.33%200.33%200%200%200.33%200.33%200.33%200%200%200.33%200.33%200.33%200%200%200%200%200%200%201%27%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%27linear%27%20slope%3D%272.2%27%20intercept%3D%27-0.6%27%2F%3E%3CfeFuncG%20type%3D%27linear%27%20slope%3D%272.2%27%20intercept%3D%27-0.6%27%2F%3E%3CfeFuncB%20type%3D%27linear%27%20slope%3D%272.2%27%20intercept%3D%27-0.6%27%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23g)%27%2F%3E%3C%2Fsvg%3E");
     background-size: 160px 160px;
     will-change: transform;
     animation: film-grain 0.8s steps(1, end) infinite;

@@ -100,10 +100,15 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     texte de démarche (Kalice 20 px, violet intense). Textes de démo = textes de la maquette.
   - Fond `<GradientBackground variant="lavande">` : valeurs exactes du composant Figma 27:28 (base #B6A7C3,
     halos #837CAB / #C9B7C7 / #938BB4 / #D8C5CC, flou σ 55 px à l'échelle 400 × 520), grain SVG fixe.
-    Le dégradé **bouge** : chaque halo suit une trajectoire en boucle (3 étapes, ≈ 140 px d'amplitude en
-    1440 px, cycles de 16 à 23 s décalés). Demandé par Louison le 2026-12-01.
+    **Rendu identique à Figma** : halos dessinés dans le cadre 400 × 520 (flou 55 px) puis cadre étiré à la taille
+    de l'écran (`scale(tan(atan2(100cqw, 400px)), …)`), comme la contrainte « Scale » → flou anisotrope et bandes
+    nettes. Couleurs mesurées à quelques unités près de la maquette.
+    Le dégradé **bouge** (demande de Louison) : la bande sombre du haut traverse l'écran (≈ ± 470 px en 1440 px) et
+    descend derrière DANSER/REGARDER ; la bande sombre du bas glisse latéralement (le texte de démarche est
+    au-dessus) ; cycles lents de 26 à 34 s.
+  - Grains **neutres** (bruit SVG calculé en sRGB, opaque) : ils texturent sans éclaircir les couleurs.
   - **Grain de film animé** plein écran sur l'Accueil (`<FilmGrain>`, inspiré de l'effet « film grain » d'Osmo) :
-    bruit SVG fin en fusion overlay, ~12 sauts/s, CSS seul. Activé par `filmGrain` sur le layout (Accueil uniquement).
+    bruit SVG fin en fusion overlay à 35 %, ~12 sauts/s, CSS seul. Activé par `filmGrain` sur le layout (Accueil uniquement).
   - Survol d'un verbe → sa photo (280 × 380, coins 6 px) apparaît sous le curseur et le suit (GSAP),
     derrière le texte. Ordinateur uniquement ; rien avec `prefers-reduced-motion` ; contenu complet sans JS.
   - Photos : REGARDER = photo du CCNT (importée de la maquette), DANSER = photo de Lise (ajoutée par Louison
@@ -117,8 +122,12 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     SEO 63 dans les deux cas, uniquement à cause de l'en-tête `X-Robots-Tag: noindex` ajouté par Vercel sur
     l'adresse *.vercel.app (disparaîtra avec un domaine personnalisé).
   - Contrastes mesurés sur le fond reconstitué, sur toutes les combinaisons de positions des halos en mouvement :
-    DANSER ≥ 3,25:1, REGARDER ≥ 7,2:1, texte de démarche ≥ 4,57:1 (AA, marge faible : ne pas assombrir le fond
-    ni amplifier les trajectoires sans refaire la simulation). **RACONTER rose pâle ≈ 1,8:1 : choix de design
+    DANSER ≥ 3,20:1, REGARDER ≥ 5,7:1, texte de démarche ≥ 4,57:1 (AA, marge faible : ne pas assombrir le fond
+    ni amplifier les trajectoires sans refaire la simulation).
+  - Variantes de couleurs plus saturées testées (luminance conservée, contraste validé), non retenues pour
+    l'instant — à réappliquer si besoin (base puis halos haut → bas) :
+    B saturé `#bda3d2` / `#8576c7 #d2b3ce #9686cc #e2c2ce` · C vif `#c39ee2` / `#896fe3 #daafd6 #9980e4 #ebbecf` ·
+    D contrasté `#bfa1d7` / `#7479d3 #ddb0c1 #8a88d7 #e7c1bb`. **RACONTER rose pâle ≈ 1,8:1 : choix de design
     assumé** (validé par Louison le 2026-12-01), sous le seuil AA de 3:1 pour le très grand texte.
 
 ### Supabase (préparé, inactif)
