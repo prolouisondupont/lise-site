@@ -16,8 +16,8 @@
 | Cahier des charges (brut) | https://raw.githubusercontent.com/prolouisondupont/lise-site/main/CLAUDE.md |
 | Changelog (brut) | https://raw.githubusercontent.com/prolouisondupont/lise-site/main/CHANGELOG.md |
 | Maquettes Figma | https://www.figma.com/design/RDPIuKVZb1aeO2bza9b2Ke/Lise---Site |
-| Site (Vercel, production) | https://lise-site-louison-dupont-s-projects.vercel.app (protégé par Vercel Authentication pour l'instant) |
-| Studio Sanity | `<url du site>/admin` (local : http://localhost:4321/admin) |
+| Site (Vercel, production) | https://lise-site-louison-dupont-s-projects.vercel.app |
+| Studio Sanity | https://lise-site-louison-dupont-s-projects.vercel.app/admin (local : http://localhost:4321/admin) |
 
 ## Le projet en bref
 
@@ -67,9 +67,11 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 
 ### Infrastructure
 - [x] Projet Astro + TypeScript strict, build OK, `astro check` sans erreur.
-- [x] Dépôt GitHub, projet Vercel importé.
+- [x] Dépôt GitHub, projet Vercel importé et déployé (production OK : 4 pages, Studio, routes de prévisualisation).
+- [x] Vercel : variables de production (`SANITY_API_READ_TOKEN`, `PUBLIC_SANITY_VISUAL_EDITING_ENABLED`, `PUBLIC_SITE_URL`), Deploy Hook, Vercel Authentication désactivée (site public).
+- [x] Webhook Sanity → Deploy Hook Vercel (publication = rebuild).
 - [x] Projet Sanity `l6lwv33x` (organisation Glas Design), dataset `production` (public).
-- [x] CORS Sanity : `http://localhost:4321` (avec credentials).
+- [x] CORS Sanity (avec credentials) : `http://localhost:4321`, `http://localhost:3333`, URL de production Vercel.
 
 ### Sanity
 - [x] Schéma `settings` (singleton « Réglages du site ») : nom du site, CV (PDF), menu de navigation
@@ -99,16 +101,16 @@ Prévu plus tard (pas encore installé) : GSAP + ScrollTrigger, Lenis, View Tran
 
 ## En cours / bloquants
 
-- **Configuration Vercel** (côté Louison) : variables d'environnement, Deploy Hook, protection des déploiements.
-- **Webhook Sanity → Vercel** : pas encore créé.
+- **Lise pas encore invitée** dans le projet Sanity (rôle Editor).
+- Variables Vercel définies pour Production uniquement (les déploiements de branche n'ont pas la prévisualisation).
 - **Polices Kalice** : seuls des fichiers d'essai (« KaliceTrial ») sont disponibles. Leur licence
   interdit l'usage sur un site web → le texte courant s'affiche en Georgia en attendant les fichiers
   sous licence web (`Kalice-Regular.woff2`, `Kalice-Italic.woff2`).
-- **Visual Editing non testé en conditions réelles** (nécessite une connexion au Studio dans un navigateur).
+- **Visual Editing et webhook à tester en conditions réelles** (connexion au Studio dans un navigateur, publication → rebuild).
 
 ## Prochaines étapes
 
-1. Finir la configuration Vercel + webhook Sanity, vérifier le site et le Studio en production.
+1. Tester en production : Aperçu en direct dans le Studio, puis publication → rebuild Vercel.
 2. Intégrer les sections une par une, page par page (méthode CLAUDE.md §9) :
    lire la section dans Figma → schéma Sanity + contenu de démo → composant Astro + requête GROQ →
    animation → vérifications (desktop/mobile, contraste, clavier, `prefers-reduced-motion`, Lighthouse) → commit.
