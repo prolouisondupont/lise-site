@@ -31,67 +31,80 @@ a {
   color: var(--encre);
 }
 
-/* ---- Rôles typographiques (cf. Style Guide) ---- */
+/* ---- Rôles typographiques (Style Guide v2) : la hiérarchie vient de la taille, jamais du gras ---- */
 .t-display,
-.t-h1,
-.t-h2,
-.t-h3,
-.t-chiffre,
-.t-label {
+.t-section,
+.t-bloc,
+.t-carte,
+.t-surtitre {
   font-family: var(--font-display);
-  text-transform: uppercase; /* Mango : capitales uniquement */
   font-weight: 400;
+  line-height: var(--leading-titre);
 }
 
 .t-display {
   font-size: var(--step-display);
-  line-height: var(--leading-display);
-  font-weight: 600;
 }
 
-.t-h1 {
-  font-size: var(--step-h1);
-  line-height: var(--leading-h1);
+.t-section {
+  font-size: var(--step-section);
 }
 
-.t-h2 {
-  font-size: var(--step-h2);
-  line-height: var(--leading-h2);
+.t-bloc {
+  font-size: var(--step-bloc);
 }
 
-.t-h3 {
-  font-size: var(--step-h3);
-  line-height: var(--leading-h3);
+.t-carte {
+  font-size: var(--step-carte);
 }
 
-.t-chiffre {
-  font-size: var(--step-chiffre);
-  line-height: var(--leading-chiffre);
+.t-surtitre {
+  font-size: var(--step-surtitre);
+  letter-spacing: var(--tracking-surtitre);
+  text-transform: uppercase;
 }
 
-.t-label {
-  font-size: var(--step-label);
-  letter-spacing: var(--tracking-label);
-  line-height: 1;
+.t-chapeau {
+  font-size: var(--step-chapeau);
+  line-height: var(--leading-chapeau);
 }
 
-.t-lead {
-  font-size: var(--step-lead);
-  line-height: var(--leading-lead);
+/* Récits : justifiés comme la maquette dès 768 px ; à gauche sur mobile (colonnes trop étroites). */
+.t-recit {
+  font-size: var(--step-body);
+  line-height: var(--leading-body);
 }
 
-.t-quote {
-  font-size: var(--step-lead);
-  line-height: var(--leading-lead);
-  font-style: italic;
+.t-recit p + p {
+  margin-block-start: 1.3em;
 }
 
-.t-caption {
-  font-size: var(--step-caption);
-  font-style: italic;
+@media (min-width: 48rem) {
+  .t-recit {
+    text-align: justify;
+  }
+  /* « pretty » + justify : Chromium étire parfois la dernière ligne. */
+  .t-recit p {
+    text-wrap: wrap;
+  }
+}
+
+.t-legende {
+  color: var(--legende-text);
+  font-size: var(--step-legende);
+  font-weight: 500;
 }
 
 /* ---- Utilitaires ---- */
+/* Colonne de contenu des pages (1145 px en 1440). */
+.column {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: calc(var(--content) + 2 * var(--page-inset));
+  margin-inline: auto;
+  padding-inline: var(--page-inset);
+}
+
 .container {
   width: min(100% - 2 * var(--gutter), var(--content-max));
   margin-inline: auto;
@@ -117,7 +130,7 @@ a {
   color: var(--creme-50);
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
+  letter-spacing: var(--tracking-nav);
   text-decoration: none;
   transform: translateY(-200%);
 }

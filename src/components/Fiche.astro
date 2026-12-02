@@ -1,0 +1,93 @@
+---
+// Fiche format — Figma 69:744 (Danser) / 69:783 + 69:784 (Regarder). Intitulés en gras ; le premier est
+// surligné au scroll, puis le surligneur suit la ligne survolée (souris).
+import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
+
+type Section = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['sections']>[number];
+type Format = NonNullable<Extract<Section, { _type: 'capsule' }>['format']>;
+
+interface Props {
+  format: Format;
+  animate?: boolean;
+}
+
+const { format, animate = true } = Astro.props;
+
+const rows = [
+  { label: 'Concept', text: format.concept },
+  { label: 'Objectif', text: format.objectif },
+  { label: 'Publication', text: format.publication },
+  { label: 'Réalisation', text: format.realisation },
+  { label: 'Déclinaison', text: format.declinaison },
+].filter((row) => row.text);
+---
+
+<aside class:list={['fiche', animate && 'is-told tell-on-scroll']} data-reveal>
+  <h3 class="fiche__title t-bloc told-rise">Fiche format</h3>
+  <dl class="fiche__rows">
+    {
+      rows.map((row, index) => (
+        <div class="fiche__row told-rise" style={`--delay: ${150 + index * 110}ms`}>
+          <dt>{row.label}</dt>
+          {' : '}
+          <dd>{row.text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</aside>
+
+<style>
+  .fiche__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    margin-block-start: clamp(1.25rem, 1.8vw, 1.625rem);
+    color: var(--fiche-text);
+    font-size: var(--step-body);
+    font-weight: 500;
+    line-height: var(--leading-fiche);
+    letter-spacing: -0.019em;
+  }
+
+  .fiche__row dt,
+  .fiche__row dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .fiche__row dt {
+    font-weight: 700;
+    background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 0 1em no-repeat;
+    transition: background-size 0.5s var(--ease-out);
+  }
+
+  .fiche__row:first-child dt {
+    background-size: 100% 1em;
+  }
+
+  /* Le trait de surligneur part quand la fiche apparaît. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .fiche.is-told:not(.is-in) .fiche__row:first-child dt {
+      background-size: 0 1em;
+    }
+    .fiche.is-told.is-in:not(:hover) .fiche__row:first-child dt {
+      transition-delay: 0.7s;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fiche__rows:has(.fiche__row:hover) .fiche__row:not(:hover) dt {
+      background-size: 0 1em;
+    }
+    .fiche__rows .fiche__row:hover dt {
+      background-size: 100% 1em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fiche__row dt {
+      transition: none;
+    }
+  }
+</style>

@@ -1,11 +1,9 @@
 ---
-// Hero des pages intérieures — Figma « Mid-fi — Danser », 63:314 :
-// titre en très grand, accroche, aligné en bas à gauche sur un fond dégradé animé.
+// Hero des pages intérieures — Figma 69:458 / 69:790 : titre en très grand et accroche, en encre,
+// sur le dégradé de la page (posé par PageView : il descend sous le début de la première section).
 // Même arrivée « récit » que l'Accueil (styles/storytelling.css).
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
-import FilmGrain from '../FilmGrain.astro';
-import GradientBackground, { type GradientVariant } from '../GradientBackground.astro';
 import TellText from '../TellText.astro';
 import TellTitle from '../TellTitle.astro';
 import { tellTitle } from '../../lib/storytelling';
@@ -19,75 +17,48 @@ interface Props {
 }
 
 const { hero, fallbackTitle, animate = true } = Astro.props;
-const background = (stegaClean(hero.background) || 'aube') as GradientVariant;
 const title = hero.title || fallbackTitle || '';
 const intro = hero.intro ?? [];
 const { end } = tellTitle(stegaClean(title));
 ---
 
 <section class:list={['hero-inner', animate && 'is-told']} aria-labelledby="hero-title">
-  <GradientBackground variant={background} />
-
-  <div class="hero-inner__content">
-    <h1 id="hero-title" class="hero-inner__title">
+  <div class="column">
+    <h1 id="hero-title" class="hero-inner__title t-display">
       <TellTitle text={title} animate={animate} />
     </h1>
     {
       intro.length > 0 && (
-        <div class="hero-inner__intro">
+        <div class="hero-inner__intro t-chapeau">
           <TellText blocks={intro} start={end + 150} pace={2.4} />
         </div>
       )
     }
   </div>
-
-  <FilmGrain contained />
 </section>
 
 <style>
+  /* Maquette : titre à 248 px du haut ; 163 px entre l'accroche et le titre de la première section. */
   .hero-inner {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: clamp(30rem, 44.444vw, 40rem); /* 640 px */
-    padding-block: 7rem clamp(3rem, 6.667vw, 6rem);
-    overflow: hidden;
-  }
-
-  .hero-inner__content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    inline-size: 100%;
-    max-inline-size: var(--content-max);
-    margin-inline: auto;
-    padding-inline: var(--page-inset);
-    color: var(--violet-intense);
+    padding-block: clamp(8rem, 17.222vw, 15.5rem) clamp(5rem, 11.319vw, 10.1875rem);
   }
 
   .hero-inner__title {
-    font-family: var(--font-display);
-    font-size: var(--step-display);
-    font-weight: 600;
-    line-height: var(--leading-display);
-    text-transform: uppercase;
-  }
-
-  @supports (text-box: trim-both cap alphabetic) {
-    .hero-inner__title {
-      text-box: trim-both cap alphabetic;
-      margin-block-end: 0.25rem;
-    }
+    /* Le fût du D s'aligne optiquement sur le texte. */
+    margin-inline-start: -0.01em;
   }
 
   .hero-inner__intro {
     max-inline-size: 47.5rem; /* 760 px */
-    font-size: var(--step-lead);
-    line-height: var(--leading-lead);
+  }
+
+  /* Petits écrans : le retour à la ligne voulu ferait deux lignes orphelines. */
+  @media (max-width: 39.99rem) {
+    .hero-inner__intro :global(br) {
+      display: none;
+    }
+    .hero-inner__intro :global(p) {
+      text-wrap: balance;
+    }
   }
 </style>

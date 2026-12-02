@@ -1,6 +1,7 @@
 import type { StructureResolver } from 'sanity/structure';
 import { CogIcon } from '@sanity/icons/Cog';
 import { DocumentIcon } from '@sanity/icons/Document';
+import { ClipboardIcon } from '@sanity/icons/Clipboard';
 import { DocumentsIcon } from '@sanity/icons/Documents';
 import { PAGES } from '../lib/routes';
 
@@ -25,6 +26,7 @@ export const structure: StructureResolver = (S) =>
               ),
             ),
         ),
+      S.documentTypeListItem('format').title('Fiches format').icon(ClipboardIcon),
       S.divider(),
       S.listItem()
         .title('Réglages du site')

@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-02** · Version 0.1.1 · Étape : page Danser, hero + « La pratiquante » (en test).
+> **Dernière mise à jour : 2026-12-02** · Version 0.1.1 · Étape : DA v2 intégrée (Accueil V4, Danser, début de Regarder), en test.
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -77,72 +77,48 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 ### Sanity
 - [x] Schéma `settings` (singleton « Réglages du site ») : nom du site, CV (PDF), menu de navigation
       (libellé + page, glisser-déposer), coordonnées (e-mail, téléphone, LinkedIn, Instagram), SEO par défaut.
-- [x] Schéma `page` : titre, slug (verrouillé), SEO de la page. **Pas encore de hero ni de sections.**
+- [x] Schéma `page` : titre, slug (verrouillé), hero (`heroPage`), sections (`frise`, `capsule`, `onglets`), SEO.
+- [x] Document `format` (« Fiches format ») : concept, objectif, publication, réalisation, déclinaison ; relié aux sections.
 - [x] Objet `seo` : titre (≤ 60 car.), description (≤ 160 car.), image de partage.
 - [x] Documents créés et publiés : `settings`, `page-accueil`, `page-danser`, `page-regarder`, `page-raconter`.
 - [x] Schéma déployé, types TypeScript générés (`sanity.types.ts`).
 
-### Design (fondations)
-- [x] Couleurs : palette de base + couleurs de Lise (`--violet-intense`, `--encre`, `--rose-pale`, `--lilas`).
-- [x] Échelle typo fluide (mobile 375 px → desktop 1440 px) : display 72→200 px, H1 56→120, H2 40→72,
-      H3 28→44, chiffre 48→96, label 16→22, lead 24→40, body 17→20, caption 14→15.
-- [x] Classes typographiques : `.t-display`, `.t-h1`…`.t-h3`, `.t-chiffre`, `.t-label`, `.t-lead`,
-      `.t-quote`, `.t-caption`.
-- [x] Police Mango Grotesque (Regular 400, SemiBold 600) en woff2.
+### Design (fondations, DA v2 du 2026-12-02)
+- [x] Tokens v2 (`src/styles/tokens.css`) : palette (encre, violet, lilas, rose pâle, rose thé, perle, brun rosé, crème, blanc),
+      échelle fluide 375 → 1440 px, classes `.t-display`, `.t-section`, `.t-bloc`, `.t-carte`, `.t-surtitre`, `.t-chapeau`,
+      `.t-recit`, `.t-legende`, colonne de contenu `.column` (1145 px).
+- [x] Apfel Grotezk Regular (OFL) en woff2, publiée. Mango Grotesque retirée.
+- [x] **Rythme des fonds** : `Backdrop` (rose, lilas, blanc, crème), bord granuleux (masque PNG 47 ko généré par
+      `scripts/grain-edge.mjs`), 10 rem de débord sous le fond suivant, montée de 6 rem au scroll (`animation-timeline: view()`, sinon fixe).
+      Plans : dégradé (-3) < fonds (-2) < courbe-fil et points (-1) < contenus, dans le contexte de `.page`.
+- [x] `GradientBackground` : lavande, aube, rose. Flou σ 55 px **non étiré** : écart mesuré avec Figma ≤ 3/255.
+- [x] Nav centrée (Apfel 22 px, pastille de verre) ; liens inactifs encre à 92 % (maquette : 55 %, relevé pour l'AA).
 - [x] Layout de base : `<html lang="fr">`, métadonnées SEO / Open Graph, lien « Aller au contenu ».
-- [x] Navigation en pilule (Figma frame 37:301) : fond `--violet-intense`, Mango 22 px, page active
-      `--rose-pale` (9,58:1), autres liens lilas à 82 % (≈ 4,6:1 ; Figma : 55 %, relevé pour l'AA, validé).
-- [x] Pages Danser / Regarder / Raconter : affichent pour l'instant uniquement leur titre (placeholder).
 
 ### Sections intégrées
-- [x] **Hero de l'Accueil — disposition V3** (Figma 63:247, remplace la V2 37:286, 2026-12-02) :
-  - `<h1>` « LISE OUDDA - CANDIDATURE AU CCNT » (Mango SemiBold 72 px, +6 %, `--rose-titre #F6D0CD`), texte Kalice
-    20 px avec gras, puis DANSER / REGARDER / RACONTER en ligne (Mango 120 px ; lilas / violet intense /
-    `--indigo #2B095C`) ; en colonne sous 768 px. Positions mesurées à ≤ 7 px de la maquette en 1440 × 900.
-  - Les verbes sont des **liens** vers leur page (champ « Page ouverte au clic »). **Pas de nav pilule
-    sur l'Accueil** (décision du 2026-12-02) : elle n'existe que sur les pages intérieures.
-  - **Arrivée « récit »** (CSS seul, `src/lib/storytelling.ts` calcule les délais) : lettres du titre qui montent une
-    à une avec un temps au tiret ; texte révélé mot à mot (flou → net), pauses après virgules et points ; puis les
-    verbes. ≈ 4 s. Rejouée à chaque chargement. Rien avec `prefers-reduced-motion` ni dans l'aperçu Sanity (stega).
-  - **Survol / focus clavier d'un verbe** : les deux autres passent à 28 % d'opacité ; sa photo apparaît et suit le
-    curseur (GSAP), sans jamais recouvrir le texte ni sortir de l'écran. Photo légèrement réduite selon la hauteur
-    (252 px de large en 1440 × 900). Photos : DANSER et REGARDER ; RACONTER à venir.
-  - Fond `<GradientBackground variant="lavande">` : cadre Figma 400 × 520 étiré (flou anisotrope, rendu identique à
-    Figma 27:28 au repos). Trajectoires **recalculées pour la V3** (les anciennes mettaient le texte à 3,5:1) :
-    bandes qui oscillent + un **cercle sombre voyageur** `#776FA3` (ajout) qui traverse le bas de l'écran, 44 s.
-  - Grains neutres : grain fixe du fond + `<FilmGrain>` animé (overlay 35 %), Accueil uniquement.
-  - Sanity : `heroPage` = `title`, `intro` (texte riche gras/italique), `lines` (verbe, couleur, page liée, photo), fond.
-  - Contrastes (pire point, toutes positions des halos) : texte ≥ 4,5:1 (1440 × 900 et 768), ≥ 5,2:1 sur mobile (encre
-    sous 768 px ; violet un peu foncé sur les fenêtres < 736 px de haut) ; REGARDER ≥ 3,08:1 ; RACONTER ≥ 3,9:1.
-    **Sous les seuils, couleurs de la maquette : titre rose ≈ 1,5 à 2,5:1, DANSER lilas ≈ 1,2 à 1,6:1** (seuil 3:1), laissés
-    tels quels pour le moment (décision de Louison, 2026-12-02). Le mouvement ne les dégrade quasiment pas par rapport à la maquette fixe.
-  - Lighthouse (production, 2026-12-02) : desktop et mobile Perf 100 · Accessibilité 96 · Bonnes pratiques 100 · SEO 63
-    (noindex de *.vercel.app). Le 96 vient de mots mesurés en plein fondu d'arrivée, pas de leur couleur finale.
-  - Variantes de couleurs plus saturées testées (luminance conservée, contraste validé), non retenues pour
-    l'instant — à réappliquer si besoin (base puis halos haut → bas) :
-    B saturé `#bda3d2` / `#8576c7 #d2b3ce #9686cc #e2c2ce` · C vif `#c39ee2` / `#896fe3 #daafd6 #9980e4 #ebbecf` ·
-    D contrasté `#bfa1d7` / `#7479d3 #ddb0c1 #8a88d7 #e7c1bb`.
-
-- [x] **Danser — hero** (Figma 63:314, surtitre retiré de la maquette) : composant `HeroInner` (pages intérieures) : titre 200 px,
-  accroche 40 px, fond `aube` animé (valeurs Figma 27:21), grain limité au hero, même arrivée « récit » que l'Accueil.
-  Contraste simulé en mouvement : titre ≥ 4,6:1, accroche ≥ 3,9:1 (grand texte).
-- [x] **Nav des pages intérieures** : pilule à droite (80 px du bord, 60 px entre les liens), centrée sur mobile. Ordre
-  Accueil / Danser / Regarder / Raconter conservé (la pilule de la maquette est inversée, son pied de page non).
-- [x] **Danser 01 — La pratiquante** (Figma 63:324) : type de section `frise` (titre, étapes : repère, sous-titre, récit,
-  0 à 2 photos), 3 mises en page qui alternent, positions de la maquette ; empilé sous 1024 px.
-  - **Ruban** (idée : « draw path on scroll » d'Osmo, code original, `src/lib/ribbon.ts`) : sort de sous le hero, passe
-    derrière chaque photo, contourne les textes, ondule sans boucle d'un âge à l'autre (trait de 20 px, retour de Louison), file vers la section suivante.
-    Dégradé pêche → rose poudré → lilas. La pointe reste vers 62 % de la hauteur d'écran, dans les deux sens.
-    Entier et immobile avec `prefers-reduced-motion`, absent sans JS. Sur mobile il longe le bord droit.
-  - **Révélation** élément par élément : repère lettre à lettre, récit mot à mot, photo qui glisse depuis le bas avec flou.
-  - Âges dans des **cartouches** (Figma 63:369 / 443 / 447, 2026-12-02) : fond rgba(226,194,197,.34), coins 30 px. Corps
-    ajustés pour garder les proportions de la maquette (Antonio 60 → Mango 76, Cormorant 44 → Kalice 34). Titre indigo.
-  - Espacements (80 px entre les étapes), alignements et **textes justifiés** (dès 768 px ; à gauche sur mobile) repris de la maquette du 2026-12-02,
-    ruban retracé en conséquence.
-  - Photos : 26 ans = photos déjà dans Sanity ; **12 et 22 ans = emplacements mauves, photos à fournir**.
-  - Lighthouse (production, 2026-12-02) : desktop 100/100/100, mobile 98/100/100 (SEO 66 : noindex de *.vercel.app).
-  - Non fait : pied de page (Figma 63:348), suite de la page Danser.
-- Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`.
+- [x] **Accueil — hero V4** (Figma 69:1012) : signature « LISE OUDDA » (Apfel) + « Candidature au CCNT » (Kalice) et texte en bas à gauche ;
+  Danser (rose pâle) / Regarder (violet) / Raconter (encre) empilés à droite, 180 px. Positions à ≤ 5 px de la maquette.
+  - Photo centrale 454 × 466 en multiplication à 60 % : celle de Danser au repos (maquette) ; au survol ou au focus d'un verbe,
+    sa photo la remplace (volet), les deux autres verbes s'estompent ; Raconter n'a pas encore de photo (le centre se vide).
+    La photo suit légèrement la souris. Sur mobile : photo en haut, verbes en bas.
+  - Arrivée « récit » conservée (nom, intitulé, texte mot à mot, verbes). Pas de nav ; verbes = liens.
+  - Cercle sombre voyageur : passe désormais en haut et au centre (44 s), jamais sur le texte.
+  - Contraste simulé en mouvement : texte ≥ 5,0:1 (desktop et mobile), signature ≥ 3,7:1 (grand), Regarder ≥ 3,8:1, Raconter ≥ 5,4:1.
+    **Danser rose pâle ≈ 1,5 à 1,9:1 hors photo** (couleur de la maquette, laissée telle quelle).
+- [x] **Danser** (Figma 69:454) : hero Aube (titre 200 px, chapeau 40 px, encre) ; texte ≥ 4,9:1 en mouvement.
+  - **01 La pratiquante** (`frise`) : repères « 12 ANS / Les débuts » sans cartouche, photos 454 × 470 droites, textes justifiés,
+    positions de la maquette. Courbes-fil = tracés exacts de Figma (69:510, 69:511), dessinées au scroll. Fonds : dégradé →
+    rose pâle (12 et 22 ans) → blanc (26 ans), réglables par étape dans Sanity.
+  - **02 La scène aux amateur.ices** (`capsule`) : cartes questions inclinées qui tombent avec rebond et se redressent au survol,
+    panneau à points, fiche format (le surligneur suit la ligne survolée). Fond crème.
+- [x] **Regarder** (Figma 69:781, début) : hero Rose ; **Les clés d'un spectacle** (`onglets`) : cartes d'angles en `<details name>`
+  (une seule ouverte, clavier, sans JS), ouverture avec rebond, visuels en file, mention « Proposition — maquette », fiche collante.
+  - Les deux variantes typographiques de la carte (« à trancher » dans Figma) servent d'états : **fermée = titre Apfel + légende Kalice ;
+    ouverte = titre Kalice + surtitre Apfel**. Légende foncée en #7C5653 (maquette #8D6764 : 3,9:1 à 12 px).
+- [x] **Pied de page** (Figma 69:468) : nom + page suivante (dans l'ordre du menu), pages intérieures.
+- Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`, `lib/reveal.ts`.
+- **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans ; « Pourquoi dansez-vous ? » × 3 ; chapeau
+  de Regarder (copie de Danser) ; 4 angles identiques ; fiche format de Regarder (copie de Danser).
 
 ### Supabase (préparé, inactif)
 - [x] Migration SQL `supabase/migrations/20261201000000_create_visits.sql` : table `visits`
@@ -157,25 +133,23 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - **Polices Kalice** : licence web pas encore achetée (prévu). En attendant, le site utilise Kalice via
   `local('Kalice Trial')` : elle s'affiche sur les ordinateurs où la version d'essai est installée
   (celui de Louison), Georgia ailleurs. Aucun fichier Trial n'est publié (licence d'essai : interdit sur
-  un site). Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2` et `Kalice-Bold.woff2` dans `public/fonts/kalice/`.
+  un site). Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2`, `Kalice-Medium.woff2` et `Kalice-Bold.woff2` dans `public/fonts/kalice/`.
 
 ## Prochaines étapes
 
 1. Intégrer les sections une par une, page par page (méthode CLAUDE.md §9) :
    lire la section dans Figma → schéma Sanity + contenu de démo → composant Astro + requête GROQ →
    animation → vérifications (desktop/mobile, contraste, clavier, `prefers-reduced-motion`, Lighthouse) → commit.
-   Prochaine section : suite de **Danser** (respiration, 02 La scène aux amateur.rice.s), à lancer par Louison.
-2. Plus tard : schémas `format`, `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
-   fond `<GradientBackground>` ; animations ; activation du suivi Supabase.
+   Prochaine étape : suite de **Regarder**, puis **Raconter** (dégradé à définir), au fil des maquettes.
+2. Plus tard : schémas `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
+   activation du suivi Supabase.
 
 ## Questions ouvertes
 
-- Achat de la licence web Kalice (prévu par Louison).
-- Domaine personnalisé pour le site ?
-- Contraste du titre rose et de DANSER lilas sur l'Accueil (laissé tel quel pour le moment).
-- Photos de Danser : 12 ans et 22 ans.
-- Ordre des liens de la nav : celui du site ou celui, inversé, de la maquette ?
-- Photo de survol pour RACONTER (à fournir plus tard).
+- Achat de la licence web Kalice (prévu par Louison). Domaine personnalisé ?
+- Textes et photos définitifs (liste « Contenus provisoires » ci-dessus) ; photos en plus haute définition (celles-ci font 543 et 664 px de large).
+- Photo de survol pour Raconter. Dégradé du hero de Raconter.
+- Panneau à points : couleur alignée sur l'encre (question posée dans le style guide), à confirmer.
 
 ## Arborescence clé
 
@@ -189,8 +163,8 @@ src/pages/[...slug].astro       Pages publiques (pré-rendues)
 src/pages/preview/[...slug].astro  Prévisualisation (SSR)
 src/pages/api/                  draft-mode (enable/disable), visit
 src/layouts/BaseLayout.astro    Gabarit HTML commun
-src/components/                 Nav, PageView, GradientBackground, FilmGrain, DisableDraftMode
-src/components/sections/        Composants de section (HeroPage, HeroInner, Frise)
+src/components/                 Nav, PageView, SectionView, Backdrop, GradientBackground, FilmGrain, Fiche, DotPanel, PageFooter…
+src/components/sections/        Composants de section (HeroPage, HeroInner, Frise, Capsule, Onglets)
 src/styles/                     tokens, polices, reset, styles de base
 supabase/migrations/            SQL
 ```

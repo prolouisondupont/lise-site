@@ -5,6 +5,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Direction artistique v2 (Figma, Style Guide v2, 2026-12-02)
+- Typographie : Apfel Grotezk Regular (OFL, woff2) remplace Mango Grotesque ; Kalice Medium ajoutée (règle `local()`).
+- Palette et échelle v2 ; une seule couleur de texte (encre `#2B095C`).
+- **Rythme des fonds** : composant `Backdrop` (rose pâle, lilas, blanc, crème) au bord granuleux (`scripts/grain-edge.mjs`),
+  qui monte sur le fond précédent au scroll. Le dégradé du hero descend sous la première section.
+- `GradientBackground` : variante **Rose** ; flou non étiré (écart avec Figma ≤ 3/255, contre 15 avant) ; cercle voyageur déplacé
+  derrière la photo.
+- Nav centrée, page active en pastille de verre ; toute la nav passe sur verre au scroll.
+- **Accueil V4** : signature et texte à gauche, verbes empilés à droite, photo centrale en multiplication, qui change au survol.
+- **Danser** : frise sans cartouches, courbes-fil exactes de la maquette, fonds rose pâle puis blanc ; section
+  **La scène aux amateur.ices** (cartes questions, fiche format) ; pied de page avec page suivante.
+- **Regarder** : hero Rose, section **Les clés d'un spectacle** (angles éditoriaux à ouvrir, fiche format).
+- Sanity : types de section `capsule` et `onglets`, document `format` (fiches), champ « Fond » par section et par étape de frise,
+  fond Rose ; couleur « Indigo » retirée (= encre).
+
 ### Page Danser — hero et « La pratiquante » (Figma 63:313, 2026-12-02)
 - Hero des pages intérieures (`HeroInner`) : titre, accroche, fond Aube animé, arrivée « récit ».
 - Section Frise : trois âges révélés au scroll, ruban continu (20 px, sans boucle) qui se dessine et relie les photos.

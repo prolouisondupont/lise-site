@@ -11,9 +11,10 @@
   display: inline-block;
 }
 
-/* Le mot sert de « plateau » : les lettres montent de derrière son bord inférieur. */
+/* Le mot sert de « plateau » : les lettres montent de derrière son bord inférieur
+   (marge basse : jambages de g, p, q en bas de casse). */
 .told-title-word {
-  clip-path: inset(-0.25em -0.1em 0);
+  clip-path: inset(-0.25em -0.1em -0.22em);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -53,7 +54,7 @@
 @keyframes told-letter {
   from {
     opacity: 0;
-    transform: translateY(105%) rotate(9deg);
+    transform: translateY(120%) rotate(9deg);
   }
   40% {
     opacity: 1;

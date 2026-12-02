@@ -1,0 +1,75 @@
+---
+// Fond de section pleine largeur au bord supérieur granuleux — Style Guide v2 « Rythme des fonds » (80:60).
+// Chaque fond « mord » sur le précédent : pas de ligne de coupe, la transition se fait dans le grain
+// (texture : scripts/grain-edge.mjs). Au scroll, le bord monte légèrement sur le fond précédent (CSS seul).
+//
+// Plans, dans le contexte d'empilement de .page : dégradé du hero (-3) < fonds (-2) < courbe-fil (-1) < contenus.
+// À placer dans un parent positionné, sans contexte d'empilement (ni z-index, ni isolation, ni transform).
+export type Tone = 'rose' | 'lilas' | 'blanc' | 'creme';
+
+interface Props {
+  tone: Tone;
+}
+
+const { tone } = Astro.props;
+---
+
+<div class="backdrop" data-tone={tone} aria-hidden="true"></div>
+
+<style>
+  .backdrop {
+    position: absolute;
+    inset-block: 0 -10rem; /* déborde sous le fond suivant, qui le recouvre */
+    inset-inline-start: calc(50% - 50cqi - 1px);
+    z-index: -2;
+    inline-size: calc(100cqi + 2px); /* 1 px de marge : pas de liseré d’arrondi */
+    background-color: var(--tone);
+    pointer-events: none;
+  }
+
+  .backdrop::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(100% - 1px);
+    block-size: var(--grain-edge);
+    background-color: var(--tone);
+    -webkit-mask: url('/textures/grain-edge.png') 0 100% / 64rem var(--grain-edge) repeat-x;
+    mask: url('/textures/grain-edge.png') 0 100% / 64rem var(--grain-edge) repeat-x;
+  }
+
+  .backdrop[data-tone='rose'] {
+    --tone: var(--rose-pale);
+  }
+  .backdrop[data-tone='lilas'] {
+    --tone: var(--lilas);
+  }
+  .backdrop[data-tone='blanc'] {
+    --tone: var(--blanc);
+  }
+  .backdrop[data-tone='creme'] {
+    --tone: var(--creme-50);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .backdrop {
+        animation: backdrop-rise linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 70vh;
+      }
+    }
+  }
+
+  @keyframes backdrop-rise {
+    from {
+      transform: translateY(6rem);
+    }
+  }
+
+  @media print {
+    .backdrop {
+      animation: none;
+    }
+  }
+</style>

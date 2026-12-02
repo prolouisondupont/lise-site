@@ -1,12 +1,13 @@
 ---
-// Hero de l'Accueil — Figma « Mid-fi — Accueil » V3 (63:247) : titre rose, texte, trois verbes en ligne.
+// Hero de l'Accueil — Figma « Mid-fi — Accueil » V4 (69:1012) : signature et texte en bas à gauche,
+// trois verbes empilés en bas à droite, photo en multiplication au centre, sous les verbes.
 //
 // Effets :
-// 1. Arrivée « récit » (styles/storytelling.css, rythme : lib/storytelling.ts) : les lettres du titre
-//    montent une à une, le texte se révèle mot à mot comme s'il était dit, puis les verbes entrent.
-//    Lisible sans JS ; immobile avec prefers-reduced-motion et dans l'aperçu Sanity (animate=false).
-// 2. Survol / focus d'un verbe : les deux autres s'estompent ; sa photo apparaît et suit le curseur
-//    (souris uniquement), en restant sous le texte.
+// 1. Arrivée « récit » (styles/storytelling.css, rythme : lib/storytelling.ts) : signature lettre à lettre,
+//    texte mot à mot, puis les verbes. Lisible sans JS ; immobile avec prefers-reduced-motion et dans
+//    l'aperçu Sanity (animate=false).
+// 2. Survol / focus d'un verbe : les deux autres s'estompent et sa photo remplace celle du centre
+//    (photo du premier verbe au repos). La photo suit légèrement le curseur (souris uniquement).
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
 import TellText from '../TellText.astro';
@@ -28,10 +29,14 @@ interface Props {
 const { hero, fallbackTitle, preview = false, animate = true } = Astro.props;
 const background = (stegaClean(hero.background) || 'lavande') as GradientVariant;
 
+// « Lise Oudda - Candidature au CCNT » → nom (Apfel, capitales) + intitulé (Kalice).
 const title = hero.title || fallbackTitle || '';
-const toldTitle = tellTitle(stegaClean(title));
+const [name = '', role = ''] = title.split(/\s+[-–—]\s+(.*)/s);
+const toldName = tellTitle(stegaClean(name));
+const roleStart = toldName.end + 200;
+const toldRole = tellTitle(stegaClean(role), roleStart);
 const intro = hero.intro ?? [];
-const toldText = tellText(intro, toldTitle.end);
+const toldText = tellText(intro, toldRole.end);
 
 const lines = (hero.lines ?? [])
   .filter((line) => line.text)
@@ -39,71 +44,82 @@ const lines = (hero.lines ?? [])
     const slug = stegaClean(line.linkSlug) ?? undefined;
     return { ...line, href: slug && isPageSlug(slug) ? pagePath(slug, { preview }) : undefined };
   });
+const restKey = lines[0]?._key;
 
-// Format des photos (Figma V1 : 280 × 380 px).
-const PHOTO_RATIO = 280 / 380;
-const PHOTO_WIDTHS = [280, 420, 560];
+// Photo de la maquette : 454 × 466 px.
+const PHOTO_RATIO = 454 / 466;
+const PHOTO_WIDTHS = [454, 681, 908];
 ---
 
 <section class:list={['hero', animate && 'is-told']} data-hero aria-labelledby="hero-title">
   <GradientBackground variant={background} />
 
-  <div class="hero__inner container">
-    <div class="hero__text">
-      <h1 id="hero-title" class="hero__title">
-        <TellTitle text={title} animate={animate} />
-      </h1>
-
+  <div class="hero__stage told-rise" style="--delay: 350ms" aria-hidden="true" data-hero-stage>
+    <div class="hero__photos" data-hero-photos data-rest={restKey}>
       {
-        intro.length > 0 && (
-          <div class="hero__intro" data-hero-intro>
-            <TellText blocks={intro} start={toldTitle.end} />
-          </div>
+        lines.map(
+          (line) =>
+            line.image?.asset && (
+              <img
+                class:list={['hero__photo', line._key === restKey && 'is-active']}
+                data-hero-photo={line._key}
+                src={urlFor(line.image).width(908).height(Math.round(908 / PHOTO_RATIO)).fit('crop').url()}
+                srcset={srcSetFor(line.image, PHOTO_WIDTHS, PHOTO_RATIO)}
+                sizes="(min-width: 64rem) min(31.5vw, 50svh), 62vw"
+                width="454"
+                height="466"
+                alt=""
+                loading={line._key === restKey ? 'eager' : 'lazy'}
+                fetchpriority={line._key === restKey ? 'high' : 'auto'}
+                decoding="async"
+              />
+            ),
         )
       }
     </div>
+  </div>
+
+  <div class="hero__text">
+    <h1 id="hero-title" class="hero__signature">
+      <span class="hero__name"><TellTitle text={name} animate={animate} /></span>
+      {' '}
+      {
+        role && (
+          <span class="hero__role">
+            <TellTitle text={role} animate={animate} start={roleStart} />
+          </span>
+        )
+      }
+    </h1>
 
     {
-      lines.length > 0 && (
-        <ul class="hero__verbs" role="list">
-          {lines.map((line, index) => {
-            const Tag = line.href ? 'a' : 'span';
-            return (
-              <li class="hero__verb-item told-rise" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
-                <Tag
-                  class="hero__verb"
-                  href={line.href}
-                  data-color={stegaClean(line.color) || 'violet-intense'}
-                  data-hero-verb={line._key}
-                >
-                  {line.text}
-                </Tag>
-              </li>
-            );
-          })}
-        </ul>
+      intro.length > 0 && (
+        <div class="hero__intro">
+          <TellText blocks={intro} start={toldRole.end} />
+        </div>
       )
     }
   </div>
 
   {
-    lines.map(
-      (line) =>
-        line.image?.asset && (
-          <img
-            class="hero__photo"
-            data-hero-photo={line._key}
-            src={urlFor(line.image).width(560).height(Math.round(560 / PHOTO_RATIO)).fit('crop').url()}
-            srcset={srcSetFor(line.image, PHOTO_WIDTHS, PHOTO_RATIO)}
-            sizes="(min-width: 1440px) 280px, 19.5vw"
-            width="280"
-            height="380"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-          />
-        ),
+    lines.length > 0 && (
+      <ul class="hero__verbs" role="list">
+        {lines.map((line, index) => {
+          const Tag = line.href ? 'a' : 'span';
+          return (
+            <li class="hero__verb-item told-rise" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
+              <Tag
+                class="hero__verb"
+                href={line.href}
+                data-color={stegaClean(line.color) || 'violet-intense'}
+                data-hero-verb={line._key}
+              >
+                {line.text}
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
     )
   }
 </section>
@@ -115,170 +131,163 @@ const PHOTO_WIDTHS = [280, 420, 560];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function initHero(hero: HTMLElement) {
-    const photos = new Map<string, HTMLElement>();
-    hero.querySelectorAll<HTMLElement>('[data-hero-photo]').forEach((photo) => {
-      if (photo.dataset.heroPhoto) photos.set(photo.dataset.heroPhoto, photo);
-    });
-    if (photos.size === 0) return;
+    const frame = hero.querySelector<HTMLElement>('[data-hero-photos]');
+    if (!frame) return;
+    const photos = [...frame.querySelectorAll<HTMLElement>('[data-hero-photo]')];
+    const rest = frame.dataset.rest;
 
-    const intro = hero.querySelector<HTMLElement>('[data-hero-intro]');
-    gsap.set([...photos.values()], { xPercent: -50, yPercent: -50, scale: 0.8, rotate: -6, autoAlpha: 0 });
-
-    const followers = [...photos.values()].map((photo) => ({
-      x: gsap.quickTo(photo, 'x', { duration: 0.6, ease: 'power3' }),
-      y: gsap.quickTo(photo, 'y', { duration: 0.6, ease: 'power3' }),
-    }));
-
-    const pointer = { x: 0, y: 0 };
-    // La photo suit le curseur mais ne recouvre pas le texte et reste dans l'écran.
-    const updatePointer = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
-      const photo = photos.values().next().value;
-      const halfWidth = (photo?.offsetWidth ?? 0) / 2;
-      const halfHeight = (photo?.offsetHeight ?? 0) / 2;
-      const introBottom = intro ? intro.getBoundingClientRect().bottom - rect.top : 0;
-      const top = introBottom + halfHeight + 8;
-      const bottom = Math.max(top, rect.height - halfHeight - 16);
-      pointer.x = gsap.utils.clamp(halfWidth + 16, rect.width - halfWidth - 16, event.clientX - rect.left);
-      pointer.y = gsap.utils.clamp(top, bottom, event.clientY - rect.top);
+    /** Photo du verbe visé ; aucune si ce verbe n'en a pas. */
+    const show = (key: string | undefined) => {
+      for (const photo of photos) photo.classList.toggle('is-active', photo.dataset.heroPhoto === key);
     };
 
-    hero.addEventListener('pointermove', (event) => {
-      updatePointer(event);
-      followers.forEach(({ x, y }) => {
-        x(pointer.x);
-        y(pointer.y);
-      });
-    });
-
     hero.querySelectorAll<HTMLElement>('[data-hero-verb]').forEach((verb) => {
-      const photo = verb.dataset.heroVerb ? photos.get(verb.dataset.heroVerb) : undefined;
-      if (!photo) return;
+      const key = verb.dataset.heroVerb;
+      if (canHover.matches) {
+        verb.addEventListener('pointerenter', () => show(key));
+        verb.addEventListener('pointerleave', () => show(rest));
+      }
+      verb.addEventListener('focus', () => verb.matches(':focus-visible') && show(key));
+      verb.addEventListener('blur', () => show(rest));
+    });
 
-      verb.addEventListener('pointerenter', (event) => {
-        updatePointer(event);
-        // Photo cachée : on la place directement sous le curseur avant de l'afficher.
-        if (gsap.getProperty(photo, 'autoAlpha') === 0) gsap.set(photo, { x: pointer.x, y: pointer.y });
-        gsap.to(photo, { autoAlpha: 1, scale: 1, rotate: -2, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
-      });
-
-      verb.addEventListener('pointerleave', () => {
-        gsap.to(photo, { autoAlpha: 0, scale: 0.8, rotate: -6, duration: 0.35, ease: 'power2.in', overwrite: 'auto' });
-      });
+    if (!canHover.matches || reducedMotion.matches) return;
+    const x = gsap.quickTo(frame, 'x', { duration: 1.1, ease: 'power3' });
+    const y = gsap.quickTo(frame, 'y', { duration: 1.1, ease: 'power3' });
+    const rotate = gsap.quickTo(frame, 'rotation', { duration: 1.1, ease: 'power3' });
+    hero.addEventListener('pointermove', (event) => {
+      const dx = event.clientX / window.innerWidth - 0.5;
+      const dy = event.clientY / window.innerHeight - 0.5;
+      x(dx * 56);
+      y(dy * 40);
+      rotate(dx * 2.4);
+    });
+    hero.addEventListener('pointerleave', () => {
+      x(0);
+      y(0);
+      rotate(0);
     });
   }
 
-  if (canHover.matches && !reducedMotion.matches) {
-    document.querySelectorAll<HTMLElement>('[data-hero]').forEach(initHero);
-  }
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach(initHero);
 </script>
 
 <style>
   .hero {
     position: relative;
     isolation: isolate;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2.75rem;
     min-height: 100svh;
-    padding-block: clamp(6rem, 4rem + 4vw, 8rem);
+    padding: clamp(15rem, 46svh, 26rem) 1.25rem 1.5rem;
     overflow: hidden;
   }
 
-  /* Figma : 48 px entre titre et texte, 80 px avant les verbes ; colonne de 934 px. */
-  .hero__inner {
+  /* ---- Photo : multiplication à 60 %, sous les textes ---- */
+  .hero__stage {
+    position: absolute;
+    inset-block-start: clamp(2.5rem, 6svh, 4rem);
+    inset-inline-start: 50%;
+    z-index: 1;
+    inline-size: min(62vw, 36svh);
+    aspect-ratio: 454 / 466;
+    margin-inline-start: calc(min(62vw, 36svh) / -2);
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .hero__photos {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .hero__photo {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-photo);
+    clip-path: inset(100% 0 0 0 round 6px);
+    transform: scale(1.06);
+    transition:
+      clip-path 0.65s var(--ease-out),
+      transform 0.9s var(--ease-out);
+  }
+
+  .hero__photo.is-active {
+    clip-path: inset(0 0 0 0 round 6px);
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__photo {
+      transition: none;
+    }
+  }
+
+  /* ---- Signature et texte ---- */
+  .hero__text {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: clamp(3rem, 2.4rem + 2.6vw, 5rem);
-    text-align: center;
+    gap: clamp(1.25rem, 2.153vw, 1.9375rem);
+    max-inline-size: 27.125rem; /* 434 px */
+    color: var(--encre);
   }
 
-  .hero__text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
-  }
-
-  /* ---- Titre : Mango SemiBold 72 px, interlettrage 6 % ----
-     Rose : couleur de la maquette (contraste < 3:1 sur ce fond, cf. docs/AVANCEMENT.md). */
-  .hero__title {
-    color: var(--rose-titre);
-    font-family: var(--font-display);
-    font-size: var(--step-h2);
-    font-weight: 600;
+  .hero__signature {
+    font-size: var(--step-signature);
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: 0.06em;
+    text-wrap: wrap;
+  }
+
+  .hero__name {
+    display: block;
+    font-family: var(--font-display);
     text-transform: uppercase;
-    text-wrap: balance;
   }
 
-  /* Figma rogne le bloc à la hauteur des capitales : on fait de même quand c'est possible. */
-  @supports (text-box: trim-both cap alphabetic) {
-    .hero__title,
-    .hero__verb {
-      text-box: trim-both cap alphabetic;
-    }
+  .hero__role {
+    display: block;
+    font-family: var(--font-text);
   }
 
-  /* ---- Texte : Kalice 20 px / 140 %, violet intense ---- */
   .hero__intro {
-    max-inline-size: 46.7em; /* 934 px */
-    color: var(--violet-intense);
+    max-inline-size: 22.1875rem; /* 355 px */
     font-size: var(--step-body);
     line-height: var(--leading-body);
-    text-wrap: pretty;
   }
 
-  /* Sur mobile le texte remonte sur la bande sombre du fond : encre pour garder le contraste AA. */
-  @media (max-width: 47.99rem) {
-    .hero__intro {
-      color: var(--encre);
-    }
-  }
-
-  /* Fenêtres peu hautes : le bord du texte touche la bande sombre, on fonce à peine le violet (AA). */
-  @media (min-width: 48rem) and (max-height: 46rem) {
-    .hero__intro {
-      color: color-mix(in srgb, var(--violet-intense) 70%, var(--encre));
-    }
+  .hero__intro :global(p) {
+    text-wrap: wrap;
   }
 
   .hero__intro :global(p + p) {
-    margin-block-start: 1.4em;
+    margin-block-start: 1.3em;
   }
 
   .hero__intro :global(strong) {
     font-weight: 700;
   }
 
-  /* ---- Verbes : Mango SemiBold 120 px ; en colonne sur mobile, en ligne ensuite ---- */
+  /* ---- Verbes : Apfel 180 px, un par ligne (140 px de pas) ---- */
   .hero__verbs {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    inline-size: 100%;
-    max-inline-size: 58.375rem; /* 934 px */
+    position: relative;
+    z-index: 2;
     font-family: var(--font-display);
-    font-size: 4.5rem;
-    font-weight: 600;
-    line-height: var(--leading-display);
-    text-transform: uppercase;
-  }
-
-  @media (min-width: 48rem) {
-    .hero__verbs {
-      flex-direction: row;
-      justify-content: space-between;
-      font-size: clamp(4rem, 8.333vw, 7.5rem);
-    }
+    font-size: min(21.5vw, 12rem);
+    line-height: 0.7778;
   }
 
   .hero__verb {
-    display: block;
+    display: inline-block;
     color: var(--violet-intense);
     text-decoration: none;
     transition: opacity 0.45s var(--ease-out);
@@ -286,9 +295,6 @@ const PHOTO_WIDTHS = [280, 420, 560];
 
   .hero__verb[data-color='lilas'] {
     color: var(--lilas);
-  }
-  .hero__verb[data-color='indigo'] {
-    color: var(--indigo);
   }
   .hero__verb[data-color='encre'] {
     color: var(--encre);
@@ -298,7 +304,7 @@ const PHOTO_WIDTHS = [280, 420, 560];
   }
 
   .hero__verb:focus-visible {
-    outline-offset: 0.12em;
+    outline-offset: 0;
   }
 
   /* Un verbe survolé (ou atteint au clavier) : les autres s'estompent. */
@@ -311,26 +317,27 @@ const PHOTO_WIDTHS = [280, 420, 560];
     opacity: 0.28;
   }
 
-  /* ---- Photos de survol (280 × 380 px, coins 6 px), réduites sur les écrans peu hauts ---- */
-  .hero__photo {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    z-index: 1;
-    inline-size: min(clamp(11rem, 19.5vw, 17.5rem), 28svh);
-    block-size: auto;
-    aspect-ratio: 280 / 380;
-    object-fit: cover;
-    border-radius: 6px;
-    background-color: var(--mauve-200);
-    pointer-events: none;
-    visibility: hidden;
-    opacity: 0;
-  }
+  /* ---- Desktop : positions de la maquette ---- */
+  @media (min-width: 60rem) {
+    .hero {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      /* 30 px du bas et de la gauche ; 19 px à droite des verbes. */
+      padding: 3rem 1.32vw 1.875rem clamp(1.75rem, 2.08vw, 2.5rem);
+    }
 
-  @media not ((hover: hover) and (pointer: fine)) {
-    .hero__photo {
-      display: none;
+    .hero__stage {
+      inset-block-start: calc(50% - 6.375rem);
+      inline-size: min(31.53vw, 51.8svh);
+      margin-inline-start: calc(min(31.53vw, 51.8svh) / -2);
+      translate: 0 -50%;
+    }
+
+    .hero__verbs {
+      margin-block-end: 0.5rem;
+      font-size: min(12.5vw, 20svh);
     }
   }
 </style>

@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { ClockIcon } from '@sanity/icons/Clock';
 import { TimelineIcon } from '@sanity/icons/Timeline';
+import { toneField } from '../shared';
 
 /** Frise : un titre et des étapes (âge, sous-titre, récit, photos) reliées par un ruban. */
 export const frise = defineType({
@@ -40,7 +41,7 @@ export const frise = defineType({
               name: 'photos',
               title: 'Photos',
               description:
-                'Une ou deux photos : la première en portrait, la seconde en paysage. Sans photo, un emplacement vide s’affiche.',
+                'Une ou deux photos : la première presque carrée, la seconde en paysage. Sans photo, un emplacement vide s’affiche.',
               type: 'array',
               of: [
                 defineArrayMember({
@@ -59,6 +60,7 @@ export const frise = defineType({
               ],
               validation: (rule) => rule.max(2),
             }),
+            toneField('rose'),
           ],
           preview: {
             select: { title: 'age', subtitle: 'subtitle', media: 'photos.0' },

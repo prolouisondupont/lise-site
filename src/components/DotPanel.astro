@@ -1,0 +1,22 @@
+---
+// Panneau à points (support des fiches format) — Style Guide v2 : un point tous les 9 px, 40 %, encre.
+// Décoratif : se place derrière le contenu, dans un parent positionné.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['dot-panel', className]} aria-hidden="true"></div>
+
+<style>
+  .dot-panel {
+    position: absolute;
+    z-index: -1;
+    border-radius: var(--radius-carte);
+    background: radial-gradient(circle at center, var(--encre) 0.55px, transparent 0.95px) 0 0 / 9px 9px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+</style>

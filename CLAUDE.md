@@ -22,49 +22,42 @@ Site « CV interactif » de Lise, qui candidate au poste de **chargée de commun
 
 Avant d'utiliser une API Astro, Sanity, Vercel ou Supabase, **vérifier la documentation actuelle** (les MCP Sanity et Vercel sont disponibles) plutôt que de se fier à sa mémoire.
 
-## 3. Design — source de vérité : Figma
+## 3. Design — source de vérité : Figma (DA v2, 2026-12-02)
 
 Fichier : https://www.figma.com/design/RDPIuKVZb1aeO2bza9b2Ke/Lise---Site
 
-- Page **Structure** : wireframes low-fi (référence de structure) et, en dessous, les maquettes mid-fi validées section par section.
-  - Accueil V2 (typographique, version retenue) : node `37:278`
-  - Accueil V1 (avec photos) : node `32:171` — les photos pourront apparaître au survol des verbes
-  - Danser (hero adapté) : node `32:199`
-- Page **Style Guide** : typographie (`19:13`), couleurs + fonds dégradés (`27:41`), variables Figma (collection « Couleurs »).
+- Page **Structure** : wireframes low-fi (référence de structure) et maquettes mid-fi validées :
+  - Accueil : node `69:1012` · Danser : `69:454` · Regarder : `69:781` (début) · Raconter : à venir
+- Page **Style Guide v2** : typographie (`77:36`), couleurs (`78:57`), rythme des fonds et matières (`80:60`),
+  variables Figma (collection « Couleurs »). Le style guide v1 est archivé (`77:35`).
 
-Utiliser le MCP Figma (`get_design_context`, `get_screenshot`) sur le node de la section à intégrer. Le code Figma retourné est une **référence**, à adapter à nos composants et tokens.
+Utiliser le MCP Figma (`get_design_context`, `get_screenshot`) sur le node de la section à intégrer. Le code Figma retourné est une **référence**, à adapter à nos composants et tokens. Louison modifie souvent le fichier : toujours relire le node.
+
+Esprit : contemporain, proche des centres chorégraphiques nationaux et des théâtres d'aujourd'hui.
 
 ### Typographie
-- **Mango Grotesque** (capitales uniquement) : titres, repères, labels, navigation.
-- **Kalice** (+ italique) : récits, citations, texte courant.
-- Fichiers de polices fournis par Lise dans `public/fonts/` (licences web à son nom). Ne jamais remplacer par une autre police ; si un fichier manque, laisser un TODO visible.
-- Les maquettes Figma peuvent contenir des polices de remplacement (Antonio, Cormorant Garamond) : toujours intégrer avec Mango / Kalice.
-- Échelle (desktop, à rendre fluide avec `clamp()`) :
-  - Display : Mango Semi Bold 200 px / 90 %
-  - Titre H1 : 120 px / 90 % · H2 : 72 px / 95 % · H3 : 44 px / 100 %
-  - Chiffre (frise) : 96 px / 90 %
-  - Label / nav : Mango Regular 22 px, interlettrage +6 %
-  - Citation / Lead : Kalice 40 px / 120 % (italique pour les citations)
-  - Body : Kalice 20 px / 140 % · Caption : Kalice italique 15 px
+- **Apfel Grotezk Regular uniquement** (Collletttivo, licence OFL, woff2 dans `public/fonts/apfel-grotezk/`), en **bas de casse** : titres, chiffres ; capitales espacées pour la navigation (+6 %) et les surtitres (+5 %).
+- **Kalice** (Regular, Italic, Medium, Bold) : accroches, récits, questions, texte courant, fiches format.
+- Mango Grotesque n'est plus utilisée. Ne jamais remplacer Apfel / Kalice par une autre police ; si un fichier manque, laisser un TODO visible. Les fichiers Kalice d'essai ne sont jamais publiés.
+- La hiérarchie vient de la taille et du contraste sans / serif, **jamais du gras** (sauf intitulés de fiche format). Une seule couleur de texte : l'encre `#2B095C`.
+- Échelle desktop (fluide avec `clamp()`), interlignage 100 % sauf mention :
+  - Apfel : display page 200 · display accueil 180 (un verbe par ligne) · titre de section 80 · chiffre 72 + unité 32 capitales · titre de bloc 48 · titre de carte 32 · nav 22 · surtitre 12
+  - Kalice : signature 48 · chapeau 40/120 % · repère 44/120 % · question 32 italique · texte courant 18/130 % · fiche format 18/150 % Medium + Bold, −1,9 %, encre à 80 % · légende 12 Medium
 
 ### Couleurs (tokens)
-Palette de base (moodboard) :
-`--prune-900 #2A1B3A` · `--prune-700 #553570` · `--violet-500 #935FB0` · `--pervenche-500 #867EAC` · `--lavande-300 #AA98C3` · `--mauve-200 #C1ABC7` · `--rose-poudre-200 #D0B4BD` · `--peche-200 #EDC6B0` · `--creme-50 #F5EEEA`
+`--encre #2B095C` · `--violet-intense #470098` · `--lilas #CAADFF` · `--rose-pale #FFDCD9` · `--rose-the #D8C5CC` · `--perle #D4D4D4` · `--brun-rose #8D6764` · `--creme-50 #F5EEEA` · `--blanc` · `--surligneur #FFF1B8`.
+Les anciennes teintes ne servent plus qu'aux halos des dégradés. Vérifier le contraste AA de tout texte courant.
 
-Couleurs ajoutées par Lise sur l'accueil (prioritaires sur les titres et la nav) :
-`--violet-intense #470098` · `--encre #1A0637` · `--rose-pale #FFDCD9` · `--lilas #CAADFF`
+### Rythme des fonds (composants `GradientBackground` et `Backdrop`)
+Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections s'enchaînent sur des fonds de couleurs différentes : tensions et relâchements, comme en danse.
+- **Souffle** : hero, un dégradé par page — Lavande (accueil), Aube (Danser), Rose (Regarder), Raconter à définir. Il descend sous le début de la première section.
+- **Tension** : rose pâle (ou lilas) · **Relâchement** : blanc · **Pause** : crème + panneau à points (fiches format).
+- Bords granuleux (texture), chaque fond « mord » sur le précédent : jamais de ligne de coupe, jamais deux fonds identiques à la suite.
+- Dégradés : base + 5 halos floutés (σ 55 px non étiré) qui dérivent lentement, grain ; immobiles avec `prefers-reduced-motion`.
 
-Le rose pâle ne sert qu'en très grand (titres display) : contraste insuffisant pour du texte courant. Vérifier le contraste AA de tout texte courant.
-
-### Fonds « dégradé + flou + grain »
-Composant `<GradientBackground variant="aube" | "lavande" | "nuit">` :
-- couleur de base + 4–5 halos (radial-gradient) très floutés aux couleurs de la palette,
-- grain en superposition (SVG `feTurbulence`, faible opacité),
-- halos qui dérivent lentement (« respiration »), désactivé avec `prefers-reduced-motion`.
-- Aube : lavande / mauve / pêche · Lavande : bandes horizontales lavande/pervenche · Nuit satin : violet profond (#53336D → #AB84C5).
-
-### Navigation
-Pilule centrée, fond `--violet-intense`, liens en Mango Regular ; page active en `--rose-pale`, autres en `--lilas`.
+### Éléments récurrents
+Nav centrée, page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px · cartes questions 454 × 144 inclinées · carte d'angle rose pâle (photo rayon 6) · panneau à points (9 px, 40 %) · grain.
+Pas de nav sur l'Accueil (les verbes sont les liens).
 
 ## 4. Structure du site
 

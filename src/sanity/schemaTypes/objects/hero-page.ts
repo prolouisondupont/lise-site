@@ -6,7 +6,6 @@ import { TextIcon } from '@sanity/icons/Text';
 export const HERO_LINE_COLORS = [
   { title: 'Lilas (très grand texte uniquement)', value: 'lilas' },
   { title: 'Violet intense', value: 'violet-intense' },
-  { title: 'Indigo', value: 'indigo' },
   { title: 'Encre', value: 'encre' },
   { title: 'Rose pâle (très grand texte uniquement)', value: 'rose-pale' },
 ] as const;
@@ -15,6 +14,7 @@ export const HERO_LINE_COLORS = [
 export const BACKGROUND_VARIANTS = [
   { title: 'Lavande', value: 'lavande' },
   { title: 'Aube', value: 'aube' },
+  { title: 'Rose', value: 'rose' },
 ] as const;
 
 /** Les verbes n'existent que sur l'Accueil ; les pages intérieures partagent ce type sans eux. */
@@ -30,7 +30,7 @@ export const heroPage = defineType({
     defineField({
       name: 'title',
       title: 'Titre',
-      description: 'En capitales. Un tiret entouré d’espaces marque un temps dans l’animation : « Lise Oudda - Candidature au CCNT ».',
+      description: 'Sur l’Accueil, un tiret entouré d’espaces sépare le nom de l’intitulé : « Lise Oudda - Candidature au CCNT ».',
       type: 'string',
       validation: (rule) => rule.required().max(60).warning('Au-delà de 60 caractères, le titre devient très long.'),
     }),
@@ -57,7 +57,7 @@ export const heroPage = defineType({
     defineField({
       name: 'lines',
       title: 'Verbes',
-      description: 'Les grands mots sous le texte (en capitales). Glisser-déposer pour changer l’ordre.',
+      description: 'Les grands mots, un par ligne. Glisser-déposer pour changer l’ordre.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -90,7 +90,7 @@ export const heroPage = defineType({
             defineField({
               name: 'image',
               title: 'Photo au survol (facultatif)',
-              description: 'Apparaît sous le curseur quand on survole le mot (ordinateur uniquement). Format portrait conseillé.',
+              description: 'Apparaît au centre quand on survole le mot ; celle du premier mot est affichée au repos. Format presque carré (900 px ou plus).',
               type: 'image',
               options: { hotspot: true },
             }),

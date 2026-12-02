@@ -1,9 +1,16 @@
 ---
 // Rendu commun d'une page, utilisé par la route publique (pré-rendue)
 // et par la route de prévisualisation (SSR, draft mode).
+//
+// Rythme des fonds (Style Guide v2) : le dégradé du hero (« souffle ») descend sous le début de la première
+// section ; chaque section pose ensuite sa couleur (composant Backdrop), qui mord sur la précédente.
+import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Frise from './sections/Frise.astro';
+import FilmGrain from './FilmGrain.astro';
+import GradientBackground, { type GradientVariant } from './GradientBackground.astro';
+import PageFooter from './PageFooter.astro';
+import SectionView from './SectionView.astro';
 import HeroInner from './sections/HeroInner.astro';
 import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
@@ -19,40 +26,97 @@ interface Props {
 const { data, slug, preview = false, draftMode = false } = Astro.props;
 const meta = buildMeta(data, slug);
 const isHome = slug === 'accueil';
+const links = buildNav(data, slug, preview);
 // Accueil : pas de nav, les verbes du hero mènent aux pages.
-const nav = isHome ? [] : buildNav(data, slug, preview);
+const nav = isHome ? [] : links;
+// Page suivante : dans l'ordre du menu, en boucle.
+const next = links[(links.findIndex((link) => link.current) + 1) % links.length];
+
 const hero = data.page?.hero;
 const hasHero = Boolean(hero?.title || hero?.lines?.some((line) => line.text));
-const sections = data.page?.sections ?? [];
+const background = (stegaClean(hero?.background) || 'aube') as GradientVariant;
+const [first, ...rest] = data.page?.sections ?? [];
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
+const animate = !draftMode;
 ---
 
 <BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode} filmGrain={isHome}>
-  <main id="contenu" class="page">
-    {
-      hasHero && hero ? (
-        isHome ? (
-          <HeroPage hero={hero} fallbackTitle={heading} preview={preview} animate={!draftMode} />
-        ) : (
-          <HeroInner hero={hero} fallbackTitle={heading} animate={!draftMode} />
-        )
-      ) : (
-        <header class="page__header container">
-          <h1 class="t-display page__title">{heading}</h1>
-        </header>
-      )
-    }
-    {sections.map((section) => section._type === 'frise' && <Frise section={section} animate={!draftMode} />)}
-  </main>
+  {
+    isHome && hasHero && hero ? (
+      <main id="contenu" class="page">
+        <HeroPage hero={hero} fallbackTitle={heading} preview={preview} animate={animate} />
+        {[first, ...rest].map((section) => section && <SectionView section={section} animate={animate} />)}
+      </main>
+    ) : (
+      <>
+        <div class="page">
+          <main id="contenu">
+            <div class="opening">
+              {hasHero && hero ? (
+                <>
+                  <div class="souffle" data-variant={background} aria-hidden="true">
+                    <div class="souffle__fond">
+                      <GradientBackground variant={background} />
+                      <FilmGrain contained />
+                    </div>
+                  </div>
+                  <HeroInner hero={hero} fallbackTitle={heading} animate={animate} />
+                </>
+              ) : (
+                <header class="page__header column">
+                  <h1 class="t-display">{heading}</h1>
+                </header>
+              )}
+              {first && <SectionView section={first} animate={animate} first={hasHero} />}
+            </div>
+            {rest.map((section) => (
+              <SectionView section={section} animate={animate} />
+            ))}
+          </main>
+          {next && <PageFooter next={next} />}
+        </div>
+      </>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .page__header {
-    min-height: 100svh;
-    padding-block: calc(var(--space-2xl) + 2rem) var(--space-xl);
+  /* Contexte d'empilement commun des fonds, et référence de largeur (cqi). */
+  .page {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    overflow-x: clip;
   }
 
-  .page__title {
-    color: var(--color-heading);
+  .opening {
+    position: relative;
+  }
+
+  .souffle {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    background-color: #e3cbcb; /* base des dégradés : aucune coupure si la section est plus longue */
+  }
+
+  /* Hauteurs de la maquette : 1092 px (Aube) et 2175 px (Rose, recouvert à mi-hauteur) en 1440. */
+  .souffle__fond {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: max(75.83cqi, 68rem);
+    -webkit-mask: linear-gradient(#000 88%, transparent);
+    mask: linear-gradient(#000 88%, transparent);
+  }
+
+  .souffle[data-variant='rose'] .souffle__fond {
+    block-size: max(151cqi, 136rem);
+  }
+
+  .page__header {
+    min-height: 80svh;
+    padding-block: calc(var(--space-2xl) + 2rem) var(--space-xl);
   }
 </style>

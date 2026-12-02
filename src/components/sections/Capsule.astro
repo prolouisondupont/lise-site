@@ -1,0 +1,217 @@
+---
+// Capsule « La scène aux amateur.ices » — Figma 69:466 → 69:500 : titre, présentation, cartes questions
+// inclinées sur un panneau à points, fiche format à droite.
+//
+// Effet : les cartes tombent une à une sur le panneau, avec un léger rebond (CSS, au scroll) ;
+// au survol, la carte se redresse. Immobile avec prefers-reduced-motion.
+import { stegaClean } from '@sanity/client/stega';
+import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
+import Backdrop, { type Tone } from '../Backdrop.astro';
+import DotPanel from '../DotPanel.astro';
+import Fiche from '../Fiche.astro';
+import TellText from '../TellText.astro';
+import TellTitle from '../TellTitle.astro';
+
+type Section = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['sections']>[number];
+
+interface Props {
+  section: Extract<Section, { _type: 'capsule' }>;
+  animate?: boolean;
+  first?: boolean;
+}
+
+const { section, animate = true, first = false } = Astro.props;
+const titleId = `capsule-${section._key}`;
+const told = animate && 'is-told tell-on-scroll';
+const tone = ((stegaClean(section.tone) as Tone | null) ?? 'creme') satisfies Tone;
+const blocks = section.intro ? [{ children: [{ text: section.intro }] }] : [];
+const questions = (section.questions ?? []).filter(Boolean);
+
+// Cartes de la maquette : inclinaison, décalage et couleur, en boucle.
+const CARDS = [
+  { tilt: 3.25, x: 7, color: 'var(--lilas)' },
+  { tilt: -4.36, x: 7, color: 'var(--perle)' },
+  { tilt: 1.28, x: -5, color: 'var(--rose-pale)' },
+  { tilt: -4.13, x: 3, color: 'var(--rose-the)' },
+];
+/** Une question longue s'affiche en romain, sur une carte plus large. */
+const LONG = 32;
+---
+
+<section class="capsule" data-capsule aria-labelledby={titleId}>
+  {!first && <Backdrop tone={tone} />}
+
+  <div class="column">
+    <h2 id={titleId} class:list={['capsule__title t-section', told]} data-reveal>
+      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
+    </h2>
+    {
+      blocks.length > 0 && (
+        <div class:list={['capsule__intro t-recit', told]} data-reveal>
+          <TellText blocks={blocks} pace={0.6} />
+        </div>
+      )
+    }
+
+    <div class="capsule__body">
+      {first && <Backdrop tone={tone} />}
+      <DotPanel class="capsule__panel" />
+
+      <ul class:list={['capsule__cards', told]} role="list" data-reveal>
+        {
+          questions.map((question, index) => {
+            const card = CARDS[index % CARDS.length]!;
+            const long = stegaClean(question).length > LONG;
+            return (
+              <li
+                class:list={['capsule__card', long && 'capsule__card--long']}
+                style={`--tilt: ${card.tilt}deg; --x: ${card.x}px; --card: ${card.color}; --delay: ${index * 130}ms`}
+              >
+                <p>{question}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      {section.format && <Fiche format={section.format} animate={animate} />}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revealIn } from '../../lib/reveal';
+  document.querySelectorAll<HTMLElement>('[data-capsule]').forEach(revealIn);
+</script>
+
+<style>
+  .capsule {
+    position: relative;
+    padding-block: clamp(3.5rem, 5.417vw, 4.875rem) 0;
+  }
+
+  .capsule__title {
+    max-inline-size: 7.2em; /* deux lignes, comme la maquette */
+  }
+
+  .capsule__intro {
+    max-inline-size: 42.75rem; /* 684 px */
+    margin-block-start: clamp(1.75rem, 3.7vw, 3.3125rem);
+  }
+
+  .capsule__body {
+    position: relative;
+    display: grid;
+    gap: 3.5rem;
+    margin-block-start: clamp(2.25rem, 3.5vw, 3.125rem);
+    padding-block-end: 2.5rem;
+  }
+
+  .capsule__body :global(.capsule__panel) {
+    inset: -0.8125rem 0 0;
+  }
+
+  /* ---- Cartes ---- */
+  .capsule__cards {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .capsule__card {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 28.375rem); /* 454 × 144 */
+    min-block-size: clamp(6.5rem, 10vw, 9rem);
+    padding: 1.25rem clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: var(--radius-carte);
+    background-color: var(--card);
+    translate: var(--x) 0;
+    rotate: var(--tilt);
+    transition:
+      rotate 0.5s var(--ease-bounce),
+      scale 0.5s var(--ease-bounce);
+  }
+
+  .capsule__card + .capsule__card {
+    margin-block-start: -0.375rem;
+  }
+
+  .capsule__card:nth-child(4n + 3) {
+    z-index: 1; /* la rose passe sur sa voisine (maquette) */
+  }
+
+  .capsule__card--long {
+    inline-size: min(100%, 40.9375rem); /* 655 px */
+  }
+
+  .capsule__card p {
+    font-size: var(--step-question);
+    font-style: italic;
+    line-height: 1.05;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .capsule__card--long p {
+    font-style: normal;
+    max-inline-size: 18.2em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .capsule__card:hover {
+      rotate: 0deg;
+      scale: 1.03;
+      z-index: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .capsule__cards.is-told .capsule__card {
+      animation: card-drop 0.9s var(--ease-bounce) var(--delay) backwards;
+    }
+    .capsule__cards.is-told:not(.is-in) .capsule__card {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes card-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-7rem) rotate(-14deg);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capsule__card {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .capsule__card {
+      --x: 0 !important;
+      rotate: calc(var(--tilt) * 0.6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .capsule__body {
+      grid-template-columns: minmax(0, 670fr) minmax(0, 454fr);
+      column-gap: 3.5625rem;
+      margin-inline-end: -2.25rem;
+      min-block-size: 37.0625rem;
+      padding-block-end: 0;
+      align-items: start;
+    }
+    .capsule__body :global(.capsule__panel) {
+      inset-inline: 0 -2.1875rem;
+    }
+    .capsule__body :global(.fiche) {
+      margin-block-start: 2.625rem;
+    }
+  }
+</style>

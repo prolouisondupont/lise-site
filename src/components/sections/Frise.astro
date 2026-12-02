@@ -1,13 +1,16 @@
 ---
-// Frise « La pratiquante » — Figma « Mid-fi — Danser », 63:324.
-// Trois mises en page qui alternent (positions de la maquette, cadre de 1200 px de large).
+// Frise « La pratiquante » — Figma 69:459 → 69:490 (DA v2). Trois mises en page qui alternent
+// (positions de la maquette, colonne de 1145 px ; unité --u), empilées sous 1024 px.
 //
 // Effets :
-// 1. Ruban continu qui se dessine au scroll et passe derrière les photos (lib/ribbon.ts).
-//    Entier et immobile avec prefers-reduced-motion ; absent sans JavaScript (décoratif).
-// 2. Chaque élément se révèle quand il entre à l'écran : repère lettre à lettre, récit mot à mot,
-//    photo qui glisse depuis le bas avec un flou qui se dissipe (styles/storytelling.css).
+// 1. Courbe-fil (lib/ribbon.ts) : deux traits qui se dessinent au scroll, d'un âge à l'autre, en passant
+//    derrière les photos. Entiers et immobiles avec prefers-reduced-motion ; absents sans JavaScript.
+// 2. Chaque élément se révèle quand il entre à l'écran (styles/storytelling.css, lib/reveal.ts).
+// 3. Rythme des fonds : chaque étape a le sien (Backdrop). Sur la première section de la page, la première
+//    étape commence sur le dégradé du hero ; sa couleur arrive à hauteur de la photo.
+import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
+import Backdrop, { type Tone } from '../Backdrop.astro';
 import TellText from '../TellText.astro';
 import TellTitle from '../TellTitle.astro';
 import { srcSetFor, urlFor } from '../../sanity/lib/image';
@@ -17,68 +20,84 @@ type Section = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['sections
 interface Props {
   section: Extract<Section, { _type: 'frise' }>;
   animate?: boolean;
+  /** Première section : commence sur le dégradé du hero. */
+  first?: boolean;
 }
 
-const { section, animate = true } = Astro.props;
+const { section, animate = true, first = false } = Astro.props;
 const titleId = `frise-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 
-// Formats de la maquette : portrait 300 × 380, paysage 403 × 269.
-const PORTRAIT = { width: 300, height: 380, widths: [300, 450, 600] };
-const LANDSCAPE = { width: 403, height: 269, widths: [403, 605, 806] };
+// Formats de la maquette : 454 × 470, et 567 × 309 pour une seconde photo.
+const SQUARE = { width: 454, height: 470, widths: [454, 681, 908] };
+const LANDSCAPE = { width: 567, height: 309, widths: [567, 850, 1134] };
+const TONES: Tone[] = ['rose', 'rose', 'blanc'];
 
 const steps = (section.steps ?? []).map((step, index) => {
   const photos = (step.photos ?? []).filter((photo) => photo.asset);
+  // « 12 ans » → grand chiffre + unité en petites capitales.
+  const [, number = '', unit = ''] = stegaClean(step.age ?? '').match(/^\s*(\d+)\s*(.*)$/) ?? ['', stegaClean(step.age ?? '')];
   return {
     ...step,
+    number,
+    unit,
     layout: index % 3,
+    tone: (stegaClean(step.tone) as Tone | null) ?? TONES[index % 3]!,
     // Pas de photo : emplacement vide de la maquette.
-    frames: (photos.length ? photos : [null]).map((photo, i) => ({
-      photo,
-      format: i === 0 ? PORTRAIT : LANDSCAPE,
-    })),
+    frames: (photos.length ? photos : [null]).map((photo, i) => ({ photo, format: i === 0 ? SQUARE : LANDSCAPE })),
     blocks: step.text ? [{ children: [{ text: step.text }] }] : [],
   };
 });
 ---
 
 <section class="frise" data-frise aria-labelledby={titleId}>
+  {!first && steps[0] && <Backdrop tone={steps[0].tone} />}
+
   <svg class="frise__ribbon" data-ribbon aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id={`${titleId}-ruban`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" class="frise__stop-1"></stop>
-        <stop offset="0.4" class="frise__stop-2"></stop>
-        <stop offset="1" class="frise__stop-3"></stop>
-      </linearGradient>
-    </defs>
-    <path data-ribbon-path fill="none" stroke={`url(#${titleId}-ruban)`}></path>
+    <path data-ribbon-path fill="none"></path>
+    <path data-ribbon-path fill="none"></path>
   </svg>
 
-  <div class="frise__inner">
-    <h2 id={titleId} class:list={['frise__title', told]} data-reveal>
+  <div class="column">
+    <h2 id={titleId} class:list={['frise__title t-section', told]} data-reveal>
       <TellTitle text={section.title ?? ''} animate={animate} start={0} />
     </h2>
 
     <ol class="frise__steps" role="list">
       {
-        steps.map((step) => (
+        steps.map((step, index) => (
           <li class="frise__step" data-step data-layout={step.layout}>
+            {index > 0 && step.tone !== steps[index - 1]?.tone && <Backdrop tone={step.tone} />}
+
             <div class:list={['frise__head', told]} data-reveal>
-              <div class="frise__card told-card">
-                <h3 class="frise__age">
-                  <TellTitle text={step.age ?? ''} animate={animate} start={180} />
-                </h3>
-                {step.subtitle && (
-                  <p class="frise__subtitle told-rise" style="--delay: 480ms">
-                    {step.subtitle}
-                  </p>
+              <h3 class="frise__age">
+                {animate ? (
+                  <>
+                    <TellTitle text={step.number} start={0} />{' '}
+                    <span class="frise__unit">
+                      <TellTitle text={step.unit} start={120} />
+                    </span>
+                  </>
+                ) : (
+                  step.age
                 )}
-              </div>
+              </h3>
+              {step.subtitle && (
+                <p class="frise__subtitle told-rise" style="--delay: 280ms">
+                  {step.subtitle}
+                </p>
+              )}
             </div>
 
             {step.blocks.length > 0 && (
-              <div class:list={['frise__text', told]} data-reveal>
+              <div class:list={['frise__text t-recit', told]} data-reveal>
                 <TellText blocks={step.blocks} pace={0.6} />
+              </div>
+            )}
+
+            {first && index === 0 && (
+              <div class="frise__fold">
+                <Backdrop tone={step.tone} />
               </div>
             )}
 
@@ -89,7 +108,7 @@ const steps = (section.steps ?? []).map((step, index) => {
                     class="frise__image told-photo"
                     src={urlFor(photo).width(format.width * 2).height(format.height * 2).fit('crop').url()}
                     srcset={srcSetFor(photo, format.widths, format.width / format.height)}
-                    sizes={`${format.width}px`}
+                    sizes={`(min-width: 64rem) ${format.width}px, (min-width: 40rem) 454px, 86vw`}
                     width={format.width}
                     height={format.height}
                     alt={photo.alt ?? ''}
@@ -111,6 +130,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { revealIn } from '../../lib/reveal';
   import { lengthForHeight, smoothPath, type Point } from '../../lib/ribbon';
 
   gsap.registerPlugin(ScrollTrigger);
@@ -118,48 +138,33 @@ const steps = (section.steps ?? []).map((step, index) => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 64rem)');
 
-  // Tracé desktop, dans le cadre de chaque étape (1200 px de large ; étapes à 0, 669 et 1359 px).
-  // Il contourne les textes, passe derrière les photos et ondule d’un âge à l’autre.
-  const FRAME = 1200;
-  const START: Point[] = [
-    [900, -340],
-    [740, -200],
-    [720, -40],
-  ];
-  const ROUTES: Point[][] = [
+  // Courbes de la maquette (Figma 69:510 et 69:511), dans la colonne de 1145 px ;
+  // y = 0 en haut de la première étape, étapes à 0, 704 et 1233 px.
+  const FRAME = 1145;
+  const STEP_TOPS = [0, 704, 1233];
+  const CURVES: Point[][] = [
+    // 12 ans → derrière la photo → 22 ans.
     [
-      [770, 110],
-      [914, 388],
-      [1010, 520],
-      [1180, 590],
-      [1195, 705],
-      [1000, 728],
+      [944, 146.5],
+      [944, 297.7],
+      [755, 392.8],
+      [660.5, 421.5],
+      [455.3, 439.3],
+      [45, 510.5],
+      [45, 652.5],
     ],
+    // 22 ans → derrière la photo → 26 ans.
     [
-      [760, 70],
-      [520, 80],
-      [400, 190],
-      [312, 401],
-      [430, 500],
-      [640, 470],
-      [880, 400],
-      [1080, 420],
-      [1130, 555],
-      [960, 630],
-      [700, 636],
-      [500, 646],
-    ],
-    [
-      [390, -20],
-      [310, 110],
-      [204, 350],
-      [330, 520],
-      [480, 570],
-      [650, 500],
-      [897, 519],
-      [1120, 560],
-      [1190, 660],
-      [1120, 760],
+      [43, 995.1],
+      [41.3, 1099.1],
+      [145, 1144.6],
+      [246, 1144.6],
+      [442.3, 1144.6],
+      [674, 980.6],
+      [881.5, 1019.1],
+      [1089, 1057.6],
+      [1067, 1485.1],
+      [771, 1485.1],
     ],
   ];
 
@@ -176,84 +181,90 @@ const steps = (section.steps ?? []).map((step, index) => {
     return { x, y, width: element.offsetWidth, height: element.offsetHeight };
   }
 
-  function desktopPoints(section: HTMLElement, steps: HTMLElement[], width: number, height: number): Point[] {
-    const points: Point[] = [];
-    steps.forEach((step, index) => {
-      const frame = offsetIn(step, section);
-      const unit = frame.width / FRAME;
-      const place = ([x, y]: Point): Point => [frame.x + x * unit, frame.y + y * unit];
-      if (index === 0) points.push(...START.map(place));
-      points.push(...ROUTES[index % ROUTES.length]!.map(place));
-    });
-    // Sortie : le ruban file vers la section suivante.
-    points.push([width * 0.72, height - 10], [width * 0.6, height + 120]);
-    return points;
+  /** Tracés desktop : chaque point suit l'étape à laquelle il appartient (textes plus longs, etc.). */
+  function desktopPaths(section: HTMLElement, steps: HTMLElement[]): string[] {
+    const frames = steps.map((step) => offsetIn(step, section));
+    const unit = frames[0]!.width / FRAME;
+    const place = ([x, y]: Point) => {
+      let index = STEP_TOPS.length - 1;
+      while (index > 0 && y < STEP_TOPS[index]!) index--;
+      const top = frames[index]!.y;
+      const next = frames[index + 1];
+      const span = next ? (next.y - top) / (STEP_TOPS[index + 1]! - STEP_TOPS[index]!) : unit;
+      return `${(frames[0]!.x + x * unit).toFixed(1)} ${(top + (y - STEP_TOPS[index]!) * span).toFixed(1)}`;
+    };
+    return CURVES.map(
+      ([start, ...rest]) =>
+        `M${place(start!)}` +
+        rest.map((point, i) => `${i % 3 === 0 ? 'C' : ''}${place(point)}`).join(' '),
+    );
   }
 
-  /** Mobile : le ruban longe le bord droit (hors des repères, à gauche) et passe derrière chaque photo. */
-  function mobilePoints(section: HTMLElement, steps: HTMLElement[], width: number, height: number): Point[] {
-    const points: Point[] = [[width * 0.8, -60]];
-    let previous = 0;
+  /** Mobile : le fil longe le bord droit (hors des textes) et passe derrière chaque photo. */
+  function mobilePoints(section: HTMLElement, steps: HTMLElement[], width: number): Point[] {
+    const edge = width - Math.max(7, width * 0.0225);
+    const points: Point[] = [];
+    let previous = offsetIn(steps[0]!, section).y;
+    points.push([edge, previous]);
     steps.forEach((step) => {
       step.querySelectorAll<HTMLElement>('[data-photo]').forEach((photo) => {
         const box = offsetIn(photo, section);
         const x = box.x + box.width / 2;
         const y = box.y + box.height / 2;
-        const top = box.y - previous;
-        if (y - previous > 320) points.push([width * 0.975, previous + top * 0.55], [width * 0.975, previous + top * 0.8]);
-        // Deux points dans la photo : la courbe, qui passe près des points, reste bien derrière elle.
-        points.push([x, y - box.height * 0.22], [x, y + box.height * 0.22]);
-        previous = y;
+        // Le long du bord jusqu'au haut de la photo, puis derrière elle (la courbe passe près des points).
+        if (box.y - previous > 160) points.push([edge, previous + (box.y - previous) * 0.45], [edge, box.y - 8], [edge, box.y + 24]);
+        points.push([x, y - box.height * 0.1], [x, y + box.height * 0.2]);
+        previous = box.y + box.height;
       });
     });
-    points.push([width * 0.5, height + 80]);
     return points;
   }
 
   function initRibbon(section: HTMLElement) {
     const svg = section.querySelector<SVGSVGElement>('[data-ribbon]');
-    const path = section.querySelector<SVGPathElement>('[data-ribbon-path]');
+    const paths = [...section.querySelectorAll<SVGPathElement>('[data-ribbon-path]')];
     const steps = [...section.querySelectorAll<HTMLElement>('[data-step]')];
-    if (!svg || !path || steps.length === 0) return;
+    if (!svg || paths.length === 0 || steps.length === 0) return;
 
-    let lengthAt: (y: number) => number = () => 0;
-    let total = 0;
-    const drawn = { length: 0 };
-    const render = () => {
-      path.style.strokeDashoffset = `${Math.max(0, total - drawn.length)}`;
-      // Sans cela, l'extrémité ronde laisse un point visible avant le départ.
-      path.style.visibility = drawn.length > 1 ? 'visible' : 'hidden';
-    };
-    const draw = gsap.quickTo(drawn, 'length', { duration: 0.7, ease: 'power3', onUpdate: render });
+    const threads = paths.map((path) => {
+      const thread = { path, total: 0, drawn: { length: 0 }, lengthAt: (_: number): number => 0 };
+      const render = () => {
+        path.style.strokeDashoffset = `${Math.max(0, thread.total - thread.drawn.length)}`;
+        path.style.visibility = thread.drawn.length > 1 ? 'visible' : 'hidden';
+      };
+      return { thread, render, draw: gsap.quickTo(thread.drawn, 'length', { duration: 0.7, ease: 'power3', onUpdate: render }) };
+    });
 
-    /** Hauteur de la pointe : 62 % de l'écran, et jusqu'en bas en fin de page (pour que le ruban se termine). */
-    const target = () => {
-      const view = window.innerHeight;
-      const remaining = document.documentElement.scrollHeight - view - window.scrollY;
-      const ending = gsap.utils.clamp(0, 1, 1 - remaining / (view * 0.5));
-      return lengthAt(view * (0.62 + 0.38 * ending) - section.getBoundingClientRect().top);
-    };
+    /** Hauteur (dans la section) de la pointe : 62 % de l'écran. */
+    const tipY = () => window.innerHeight * 0.62 - section.getBoundingClientRect().top;
 
     const build = () => {
       const width = section.offsetWidth;
       const height = section.offsetHeight;
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      const points = desktop.matches
-        ? desktopPoints(section, steps, width, height)
-        : mobilePoints(section, steps, width, height);
-      path.setAttribute('d', smoothPath(points));
-      total = path.getTotalLength();
+      const shapes =
+        desktop.matches && steps.length >= STEP_TOPS.length
+          ? desktopPaths(section, steps)
+          : [smoothPath(mobilePoints(section, steps, width))];
 
-      if (reducedMotion.matches) {
-        path.style.strokeDasharray = 'none';
-        path.style.visibility = 'visible';
-        return;
-      }
-      path.style.strokeDasharray = `${total} ${total}`;
-      lengthAt = lengthForHeight(path, height, window.innerHeight * 0.2);
-      drawn.length = target();
-      draw(drawn.length, drawn.length);
-      render();
+      threads.forEach(({ thread, render, draw }, index) => {
+        const { path } = thread;
+        path.setAttribute('d', shapes[index] ?? '');
+        path.style.visibility = 'hidden';
+        thread.total = shapes[index] ? path.getTotalLength() : 0;
+        if (thread.total === 0) return;
+
+        if (reducedMotion.matches) {
+          path.style.strokeDasharray = 'none';
+          path.style.visibility = 'visible';
+          return;
+        }
+        path.style.strokeDasharray = `${thread.total} ${thread.total}`;
+        thread.lengthAt = lengthForHeight(path, height, window.innerHeight * 0.1);
+        thread.drawn.length = thread.lengthAt(tipY());
+        draw(thread.drawn.length, thread.drawn.length);
+        render();
+      });
     };
 
     build();
@@ -265,26 +276,15 @@ const steps = (section.steps ?? []).map((step, index) => {
       start: 'top bottom',
       end: 'bottom top',
       onUpdate: () => {
-        if (!reducedMotion.matches) draw(target());
+        if (reducedMotion.matches) return;
+        const y = tipY();
+        threads.forEach(({ thread, draw }) => thread.total > 0 && draw(thread.lengthAt(y)));
       },
     });
   }
 
-  // Révélation : chaque élément, une fois, quand il entre dans l'écran.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        // Déjà dépassé (rechargement en bas de page, ancre) : on révèle aussi.
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
-        entry.target.classList.add('is-in');
-        observer.unobserve(entry.target);
-      }
-    },
-    { rootMargin: '0px 0px -18% 0px', threshold: 0.2 },
-  );
-
   document.querySelectorAll<HTMLElement>('[data-frise]').forEach((section) => {
-    section.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    revealIn(section);
     initRibbon(section);
   });
 </script>
@@ -292,14 +292,10 @@ const steps = (section.steps ?? []).map((step, index) => {
 <style>
   .frise {
     position: relative;
-    isolation: isolate;
-    overflow: clip;
-    padding: clamp(4rem, 8.333vw, 7.5rem) var(--page-inset);
-    background-color: var(--creme-50);
-    color: var(--prune-900);
+    padding-block-end: clamp(2.5rem, 4.306vw, 3.875rem); /* 62 px */
   }
 
-  /* ---- Ruban ---- */
+  /* ---- Courbe-fil : rose thé, 10 px ---- */
   .frise__ribbon {
     position: absolute;
     inset: 0;
@@ -312,111 +308,57 @@ const steps = (section.steps ?? []).map((step, index) => {
 
   .frise__ribbon path {
     visibility: hidden; /* affiché une fois le tracé calculé */
-    stroke-width: clamp(0.625rem, 1.4vw, 1.25rem);
-    stroke-linecap: round;
+    stroke: var(--rose-the);
+    stroke-width: clamp(0.375rem, 0.694vw, 0.625rem);
     stroke-linejoin: round;
   }
 
-  .frise__stop-1 {
-    stop-color: var(--peche-200);
-  }
-  .frise__stop-2 {
-    stop-color: var(--rose-poudre-200);
-  }
-  .frise__stop-3 {
-    stop-color: var(--lilas);
-  }
-
-  /* ---- Contenu ---- */
-  .frise__inner {
-    position: relative;
-    max-inline-size: 75rem; /* 1200 px */
-    margin-inline: auto;
-    container-type: inline-size;
-  }
-
-  .frise__title {
-    color: var(--indigo);
-    font-family: var(--font-display);
-    font-size: var(--step-h2);
-    font-weight: 600;
-    line-height: var(--leading-h2);
-    text-transform: uppercase;
-  }
-
+  /* ---- Contenu : empilé par défaut ---- */
   .frise__steps {
     display: flex;
     flex-direction: column;
-    gap: 6rem;
-    margin-block-start: 4rem;
+    gap: clamp(4.5rem, 11vw, 7rem);
+    margin-block-start: 2.5rem;
   }
 
   .frise__step {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-  }
-
-  /* Cartouche de l'âge : 24 / 40 px de marges, coins 30 px, rose translucide (le ruban se devine derrière). */
-  .frise__card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    inline-size: fit-content;
-    /* Haut un peu plus grand que le bas : compense l'interligne serré de l'âge. */
-    padding: clamp(1.375rem, 2.153vw, 1.9375rem) clamp(1.5rem, 2.778vw, 2.5rem) clamp(1rem, 1.597vw, 1.4375rem);
-    border-radius: clamp(1.25rem, 2.083vw, 1.875rem);
-    background-color: rgb(226 194 197 / 0.34);
+    gap: 1.75rem;
   }
 
   .frise__age {
-    color: var(--violet-500);
     font-family: var(--font-display);
-    /* Maquette : Antonio 60 px. Mango est plus petit à corps égal : 76 px pour la même hauteur de capitales. */
-    font-size: clamp(3.125rem, 2.552rem + 2.441vw, 4.75rem);
-    font-weight: 600;
-    line-height: 0.8;
+    font-size: var(--step-chiffre);
+    font-weight: 400;
+    line-height: 0.9;
     letter-spacing: 0.01em;
+    margin-block-end: -0.1em;
     text-transform: uppercase;
   }
 
+  .frise__unit {
+    font-size: var(--step-unite);
+  }
+
   .frise__subtitle {
-    /* Maquette : Cormorant 44 px, soit 34 px en Kalice à largeur égale. */
-    font-size: clamp(1.5rem, 1.28rem + 0.939vw, 2.125rem);
-    font-style: italic;
-    line-height: var(--leading-lead);
+    font-size: var(--step-repere);
+    line-height: var(--leading-chapeau);
   }
 
   .frise__text {
     max-inline-size: 38rem;
-    font-size: var(--step-body);
-    line-height: var(--leading-body);
-    text-wrap: pretty;
-  }
-
-  /* Justifié comme la maquette ; aligné à gauche sur mobile, où les colonnes étroites feraient des trous. */
-  @media (min-width: 48rem) {
-    .frise__text {
-      text-align: justify;
-    }
-    /* « pretty » (reset) + justify : Chromium étire parfois la dernière ligne. */
-    .frise__text :global(p) {
-      text-wrap: wrap;
-    }
   }
 
   .frise__photo {
-    inline-size: min(72%, 18.75rem);
-    rotate: var(--tilt);
-  }
-
-  .frise__photo--1 {
-    aspect-ratio: 300 / 380;
+    inline-size: min(86%, 28.375rem);
+    aspect-ratio: 454 / 470;
   }
 
   .frise__photo--2 {
-    aspect-ratio: 403 / 269;
+    inline-size: min(100%, 35.4375rem);
+    aspect-ratio: 567 / 309;
   }
 
   .frise__image {
@@ -424,37 +366,45 @@ const steps = (section.steps ?? []).map((step, index) => {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    border-radius: 6px;
-    background-color: var(--mauve-200);
+    border-radius: var(--radius-photo);
+    background-color: var(--rose-the);
   }
 
-  [data-layout='0'] .frise__photo--1 {
-    --tilt: 4.46deg;
-  }
-  [data-layout='1'] .frise__photo--1,
-  [data-layout='2'] .frise__photo--1 {
-    --tilt: -8.29deg;
-  }
-  .frise__photo--2 {
-    --tilt: 8.81deg;
-  }
-
-  /* Mobile : photos alternées. */
   [data-layout='0'] .frise__photo--1,
   .frise__photo--2 {
     align-self: flex-end;
   }
-  [data-layout='1'] .frise__photo--1,
-  [data-layout='2'] .frise__photo--1 {
-    margin-inline-start: 1rem;
+
+  /* Pli : là où la couleur de la première étape succède au dégradé du hero. */
+  .frise__fold {
+    position: relative;
+    block-size: 0;
+    inset-block-start: 5.5rem;
+    margin-block-end: -1.75rem;
   }
 
-  /* ---- Desktop : positions de la maquette (cadre 1200 px, 80 px entre les étapes) ---- */
+  /* Va jusqu'au fond de l'étape suivante, qui le recouvre. */
+  .frise__fold :global(.backdrop) {
+    inset-block-end: auto;
+    block-size: 110rem;
+  }
+
+  .frise__step > :global(.backdrop) {
+    inset-block-start: -2.1875rem; /* 35 px au-dessus de l'étape */
+  }
+
+  @media (max-width: 63.99rem) {
+    .frise__step > :global(.backdrop) {
+      inset-block-start: 2rem;
+    }
+  }
+
+  /* ---- Desktop : positions de la maquette ---- */
   @media (min-width: 64rem) {
     .frise__steps {
-      --u: calc(100cqi / 1200);
-      gap: calc(80 * var(--u));
-      margin-block-start: calc(56 * var(--u));
+      --u: calc(min(100cqi - 2 * var(--page-inset), var(--content)) / 1145);
+      gap: 0;
+      margin-block-start: 1.125rem;
     }
 
     .frise__step {
@@ -464,7 +414,8 @@ const steps = (section.steps ?? []).map((step, index) => {
 
     .frise__head,
     .frise__text,
-    .frise__photo {
+    .frise__photo,
+    .frise__fold {
       position: absolute;
       margin: 0;
       inset-block-start: calc(var(--y) * var(--u));
@@ -477,79 +428,82 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
 
     .frise__photo--1 {
-      inline-size: calc(300 * var(--u));
+      inline-size: calc(454 * var(--u));
     }
     .frise__photo--2 {
-      inline-size: calc(403 * var(--u));
+      inline-size: calc(567 * var(--u));
     }
 
-    /* Cartouche à droite, texte à gauche, photo à droite. */
+    .frise__fold {
+      --x: 0;
+      --y: 290;
+      inline-size: 100%;
+    }
+
+    /* Texte à gauche, repère à droite, photo au centre. */
     [data-layout='0'] {
-      --h: 589;
+      --h: 704;
     }
     [data-layout='0'] .frise__head {
-      --y: 0;
-      inset-inline: auto 0;
+      --x: 831;
+      --y: 6;
     }
     [data-layout='0'] .frise__text {
       --x: 0;
-      --y: 113;
-      --w: 662;
+      --y: 0;
+      --w: 568;
     }
     [data-layout='0'] .frise__photo--1 {
-      --x: 764;
-      --y: 198;
+      --x: 345;
+      --y: 200;
     }
     [data-layout='0'] .frise__photo--2 {
-      --x: 260;
-      --y: 330;
+      --x: 0;
+      --y: 360;
     }
 
-    /* Cartouche à gauche, photo dessous, texte à droite. */
+    /* Repère et texte à gauche, photo à droite. */
     [data-layout='1'] {
-      --h: 610;
+      --h: 529;
     }
     [data-layout='1'] .frise__head {
-      --x: 0;
+      --x: 7;
       --y: 0;
     }
     [data-layout='1'] .frise__text {
-      --x: 560;
-      --y: 135;
-      --w: 635;
+      --x: 2;
+      --y: 134;
+      --w: 566;
     }
     [data-layout='1'] .frise__photo--1 {
-      --x: 162;
-      --y: 211;
+      --x: 691;
+      --y: 33;
     }
     [data-layout='1'] .frise__photo--2 {
-      --x: 660;
-      --y: 320;
+      --x: 60;
+      --y: 300;
     }
 
-    /* Photo à gauche, cartouche et texte alignés à droite, seconde photo dessous. */
+    /* Photo à gauche, repère et texte à droite, seconde photo dessous. */
     [data-layout='2'] {
-      --h: 699;
+      --h: 820;
     }
     [data-layout='2'] .frise__head {
-      --x: 475;
-      --y: 0;
-    }
-    [data-layout='2'] .frise__card {
-      padding-inline: min(3.333vw, 3rem);
+      --x: 543;
+      --y: 165;
     }
     [data-layout='2'] .frise__text {
-      --x: 475;
-      --y: 191;
-      --w: 725;
+      --x: 501;
+      --y: 317;
+      --w: 643;
     }
     [data-layout='2'] .frise__photo--1 {
-      --x: 54;
-      --y: 160;
+      --x: 2;
+      --y: 0;
     }
     [data-layout='2'] .frise__photo--2 {
-      --x: 695;
-      --y: 384;
+      --x: 462;
+      --y: 511;
     }
   }
 </style>

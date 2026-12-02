@@ -15,6 +15,14 @@ export const resolve: PresentationPluginOptions['resolve'] = {
         locations: [{ title: doc?.title || 'Page sans titre', href: pagePath(doc?.slug, { preview: true }) }],
       }),
     }),
+    format: defineLocations({
+      message: 'Fiche affichée sur les pages qui l’utilisent.',
+      tone: 'positive',
+      locations: PAGES.filter((page) => page.slug !== 'accueil').map((page) => ({
+        title: page.title,
+        href: pagePath(page.slug, { preview: true }),
+      })),
+    }),
     settings: defineLocations({
       message: 'Ces réglages s’appliquent à toutes les pages.',
       tone: 'positive',

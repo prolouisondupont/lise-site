@@ -42,7 +42,11 @@ export const page = defineType({
       description: 'Glisser-déposer pour changer l’ordre.',
       type: 'array',
       group: 'content',
-      of: [defineArrayMember({ type: 'frise' })],
+      of: [
+        defineArrayMember({ type: 'frise' }),
+        defineArrayMember({ type: 'capsule' }),
+        defineArrayMember({ type: 'onglets' }),
+      ],
     }),
     defineField({
       name: 'seo',

@@ -1,0 +1,53 @@
+---
+// Pied de page des pages intérieures — Figma 69:468 : nom à gauche, page suivante à droite.
+import Backdrop from './Backdrop.astro';
+import type { NavItem } from './Nav.astro';
+
+interface Props {
+  next: NavItem;
+}
+
+const { next } = Astro.props;
+---
+
+<footer class="page-footer">
+  <Backdrop tone="creme" />
+  <div class="column page-footer__row">
+    <p>Lise Oudda · Candidature CCNT</p>
+    <a class="page-footer__next" href={next.href}>
+      <span class="visually-hidden">Page suivante : </span>{next.label}
+    </a>
+  </div>
+</footer>
+
+<style>
+  .page-footer {
+    position: relative;
+    padding-block: clamp(6rem, 12vw, 11rem) 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-nav);
+    line-height: 1;
+    letter-spacing: var(--tracking-nav);
+    text-transform: uppercase;
+  }
+
+  /* Dernier fond de la page : ne déborde pas. */
+  .page-footer :global(.backdrop) {
+    inset-block-end: 0;
+    animation: none;
+  }
+
+  .page-footer__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .page-footer__next {
+    padding-block: 0.5rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+</style>

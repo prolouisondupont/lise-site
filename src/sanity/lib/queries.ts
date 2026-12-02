@@ -37,6 +37,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           _key,
           age,
           subtitle,
+          tone,
           text,
           photos[]{
             _key,
@@ -46,6 +47,37 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
             crop
           }
         }
+      },
+      _type == "capsule" => {
+        title,
+        intro,
+        questions,
+        tone,
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+      },
+      _type == "onglets" => {
+        title,
+        intro,
+        tone,
+        angles[]{
+          _key,
+          title,
+          kind,
+          image{
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
+          },
+          visuals[]{
+            _key,
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
+          }
+        },
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
       }
     },
     seo{ title, description, "image": image.asset->url }

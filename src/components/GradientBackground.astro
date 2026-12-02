@@ -1,18 +1,17 @@
 ---
 // Fond « dégradé + flou + grain » (CLAUDE.md §3) — rendu identique au composant Figma.
 //
-// Comme dans Figma, les halos sont dessinés dans un cadre de 400 × 520 px (valeurs exactes du
-// composant « Fond dégradé/… »), floutés à σ = 55 px, puis le cadre entier est ÉTIRÉ à la taille
-// du conteneur (contrainte « Scale ») : sur un écran large, le flou devient très large
-// horizontalement et plus serré verticalement, ce qui donne les bandes nettes de la maquette.
+// Les halos reprennent les valeurs exactes du composant « Fond dégradé/… » (cadre 400 × 520 px),
+// étirés à la taille du conteneur (contrainte « Scale » de Figma). Le flou, lui, n'est pas étiré :
+// σ = 55 px en 1440 (écart mesuré avec la maquette : ≤ 3/255).
 //
 // Mouvement : chaque halo suit une trajectoire lente en boucle (3 étapes + retour) ; un cercle
-// sombre supplémentaire traverse l'écran dans la zone sans texte courant. Les trajectoires sont
+// sombre supplémentaire (Lavande) traverse l'écran dans la zone sans texte courant. Les trajectoires sont
 // validées par simulation : le texte garde son contraste AA sur toutes les positions
 // (cf. docs/AVANCEMENT.md — ne pas les amplifier sans refaire la simulation).
 // Immobile avec prefers-reduced-motion.
 
-export type GradientVariant = 'lavande' | 'aube';
+export type GradientVariant = 'lavande' | 'aube' | 'rose';
 
 /** Étape de trajectoire : décalage (dx, dy) en px du cadre 400 × 520, et échelle. */
 type Step = [dx: number, dy: number, scale: number];
@@ -41,6 +40,17 @@ const VARIANTS: Record<GradientVariant, { base: string; halos: HaloDef[] }> = {
       { color: '#e5c4c5', cx: 330, cy: 490, rx: 150, ry: 130, duration: 32, path: [[-90, -20, 1.1], [-140, 10, 1], [-40, -60, 1.1]] },
     ],
   },
+  // Figma 78:50 « Fond dégradé/Rose » — pivoine, rose pâle, mauve.
+  rose: {
+    base: '#e3cbcb',
+    halos: [
+      { color: '#e8a9d2', cx: 100, cy: 120, rx: 180, ry: 180, duration: 28, path: [[50, -20, 1.05], [80, -40, 1], [30, -60, 1.05]] },
+      { color: '#ffdcd9', cx: 270, cy: 310, rx: 150, ry: 130, duration: 24, path: [[40, -60, 1], [80, 20, 1.05], [50, 60, 1]] },
+      { color: '#c9adc5', cx: 180, cy: 390, rx: 160, ry: 150, duration: 30, path: [[-60, -40, 1.1], [-20, -80, 1.05], [60, -30, 1.1]] },
+      { color: '#ffdcd9', cx: 350, cy: 90, rx: 130, ry: 130, duration: 26, path: [[-70, -20, 1.1], [-40, 50, 1.15], [30, 70, 1]] },
+      { color: '#e5c4c5', cx: 330, cy: 490, rx: 150, ry: 130, duration: 32, path: [[-90, -20, 1.1], [-140, 10, 1], [-40, -60, 1.1]] },
+    ],
+  },
   // Figma 27:28 « Fond dégradé/Lavande » — bandes horizontales lavande / pervenche.
   lavande: {
     base: '#b6a7c3',
@@ -53,9 +63,9 @@ const VARIANTS: Record<GradientVariant, { base: string; halos: HaloDef[] }> = {
       { color: '#938bb4', cx: 180, cy: 400, rx: 260, ry: 100, duration: 30, path: [[-90, -8, 1.05], [-40, -22, 1], [40, -6, 1.05]] },
       // Lueur claire du bas.
       { color: '#d8c5cc', cx: 240, cy: 500, rx: 200, ry: 100, duration: 28, path: [[60, 20, 1], [20, 40, 1.05], [90, 0, 1]] },
-      // Cercle sombre voyageur (ajout, absent de Figma) : traverse tout le bas de l'écran d'un bord
-      // à l'autre. Hors cadre au repos : sans animation, le fond reste identique à la maquette.
-      { color: '#776fa3', cx: -170, cy: 470, rx: 105, ry: 95, duration: 44, path: [[230, 0, 1.1], [580, -10, 1.15], [340, 30, 1.1]] },
+      // Cercle sombre voyageur (ajout, absent de Figma) : traverse le haut et le centre de l'écran, derrière la
+      // photo et « Danser », sans passer sur le texte. Hors cadre au repos : sans animation, rien ne change.
+      { color: '#776fa3', cx: -170, cy: 110, rx: 105, ry: 95, duration: 44, path: [[230, -20, 1.1], [500, 45, 1.05], [580, -40, 1.1]] },
     ],
   },
 };
@@ -70,12 +80,11 @@ const { base, halos } = VARIANTS[variant] ?? VARIANTS.lavande;
 
 function haloStyle(h: HaloDef, index: number) {
   const steps = h.path
-    .map(([dx, dy, s], i) => `--p${i + 1}x: ${dx}px; --p${i + 1}y: ${dy}px; --p${i + 1}s: ${s};`)
+    .map(([dx, dy, s], i) => `--p${i + 1}x: ${dx}; --p${i + 1}y: ${dy}; --p${i + 1}s: ${s};`)
     .join(' ');
   return [
     `--gb-color: ${h.color};`,
-    `left: ${h.cx - h.rx}px; top: ${h.cy - h.ry}px;`,
-    `width: ${2 * h.rx}px; height: ${2 * h.ry}px;`,
+    `--x: ${h.cx - h.rx}; --y: ${h.cy - h.ry}; --w: ${2 * h.rx}; --h: ${2 * h.ry};`,
     `--gb-duration: ${h.duration}s; --gb-delay: ${-index * 7}s;`,
     steps,
   ].join(' ');
@@ -99,23 +108,23 @@ function haloStyle(h: HaloDef, index: number) {
     pointer-events: none;
   }
 
-  /* Cadre Figma 400 × 520, étiré à la taille du conteneur (largeur / 400, hauteur / 520). */
+  /* Unités du cadre Figma 400 × 520, étiré à la taille du conteneur. */
   .gradient-bg__stage {
+    --ux: calc(100cqw / 400);
+    --uy: calc(100cqh / 520);
     position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    width: 400px;
-    height: 520px;
-    transform-origin: 0 0;
-    transform: scale(3.6, 1.731); /* repli : 1440 × 900 */
-    transform: scale(tan(atan2(100cqw, 400px)), tan(atan2(100cqh, 520px)));
+    inset: 0;
   }
 
   .gradient-bg__halo {
     position: absolute;
+    left: calc(var(--x) * var(--ux));
+    top: calc(var(--y) * var(--uy));
+    width: calc(var(--w) * var(--ux));
+    height: calc(var(--h) * var(--uy));
     border-radius: 50%;
     background-color: var(--gb-color);
-    filter: blur(55px); /* σ du composant Figma, dans le cadre 400 × 520 */
+    filter: blur(clamp(32px, 3.82cqw, 72px)); /* σ du composant Figma : 55 px en 1440 */
     will-change: transform;
     animation: gb-flow var(--gb-duration, 30s) ease-in-out var(--gb-delay, 0s) infinite;
   }
@@ -126,13 +135,13 @@ function haloStyle(h: HaloDef, index: number) {
       transform: translate3d(0, 0, 0) scale(1);
     }
     25% {
-      transform: translate3d(var(--p1x), var(--p1y), 0) scale(var(--p1s));
+      transform: translate3d(calc(var(--p1x) * var(--ux)), calc(var(--p1y) * var(--uy)), 0) scale(var(--p1s));
     }
     50% {
-      transform: translate3d(var(--p2x), var(--p2y), 0) scale(var(--p2s));
+      transform: translate3d(calc(var(--p2x) * var(--ux)), calc(var(--p2y) * var(--uy)), 0) scale(var(--p2s));
     }
     75% {
-      transform: translate3d(var(--p3x), var(--p3y), 0) scale(var(--p3s));
+      transform: translate3d(calc(var(--p3x) * var(--ux)), calc(var(--p3y) * var(--uy)), 0) scale(var(--p3s));
     }
   }
 
