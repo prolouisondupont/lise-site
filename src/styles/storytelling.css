@@ -2,6 +2,7 @@
  * Arrivée « récit » (composants TellTitle / TellText, délais calculés par lib/storytelling.ts).
  * - .is-told : joue au chargement.
  * - .is-told + .tell-on-scroll : attend la classe .is-in (posée au scroll).
+ * - .tell-wipe (heros) : simple fondu, lettre après lettre et mot après mot, de gauche à droite, sans déplacement.
  * fill-mode « backwards » : une fois finie, l'animation ne s'applique plus.
  */
 .told-segment,
@@ -26,6 +27,36 @@
   }
   .is-told:not(.tell-on-scroll) .told-rise {
     animation: told-rise 1s var(--ease-out) var(--delay, 0s) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-told.tell-wipe .told-title-word {
+    clip-path: none;
+  }
+  .is-told.tell-wipe :is(.told-letter, .told-word, .told-fade) {
+    animation: told-fade 0.7s ease-out var(--delay, 0s) backwards;
+  }
+  .is-told.tell-wipe .told-sweep {
+    animation: told-sweep 1.1s ease-out var(--delay, 0s) backwards;
+  }
+}
+
+@keyframes told-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Mot entier balayé de gauche à droite (bord doux). Le masque n'existe que pendant l'animation. */
+@keyframes told-sweep {
+  from {
+    -webkit-mask: linear-gradient(90deg, #000 33%, transparent 66%) 100% 0 / 300% 100%;
+    mask: linear-gradient(90deg, #000 33%, transparent 66%) 100% 0 / 300% 100%;
+  }
+  to {
+    -webkit-mask: linear-gradient(90deg, #000 33%, transparent 66%) 0 0 / 300% 100%;
+    mask: linear-gradient(90deg, #000 33%, transparent 66%) 0 0 / 300% 100%;
   }
 }
 

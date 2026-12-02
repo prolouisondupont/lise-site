@@ -12,6 +12,9 @@ html {
 }
 
 body {
+  /* Au rechargement, Chrome recale la page sur un élément repère ; nos textes sont alors en début
+     d'animation et la page s'ouvrait 50 à 150 px trop bas. Sans repère, il restaure la position exacte. */
+  overflow-anchor: none;
   font-size: var(--step-body);
   line-height: var(--leading-body);
 }

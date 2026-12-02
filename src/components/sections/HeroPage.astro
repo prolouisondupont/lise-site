@@ -51,10 +51,10 @@ const PHOTO_RATIO = 454 / 466;
 const PHOTO_WIDTHS = [454, 681, 908];
 ---
 
-<section class:list={['hero', animate && 'is-told']} data-hero aria-labelledby="hero-title">
+<section class:list={['hero', animate && 'is-told tell-wipe']} data-hero aria-labelledby="hero-title">
   <GradientBackground variant={background} />
 
-  <div class="hero__stage told-rise" style="--delay: 350ms" aria-hidden="true" data-hero-stage>
+  <div class="hero__stage told-fade" style="--delay: 350ms" aria-hidden="true" data-hero-stage>
     <div class="hero__photos" data-hero-photos data-rest={restKey}>
       {
         lines.map(
@@ -107,7 +107,7 @@ const PHOTO_WIDTHS = [454, 681, 908];
         {lines.map((line, index) => {
           const Tag = line.href ? 'a' : 'span';
           return (
-            <li class="hero__verb-item told-rise" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
+            <li class="hero__verb-item told-sweep" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
               <Tag
                 class="hero__verb"
                 href={line.href}
@@ -286,7 +286,15 @@ const PHOTO_WIDTHS = [454, 681, 908];
     line-height: 0.7778;
   }
 
+  /* Marge pour les jambages (g) : le balayage d'arrivée ne les coupe pas. */
+  .hero__verb-item {
+    padding-block: 0.1em 0.25em;
+    margin-block: -0.1em -0.25em;
+    pointer-events: none;
+  }
+
   .hero__verb {
+    pointer-events: auto;
     display: inline-block;
     color: var(--violet-intense);
     text-decoration: none;

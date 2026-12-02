@@ -5,6 +5,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Corrigé (2026-12-02)
+- Rechargement : la page revient exactement à sa position (Chrome se recalait 50 à 150 px trop bas sur un texte en cours d'animation).
+- Angles éditoriaux : la carte ouverte reste en place pendant que l'autre se referme.
+
+### Modifié (2026-12-02)
+- Heros : les textes apparaissent en fondu de gauche à droite, sans déplacement ni flou ; verbes de l'Accueil balayés de gauche à droite.
+
 ### Direction artistique v2 (Figma, Style Guide v2, 2026-12-02)
 - Typographie : Apfel Grotezk Regular (OFL, woff2) remplace Mango Grotesque ; Kalice Medium ajoutée (règle `local()`).
 - Palette et échelle v2 ; une seule couleur de texte (encre `#2B095C`).

@@ -101,7 +101,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   - Photo centrale 454 × 466 en multiplication à 60 % : celle de Danser au repos (maquette) ; au survol ou au focus d'un verbe,
     sa photo la remplace (volet), les deux autres verbes s'estompent ; Raconter n'a pas encore de photo (le centre se vide).
     La photo suit légèrement la souris. Sur mobile : photo en haut, verbes en bas.
-  - Arrivée « récit » conservée (nom, intitulé, texte mot à mot, verbes). Pas de nav ; verbes = liens.
+  - Arrivée « récit » des heros : fondu de gauche à droite, sans déplacement (classe `.tell-wipe`, demande du 2026-12-02) ; verbes balayés. Pas de nav ; verbes = liens.
   - Cercle sombre voyageur : passe désormais en haut et au centre (44 s), jamais sur le texte.
   - Contraste simulé en mouvement : texte ≥ 5,0:1 (desktop et mobile), signature ≥ 3,7:1 (grand), Regarder ≥ 3,8:1, Raconter ≥ 5,4:1.
     **Danser rose pâle ≈ 1,5 à 1,9:1 hors photo** (couleur de la maquette, laissée telle quelle).

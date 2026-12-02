@@ -126,7 +126,31 @@ const VISUAL = { width: 149, height: 234, widths: [149, 224, 298, 447] };
 
 <script>
   import { revealIn } from '../../lib/reveal';
-  document.querySelectorAll<HTMLElement>('[data-onglets]').forEach(revealIn);
+
+  /** La carte ouverte reste sous le curseur pendant que celle du dessus se referme. */
+  function holdInPlace(summary: HTMLElement) {
+    const start = summary.getBoundingClientRect().top;
+    const end = performance.now() + 700;
+    const stop = new AbortController();
+    for (const type of ['wheel', 'touchmove', 'keydown']) {
+      window.addEventListener(type, () => stop.abort(), { signal: stop.signal, passive: true });
+    }
+    const frame = () => {
+      if (stop.signal.aborted) return;
+      const shift = summary.getBoundingClientRect().top - start;
+      if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' });
+      if (performance.now() < end) requestAnimationFrame(frame);
+      else stop.abort();
+    };
+    requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-onglets]').forEach((section) => {
+    revealIn(section);
+    section.querySelectorAll<HTMLElement>('summary').forEach((summary) => {
+      summary.addEventListener('click', () => holdInPlace(summary));
+    });
+  });
 </script>
 
 <style>

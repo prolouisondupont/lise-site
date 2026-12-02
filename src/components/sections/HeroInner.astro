@@ -22,7 +22,7 @@ const intro = hero.intro ?? [];
 const { end } = tellTitle(stegaClean(title));
 ---
 
-<section class:list={['hero-inner', animate && 'is-told']} aria-labelledby="hero-title">
+<section class:list={['hero-inner', animate && 'is-told tell-wipe']} aria-labelledby="hero-title">
   <div class="column">
     <h1 id="hero-title" class="hero-inner__title t-display">
       <TellTitle text={title} animate={animate} />
