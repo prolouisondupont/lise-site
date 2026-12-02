@@ -2,44 +2,33 @@
 
 export type Point = [x: number, y: number];
 
-/** Courbe lisse (Catmull-Rom centripète → Bézier) passant par tous les points. */
+/**
+ * Courbe guidée par les points (B-spline cubique → Bézier) : courbure continue, donc aucun angle.
+ * Elle part du premier point, finit au dernier, et passe près des autres sans les toucher exactement.
+ */
 export function smoothPath(points: Point[]): string {
-  const p = points;
-  if (p.length < 2) return '';
-  const fmt = (n: number) => n.toFixed(1);
-  const dist = (a: Point, b: Point) => Math.max(Math.hypot(b[0] - a[0], b[1] - a[1]), 1e-3);
-  let d = `M${fmt(p[0]![0])} ${fmt(p[0]![1])}`;
-  for (let i = 0; i < p.length - 1; i++) {
-    const p1 = p[i]!;
-    const p2 = p[i + 1]!;
-    const p0 = p[i - 1] ?? p1;
-    const p3 = p[i + 2] ?? p2;
-    const d1 = Math.sqrt(dist(p0, p1));
-    const d2 = Math.sqrt(dist(p1, p2));
-    const d3 = Math.sqrt(dist(p2, p3));
-    const control = (axis: 0 | 1): [number, number] => {
-      const c1 =
-        p0 === p1
-          ? p1[axis]
-          : (d1 * d1 * p2[axis] - d2 * d2 * p0[axis] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * p1[axis]) /
-            (3 * d1 * (d1 + d2));
-      const c2 =
-        p3 === p2
-          ? p2[axis]
-          : (d3 * d3 * p1[axis] - d2 * d2 * p3[axis] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * p2[axis]) /
-            (3 * d3 * (d3 + d2));
-      return [c1, c2];
-    };
-    const [x1, x2] = control(0);
-    const [y1, y2] = control(1);
-    d += `C${fmt(x1)} ${fmt(y1)} ${fmt(x2)} ${fmt(y2)} ${fmt(p2[0])} ${fmt(p2[1])}`;
+  if (points.length < 2) return '';
+  const first = points[0]!;
+  const last = points[points.length - 1]!;
+  // Extrémités répétées : la courbe les atteint exactement.
+  const p = [first, first, ...points, last, last];
+  const fmt = (x: number, y: number) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  let d = `M${fmt(...first)}`;
+  for (let i = 1; i < p.length - 2; i++) {
+    const [x1, y1] = p[i]!;
+    const [x2, y2] = p[i + 1]!;
+    const [x3, y3] = p[i + 2]!;
+    d +=
+      `C${fmt((2 * x1 + x2) / 3, (2 * y1 + y2) / 3)} ` +
+      `${fmt((x1 + 2 * x2) / 3, (y1 + 2 * y2) / 3)} ` +
+      fmt((x1 + 4 * x2 + x3) / 6, (y1 + 4 * y2 + y3) / 6);
   }
   return d;
 }
 
 /**
  * Longueur à dessiner pour que la pointe du ruban soit à la hauteur `y`.
- * Le ruban fait des boucles et des traversées horizontales : on lisse la correspondance sur
+ * Le ruban fait des traversées horizontales et remonte parfois : on lisse la correspondance sur
  * ± `spread` px pour que ces passages se dessinent au fil du scroll au lieu de sauter.
  */
 export function lengthForHeight(path: SVGPathElement, height: number, spread: number): (y: number) => number {

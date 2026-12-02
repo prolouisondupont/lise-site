@@ -131,7 +131,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] **Danser 01 — La pratiquante** (Figma 63:324) : type de section `frise` (titre, étapes : repère, sous-titre, récit,
   0 à 2 photos), 3 mises en page qui alternent, positions de la maquette ; empilé sous 1024 px.
   - **Ruban** (idée : « draw path on scroll » d'Osmo, code original, `src/lib/ribbon.ts`) : sort de sous le hero, passe
-    derrière chaque photo, contourne les textes, fait une boucle entre deux âges, file vers la section suivante.
+    derrière chaque photo, contourne les textes, ondule sans boucle d'un âge à l'autre (trait de 20 px, retour de Louison), file vers la section suivante.
     Dégradé pêche → rose poudré → lilas. La pointe reste vers 62 % de la hauteur d'écran, dans les deux sens.
     Entier et immobile avec `prefers-reduced-motion`, absent sans JS. Sur mobile il longe le bord droit.
   - **Révélation** élément par élément : repère lettre à lettre, récit mot à mot, photo qui glisse depuis le bas avec flou.

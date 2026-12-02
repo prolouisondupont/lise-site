@@ -117,15 +117,8 @@ const steps = (section.steps ?? []).map((step, index) => {
   const desktop = window.matchMedia('(min-width: 64rem)');
 
   // Tracé desktop, dans le cadre 1200 × 699 de chaque étape (755 px d'une étape à l'autre).
-  // Il contourne les textes, passe derrière les photos et fait une pirouette entre deux âges.
+  // Il contourne les textes, passe derrière les photos et ondule d’un âge à l’autre.
   const FRAME = 1200;
-  /** Boucle de ruban, comme un « l » cursif : on arrive d'en bas à gauche, un tour, on repart en bas à droite. */
-  const loop = (cx: number, cy: number, radius: number): Point[] =>
-    Array.from({ length: 9 }, (_, i) => {
-      const angle = ((40 - i * 32.5) * Math.PI) / 180;
-      return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
-    });
-
   const START: Point[] = [
     [760, -340],
     [640, -190],
@@ -135,42 +128,35 @@ const steps = (section.steps ?? []).map((step, index) => {
     [
       [690, 190],
       [796, 430],
-      [858, 610],
-      [950, 658],
-      ...loop(1062, 545, 84),
-      [1130, 674],
-      [1202, 716],
-      [1204, 780],
-      [1130, 820],
-      [1010, 828],
+      [930, 610],
+      [1150, 680],
+      [1190, 790],
     ],
     [
-      [800, 68],
-      [600, 98],
-      [465, 190],
+      [1010, 72],
+      [760, 92],
+      [520, 112],
+      [405, 250],
       [321, 461],
-      [372, 630],
-      [520, 662],
-      [730, 628],
-      ...loop(880, 505, 86),
-      [960, 634],
-      [1060, 648],
-      [1126, 672],
-      [1126, 718],
-      [1050, 740],
+      [400, 600],
+      [600, 600],
+      [840, 540],
+      [1080, 530],
+      [1160, 650],
+      [1030, 735],
     ],
     [
-      [780, -14],
-      [480, -14],
-      [260, 30],
+      [740, -24],
+      [480, -24],
+      [240, 10],
       [165, 170],
       [226, 461],
       [330, 625],
       [510, 660],
       [740, 570],
       [1007, 533],
-      [1190, 590],
-      [1200, 720],
+      [1170, 600],
+      [1180, 720],
     ],
   ];
 
@@ -322,7 +308,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 
   .frise__ribbon path {
     visibility: hidden; /* affiché une fois le tracé calculé */
-    stroke-width: clamp(1rem, 2.6vw, 2.5rem);
+    stroke-width: clamp(0.625rem, 1.4vw, 1.25rem);
     stroke-linecap: round;
     stroke-linejoin: round;
   }

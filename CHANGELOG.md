@@ -7,7 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ### Page Danser — hero et « La pratiquante » (Figma 63:313, 2026-12-02)
 - Hero des pages intérieures (`HeroInner`) : surtitre, titre, accroche, fond Aube animé, arrivée « récit ».
-- Section Frise : trois âges révélés au scroll, ruban continu qui se dessine et relie les photos.
+- Section Frise : trois âges révélés au scroll, ruban continu (20 px, sans boucle) qui se dessine et relie les photos.
 - Nav : absente de l'Accueil ; à droite sur les pages intérieures.
 - Sanity : champ `sections` sur `page`, type `frise`, surtitre et fond Aube sur `heroPage`.
 - Animation « récit » extraite dans des composants partagés.
