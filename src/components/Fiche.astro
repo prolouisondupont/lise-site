@@ -28,8 +28,10 @@ const rows = [
     {
       rows.map((row, index) => (
         <div class="fiche__row told-rise" style={`--delay: ${150 + index * 110}ms`}>
-          <dt>{row.label}</dt>
-          {' : '}
+          <dt>
+            <span class="fiche__label">{row.label}</span>
+            {' : '}
+          </dt>
           <dd>{row.text}</dd>
         </div>
       ))
@@ -56,37 +58,37 @@ const rows = [
     margin: 0;
   }
 
-  .fiche__row dt {
+  .fiche__label {
     font-weight: 700;
     background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 0 1em no-repeat;
     transition: background-size 0.5s var(--ease-out);
   }
 
-  .fiche__row:first-child dt {
+  .fiche__row:first-child .fiche__label {
     background-size: 100% 1em;
   }
 
   /* Le trait de surligneur part quand la fiche apparaît. */
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .fiche.is-told:not(.is-in) .fiche__row:first-child dt {
+    .fiche.is-told:not(.is-in) .fiche__row:first-child .fiche__label {
       background-size: 0 1em;
     }
-    .fiche.is-told.is-in:not(:hover) .fiche__row:first-child dt {
+    .fiche.is-told.is-in:not(:hover) .fiche__row:first-child .fiche__label {
       transition-delay: 0.7s;
     }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .fiche__rows:has(.fiche__row:hover) .fiche__row:not(:hover) dt {
+    .fiche__rows:has(.fiche__row:hover) .fiche__row:not(:hover) .fiche__label {
       background-size: 0 1em;
     }
-    .fiche__rows .fiche__row:hover dt {
+    .fiche__rows .fiche__row:hover .fiche__label {
       background-size: 100% 1em;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fiche__row dt {
+    .fiche__label {
       transition: none;
     }
   }
