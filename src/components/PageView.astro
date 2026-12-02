@@ -26,7 +26,7 @@ const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.ti
   <main id="contenu" class="page">
     {
       hasHero && hero ? (
-        <HeroPage hero={hero} />
+        <HeroPage hero={hero} fallbackTitle={heading} preview={preview} animate={!draftMode} />
       ) : (
         <header class="page__header container">
           <h1 class="t-display page__title">{heading}</h1>

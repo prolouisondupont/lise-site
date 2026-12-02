@@ -19,6 +19,8 @@
   --encre: #1a0637;
   --rose-pale: #ffdcd9; /* titres display uniquement : contraste insuffisant en texte courant */
   --lilas: #caadff;
+  --rose-titre: #f6d0cd; /* hero Accueil V3 (Figma 63:254) */
+  --indigo: #2b095c; /* hero Accueil V3, « Raconter » (Figma 63:259) */
 
   /* ---- Rôles ---- */
   --color-bg: var(--creme-50);

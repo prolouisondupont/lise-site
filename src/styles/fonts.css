@@ -21,13 +21,13 @@
 }
 
 /*
- * Kalice (+ italique) — récits, citations, texte courant.
+ * Kalice (+ italique, + gras) — récits, citations, texte courant.
  *
  * 1. local('Kalice Trial …') : en attendant la licence, la police d'essai INSTALLÉE sur
  *    l'ordinateur (usage autorisé par la licence d'essai) est utilisée par le navigateur.
  *    Aucun fichier Trial n'est embarqué, converti ni publié avec le site.
  * 2. url(…woff2) : TODO(polices) — après achat de la licence web, déposer dans
- *    public/fonts/kalice/ : Kalice-Regular.woff2 · Kalice-Italic.woff2
+ *    public/fonts/kalice/ : Kalice-Regular.woff2 · Kalice-Italic.woff2 · Kalice-Bold.woff2
  *    (puis retirer les lignes local('Kalice Trial …')).
  * Sans l'un ni l'autre, le texte s'affiche dans la police de secours (Georgia).
  */
@@ -54,5 +54,18 @@
     url('/fonts/kalice/Kalice-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kalice';
+  src:
+    local('Kalice Bold'),
+    local('Kalice-Bold'),
+    local('Kalice Trial Bold'),
+    local('KaliceTrial-Bold'),
+    url('/fonts/kalice/Kalice-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }

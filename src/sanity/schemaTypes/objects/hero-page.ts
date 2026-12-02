@@ -2,9 +2,11 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 import { StarIcon } from '@sanity/icons/Star';
 import { TextIcon } from '@sanity/icons/Text';
 
-/** Couleurs autorisées pour les lignes du titre (tokens de src/styles/tokens.css). */
+/** Couleurs autorisées pour les verbes du hero (tokens de src/styles/tokens.css). */
 export const HERO_LINE_COLORS = [
+  { title: 'Lilas (très grand texte uniquement)', value: 'lilas' },
   { title: 'Violet intense', value: 'violet-intense' },
+  { title: 'Indigo', value: 'indigo' },
   { title: 'Encre', value: 'encre' },
   { title: 'Rose pâle (très grand texte uniquement)', value: 'rose-pale' },
 ] as const;
@@ -19,14 +21,41 @@ export const heroPage = defineType({
   icon: StarIcon,
   fields: [
     defineField({
+      name: 'title',
+      title: 'Titre',
+      description: 'En capitales, en rose. Un tiret entouré d’espaces marque un temps dans l’animation : « Lise Oudda - Candidature au CCNT ».',
+      type: 'string',
+      validation: (rule) => rule.required().max(60).warning('Au-delà de 60 caractères, le titre devient très long.'),
+    }),
+    defineField({
+      name: 'intro',
+      title: 'Texte d’introduction',
+      description: 'Quelques lignes sous le titre. Gras et italique possibles ; Entrée pour un nouveau paragraphe.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'block',
+          styles: [{ title: 'Paragraphe', value: 'normal' }],
+          lists: [],
+          marks: {
+            decorators: [
+              { title: 'Gras', value: 'strong' },
+              { title: 'Italique', value: 'em' },
+            ],
+            annotations: [],
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'lines',
-      title: 'Lignes du titre',
-      description: 'Chaque ligne s’affiche en très grand (en capitales). Glisser-déposer pour changer l’ordre.',
+      title: 'Verbes',
+      description: 'Les grands mots sous le texte (en capitales). Glisser-déposer pour changer l’ordre.',
       type: 'array',
       of: [
         defineArrayMember({
           name: 'heroLine',
-          title: 'Ligne',
+          title: 'Verbe',
           type: 'object',
           icon: TextIcon,
           fields: [
@@ -34,7 +63,7 @@ export const heroPage = defineType({
               name: 'text',
               title: 'Texte',
               type: 'string',
-              validation: (rule) => rule.required().max(16).warning('Au-delà de 16 caractères, la ligne risque de déborder.'),
+              validation: (rule) => rule.required().max(16).warning('Au-delà de 16 caractères, le mot risque de déborder.'),
             }),
             defineField({
               name: 'color',
@@ -43,6 +72,13 @@ export const heroPage = defineType({
               options: { list: [...HERO_LINE_COLORS], layout: 'radio', direction: 'horizontal' },
               initialValue: 'violet-intense',
               validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'link',
+              title: 'Page ouverte au clic (facultatif)',
+              type: 'reference',
+              to: [{ type: 'page' }],
+              options: { disableNew: true },
             }),
             defineField({
               name: 'image',
@@ -55,7 +91,7 @@ export const heroPage = defineType({
           preview: {
             select: { title: 'text', color: 'color', media: 'image' },
             prepare: ({ title, color, media }) => ({
-              title: title || 'Ligne vide',
+              title: title || 'Verbe vide',
               subtitle: HERO_LINE_COLORS.find((c) => c.value === color)?.title,
               media,
             }),
@@ -63,13 +99,6 @@ export const heroPage = defineType({
         }),
       ],
       validation: (rule) => rule.required().min(1).max(4),
-    }),
-    defineField({
-      name: 'intro',
-      title: 'Texte d’introduction',
-      description: 'Quelques lignes sous le titre.',
-      type: 'text',
-      rows: 4,
     }),
     defineField({
       name: 'background',

@@ -5,6 +5,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Hero de l'Accueil V3 — en test (Figma 63:247, 2026-12-02)
+- Nouvelle disposition : titre rose, texte avec gras, verbes en ligne (en colonne sur mobile).
+- Arrivée « récit » : titre lettre à lettre, texte mot à mot rythmé par la ponctuation, puis les verbes.
+- Survol ou focus d'un verbe : les deux autres s'estompent ; les verbes mènent à leur page.
+- La photo de survol ne recouvre plus le texte et reste dans l'écran.
+- Fond : trajectoires recalculées pour cette disposition, cercle sombre voyageur ajouté.
+- Sanity : `heroPage` reçoit `title` et un lien par verbe ; `intro` devient un texte riche ; couleurs lilas et indigo.
+- Kalice gras (700) déclaré, même règle `local()` que le romain.
+
 ### Corrigé
 - Fond dégradé fidèle à Figma : les halos sont dessinés dans le cadre 400 × 520 puis le cadre est étiré
   (flou anisotrope comme la contrainte « Scale » de Figma) → bandes nettes au lieu d'un dégradé délavé.

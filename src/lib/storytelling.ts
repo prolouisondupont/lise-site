@@ -1,0 +1,100 @@
+// Découpe les textes du hero pour l'animation « récit » (CSS pur, délais calculés au build).
+// Le rythme suit la ponctuation : on marque un temps après une virgule, un plus long après un point.
+
+/** Réglages du rythme, en millisecondes. */
+const RHYTHM = {
+  titleStart: 200,
+  letter: 34,
+  /** Temps marqué au tiret du titre. */
+  dash: 320,
+  titleToText: 50,
+  word: 25,
+  comma: 90,
+  period: 260,
+  /** Négatif : les verbes entrent pendant les derniers mots du texte. */
+  textToVerbs: -250,
+  verb: 160,
+} as const;
+
+export interface Letter {
+  char: string;
+  delay: number;
+}
+/** Titre → segments (séparés au tiret) → mots → lettres. */
+export type TitleSegment = Letter[][];
+
+export interface Fragment {
+  text: string;
+  strong: boolean;
+  em: boolean;
+}
+export interface Word {
+  fragments: Fragment[];
+  delay: number;
+}
+
+interface Block {
+  children?: Array<{ text?: string | null; marks?: string[] | null }> | null;
+}
+
+export function tellTitle(title: string): { segments: TitleSegment[]; end: number } {
+  let delay: number = RHYTHM.titleStart;
+  // Le tiret reste à la fin du premier segment : « LISE OUDDA - » / « CANDIDATURE AU CCNT ».
+  const parts = title.trim().split(/(?<=\s[-–—])\s+/);
+  const segments = parts.map((part, index) => {
+    if (index > 0) delay += RHYTHM.dash;
+    return part.split(/\s+/).map((word) =>
+      Array.from(word, (char) => {
+        const letter = { char, delay };
+        delay += RHYTHM.letter;
+        return letter;
+      }),
+    );
+  });
+  return { segments, end: delay };
+}
+
+/** Paragraphes → mots. Un mot peut mêler plusieurs styles (« (CCNT) » en gras suivi d'un point normal). */
+function splitWords(blocks: Block[]): Fragment[][][] {
+  return blocks
+    .map((block) => {
+      const words: Fragment[][] = [];
+      let current: Fragment[] = [];
+      for (const span of block.children ?? []) {
+        const strong = span.marks?.includes('strong') ?? false;
+        const em = span.marks?.includes('em') ?? false;
+        // Espaces ordinaires seulement : l'espace insécable (« mot : ») ne coupe pas le mot.
+        for (const piece of (span.text ?? '').split(/([ \t\n]+)/)) {
+          if (piece === '') continue;
+          if (/^[ \t\n]+$/.test(piece)) {
+            if (current.length) words.push(current);
+            current = [];
+          } else {
+            current.push({ text: piece, strong, em });
+          }
+        }
+      }
+      if (current.length) words.push(current);
+      return words;
+    })
+    .filter((words) => words.length > 0);
+}
+
+export function tellText(blocks: Block[], start: number): { paragraphs: Word[][]; end: number } {
+  let delay = start + RHYTHM.titleToText;
+  const paragraphs = splitWords(blocks).map((words) =>
+    words.map((fragments) => {
+      const word = { fragments, delay };
+      const text = fragments.map((fragment) => fragment.text).join('');
+      delay += RHYTHM.word;
+      if (/[,;:]$/.test(text)) delay += RHYTHM.comma;
+      if (/[.!?…]$/.test(text)) delay += RHYTHM.period;
+      return word;
+    }),
+  );
+  return { paragraphs, end: delay };
+}
+
+export function verbDelay(start: number, index: number): number {
+  return start + RHYTHM.textToVerbs + index * RHYTHM.verb;
+}

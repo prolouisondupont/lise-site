@@ -14,11 +14,13 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
     "slug": slug.current,
     hero{
       background,
-      intro,
+      title,
+      intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },
       lines[]{
         _key,
         text,
         color,
+        "linkSlug": link->slug.current,
         image{
           asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
           hotspot,

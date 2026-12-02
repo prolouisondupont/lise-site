@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-01** · Version 0.1.1 · Étape : section 1 intégrée — hero de l'Accueil.
+> **Dernière mise à jour : 2026-12-02** · Version 0.1.1 · Étape : hero de l'Accueil, disposition V3 en test.
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -95,40 +95,32 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] Pages Danser / Regarder / Raconter : affichent pour l'instant uniquement leur titre (placeholder).
 
 ### Sections intégrées
-- [x] **Hero de l'Accueil** (Figma V2 37:286 ; photos d'après la V1 32:171) :
-  - Titre `<h1>` « DANSER / REGARDER / RACONTER » (Mango SemiBold, violet intense / encre / rose pâle),
-    texte de démarche (Kalice 20 px, violet intense). Textes de démo = textes de la maquette.
-  - Fond `<GradientBackground variant="lavande">` : valeurs exactes du composant Figma 27:28 (base #B6A7C3,
-    halos #837CAB / #C9B7C7 / #938BB4 / #D8C5CC, flou σ 55 px à l'échelle 400 × 520), grain SVG fixe.
-    **Rendu identique à Figma** : halos dessinés dans le cadre 400 × 520 (flou 55 px) puis cadre étiré à la taille
-    de l'écran (`scale(tan(atan2(100cqw, 400px)), …)`), comme la contrainte « Scale » → flou anisotrope et bandes
-    nettes. Couleurs mesurées à quelques unités près de la maquette.
-    Le dégradé **bouge** (demande de Louison) : la bande sombre du haut traverse l'écran (≈ ± 470 px en 1440 px) et
-    descend derrière DANSER/REGARDER ; la bande sombre du bas glisse latéralement (le texte de démarche est
-    au-dessus) ; cycles lents de 26 à 34 s.
-  - Grains **neutres** (bruit SVG calculé en sRGB, opaque) : ils texturent sans éclaircir les couleurs.
-  - **Grain de film animé** plein écran sur l'Accueil (`<FilmGrain>`, inspiré de l'effet « film grain » d'Osmo) :
-    bruit SVG fin en fusion overlay à 35 %, ~12 sauts/s, CSS seul. Activé par `filmGrain` sur le layout (Accueil uniquement).
-  - Survol d'un verbe → sa photo (280 × 380, coins 6 px) apparaît sous le curseur et le suit (GSAP),
-    derrière le texte. Ordinateur uniquement ; rien avec `prefers-reduced-motion` ; contenu complet sans JS.
-  - Photos : REGARDER = photo du CCNT (importée de la maquette), DANSER = photo de Lise (ajoutée par Louison
-    dans le Studio). RACONTER = pas de photo pour l'instant (décision du 2026-12-01).
-  - Sanity : champ `hero` (type `heroPage`) sur `page` : lignes (texte, couleur parmi violet intense / encre /
-    rose pâle, photo de survol), intro, fond.
-  - Vérifié : rendu desktop 1440 × 900 et mobile 390 × 844 conformes à la maquette, pas de débordement,
-    survol testé, `astro check` et build OK.
-  - Lighthouse (production, 2026-12-01) : desktop Perf 100 · Accessibilité 100 · Bonnes pratiques 100 ;
-    mobile Perf 100 · Accessibilité 96 (seul écart : RACONTER rose pâle, choix assumé) · Bonnes pratiques 100.
-    SEO 63 dans les deux cas, uniquement à cause de l'en-tête `X-Robots-Tag: noindex` ajouté par Vercel sur
-    l'adresse *.vercel.app (disparaîtra avec un domaine personnalisé).
-  - Contrastes mesurés sur le fond reconstitué, sur toutes les combinaisons de positions des halos en mouvement :
-    DANSER ≥ 3,20:1, REGARDER ≥ 5,7:1, texte de démarche ≥ 4,57:1 (AA, marge faible : ne pas assombrir le fond
-    ni amplifier les trajectoires sans refaire la simulation).
+- [x] **Hero de l'Accueil — disposition V3 en test** (Figma 63:247, remplace la V2 37:286, 2026-12-02) :
+  - `<h1>` « LISE OUDDA - CANDIDATURE AU CCNT » (Mango SemiBold 72 px, +6 %, `--rose-titre #F6D0CD`), texte Kalice
+    20 px avec gras, puis DANSER / REGARDER / RACONTER en ligne (Mango 120 px ; lilas / violet intense /
+    `--indigo #2B095C`) ; en colonne sous 768 px. Positions mesurées à ≤ 7 px de la maquette en 1440 × 900.
+  - Les verbes sont des **liens** vers leur page (champ « Page ouverte au clic »). La nav pilule est conservée,
+    bien qu'absente de cette maquette (à confirmer par Louison).
+  - **Arrivée « récit »** (CSS seul, `src/lib/storytelling.ts` calcule les délais) : lettres du titre qui montent une
+    à une avec un temps au tiret ; texte révélé mot à mot (flou → net), pauses après virgules et points ; puis les
+    verbes. ≈ 4 s. Rejouée à chaque chargement. Rien avec `prefers-reduced-motion` ni dans l'aperçu Sanity (stega).
+  - **Survol / focus clavier d'un verbe** : les deux autres passent à 28 % d'opacité ; sa photo apparaît et suit le
+    curseur (GSAP), sans jamais recouvrir le texte ni sortir de l'écran. Photo légèrement réduite selon la hauteur
+    (252 px de large en 1440 × 900). Photos : DANSER et REGARDER ; RACONTER à venir.
+  - Fond `<GradientBackground variant="lavande">` : cadre Figma 400 × 520 étiré (flou anisotrope, rendu identique à
+    Figma 27:28 au repos). Trajectoires **recalculées pour la V3** (les anciennes mettaient le texte à 3,5:1) :
+    bandes qui oscillent + un **cercle sombre voyageur** `#776FA3` (ajout) qui traverse le bas de l'écran, 44 s.
+  - Grains neutres : grain fixe du fond + `<FilmGrain>` animé (overlay 35 %), Accueil uniquement.
+  - Sanity : `heroPage` = `title`, `intro` (texte riche gras/italique), `lines` (verbe, couleur, page liée, photo), fond.
+  - Contrastes (pire point, toutes positions des halos) : texte ≥ 4,5:1 (1440 × 900 et 768), ≥ 5,2:1 sur mobile (encre
+    sous 768 px ; violet un peu foncé sur les fenêtres < 736 px de haut) ; REGARDER ≥ 3,08:1 ; RACONTER ≥ 3,9:1.
+    **Sous les seuils, couleurs de la maquette : titre rose ≈ 1,5 à 2,5:1, DANSER lilas ≈ 1,2 à 1,6:1** (seuil 3:1), à
+    arbitrer par Louison. Le mouvement ne les dégrade quasiment pas par rapport à la maquette fixe.
+  - Lighthouse : pas encore relancé sur la V3 (dernier relevé sur la V2, 2026-12-01 : desktop 100/100/100).
   - Variantes de couleurs plus saturées testées (luminance conservée, contraste validé), non retenues pour
     l'instant — à réappliquer si besoin (base puis halos haut → bas) :
     B saturé `#bda3d2` / `#8576c7 #d2b3ce #9686cc #e2c2ce` · C vif `#c39ee2` / `#896fe3 #daafd6 #9980e4 #ebbecf` ·
-    D contrasté `#bfa1d7` / `#7479d3 #ddb0c1 #8a88d7 #e7c1bb`. **RACONTER rose pâle ≈ 1,8:1 : choix de design
-    assumé** (validé par Louison le 2026-12-01), sous le seuil AA de 3:1 pour le très grand texte.
+    D contrasté `#bfa1d7` / `#7479d3 #ddb0c1 #8a88d7 #e7c1bb`.
 
 ### Supabase (préparé, inactif)
 - [x] Migration SQL `supabase/migrations/20261201000000_create_visits.sql` : table `visits`
@@ -143,7 +135,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - **Polices Kalice** : licence web pas encore achetée (prévu). En attendant, le site utilise Kalice via
   `local('Kalice Trial')` : elle s'affiche sur les ordinateurs où la version d'essai est installée
   (celui de Louison), Georgia ailleurs. Aucun fichier Trial n'est publié (licence d'essai : interdit sur
-  un site). Après achat : déposer `Kalice-Regular.woff2` et `Kalice-Italic.woff2` dans `public/fonts/kalice/`.
+  un site). Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2` et `Kalice-Bold.woff2` dans `public/fonts/kalice/`.
 
 ## Prochaines étapes
 
@@ -158,6 +150,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 
 - Achat de la licence web Kalice (prévu par Louison).
 - Domaine personnalisé pour le site ?
+- Hero V3 : garder la nav pilule ? Assombrir/éclaircir le titre rose et DANSER lilas (contraste) ?
 - Photo de survol pour RACONTER (à fournir plus tard).
 
 ## Arborescence clé

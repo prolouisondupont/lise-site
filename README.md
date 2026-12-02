@@ -77,7 +77,7 @@ supabase/migrations/        SQL de la table `visits`
 
 - **Mango Grotesque** : `public/fonts/mango-grotesque/` (woff2, licence Befonts « Commercial Use Allowed »).
 - **Kalice** : ⚠️ **TODO** — déposer les fichiers **sous licence web** dans `public/fonts/kalice/` :
-  `Kalice-Regular.woff2` et `Kalice-Italic.woff2`. Les fichiers « KaliceTrial » ne doivent pas être
+  `Kalice-Regular.woff2`, `Kalice-Italic.woff2` et `Kalice-Bold.woff2`. Les fichiers « KaliceTrial » ne doivent pas être
   utilisés (licence d'essai : interdits sur un site web). En attendant, le texte courant s'affiche en Georgia.
 
 ## Supabase (pas encore activé)

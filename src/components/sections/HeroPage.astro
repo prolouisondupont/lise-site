@@ -1,47 +1,128 @@
 ---
-// Hero de page — Figma « Mid-fi — Accueil » V2 (37:286), photos de survol d'après la V1 (32:171).
-// Titre en très grand (une ligne par verbe), texte d'introduction, fond dégradé.
-// Effet : au survol d'un verbe, sa photo apparaît sous le curseur et le suit
-// (ordinateur uniquement, désactivé avec prefers-reduced-motion).
+// Hero de page — Figma « Mid-fi — Accueil » V3 (63:247) : titre rose, texte, trois verbes en ligne.
+//
+// Effets :
+// 1. Arrivée « récit » (CSS pur, rythme calculé dans lib/storytelling.ts) : les lettres du titre
+//    montent une à une, le texte se révèle mot à mot comme s'il était dit, puis les verbes entrent.
+//    Lisible sans JS ; immobile avec prefers-reduced-motion et dans l'aperçu Sanity (animate=false).
+// 2. Survol / focus d'un verbe : les deux autres s'estompent ; sa photo apparaît et suit le curseur
+//    (souris uniquement), en restant sous le texte.
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
 import GradientBackground, { type GradientVariant } from '../GradientBackground.astro';
+import { isPageSlug, pagePath } from '../../lib/routes';
+import { tellText, tellTitle, verbDelay, type Fragment } from '../../lib/storytelling';
 import { srcSetFor, urlFor } from '../../sanity/lib/image';
 
 type Hero = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['hero']>;
 
 interface Props {
   hero: Hero;
+  fallbackTitle?: string | null | undefined;
+  preview?: boolean;
+  animate?: boolean;
 }
 
-const { hero } = Astro.props;
-const lines = (hero.lines ?? []).filter((line) => line.text);
+const { hero, fallbackTitle, preview = false, animate = true } = Astro.props;
 const background = (stegaClean(hero.background) || 'lavande') as GradientVariant;
+
+const title = hero.title || fallbackTitle || '';
+const toldTitle = tellTitle(stegaClean(title));
+const toldText = tellText(hero.intro ?? [], toldTitle.end);
+
+const lines = (hero.lines ?? [])
+  .filter((line) => line.text)
+  .map((line) => {
+    const slug = stegaClean(line.linkSlug) ?? undefined;
+    return { ...line, href: slug && isPageSlug(slug) ? pagePath(slug, { preview }) : undefined };
+  });
+
+const fragmentTag = (fragment: Fragment) => (fragment.strong ? 'strong' : fragment.em ? 'em' : 'span');
 
 // Format des photos (Figma V1 : 280 × 380 px).
 const PHOTO_RATIO = 280 / 380;
 const PHOTO_WIDTHS = [280, 420, 560];
 ---
 
-<section class="hero" data-hero aria-labelledby="hero-title">
+<section class:list={['hero', animate && 'is-told']} data-hero aria-labelledby="hero-title">
   <GradientBackground variant={background} />
 
   <div class="hero__inner container">
-    <h1 id="hero-title" class="hero__title">
-      {
-        lines.map((line, index) => (
-          <>
-            <span class="hero__line" data-color={stegaClean(line.color) || 'violet-intense'}>
-              <span class="hero__word" data-hero-word={line.image?.asset ? line._key : undefined}>
-                {line.text}
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">
+        {
+          animate ? (
+            <>
+              <span class="visually-hidden">{title}</span>
+              <span aria-hidden="true">
+                {toldTitle.segments.map((segment) => (
+                  <>
+                    <span class="hero__segment">
+                      {segment.map((word) => (
+                        <>
+                          <span class="hero__title-word">
+                            {word.map((letter) => (
+                              <span class="hero__letter" style={`--delay: ${letter.delay}ms`}>
+                                {letter.char}
+                              </span>
+                            ))}
+                          </span>{' '}
+                        </>
+                      ))}
+                    </span>{' '}
+                  </>
+                ))}
               </span>
-            </span>
-            {index < lines.length - 1 && ' '}
-          </>
-        ))
+            </>
+          ) : (
+            title
+          )
+        }
+      </h1>
+
+      {
+        toldText.paragraphs.length > 0 && (
+          <div class="hero__intro" data-hero-intro>
+            {toldText.paragraphs.map((words) => (
+              <p>
+                {words.map((word) => (
+                  <>
+                    <span class="hero__told-word" style={`--delay: ${word.delay}ms`}>
+                      {word.fragments.map((fragment) => {
+                        const Tag = fragmentTag(fragment);
+                        return <Tag>{fragment.text}</Tag>;
+                      })}
+                    </span>{' '}
+                  </>
+                ))}
+              </p>
+            ))}
+          </div>
+        )
       }
-    </h1>
-    {hero.intro && <p class="hero__intro">{hero.intro}</p>}
+    </div>
+
+    {
+      lines.length > 0 && (
+        <ul class="hero__verbs" role="list">
+          {lines.map((line, index) => {
+            const Tag = line.href ? 'a' : 'span';
+            return (
+              <li class="hero__verb-item" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
+                <Tag
+                  class="hero__verb"
+                  href={line.href}
+                  data-color={stegaClean(line.color) || 'violet-intense'}
+                  data-hero-verb={line._key}
+                >
+                  {line.text}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
   </div>
 
   {
@@ -79,7 +160,7 @@ const PHOTO_WIDTHS = [280, 420, 560];
     });
     if (photos.size === 0) return;
 
-    hero.classList.add('is-interactive');
+    const intro = hero.querySelector<HTMLElement>('[data-hero-intro]');
     gsap.set([...photos.values()], { xPercent: -50, yPercent: -50, scale: 0.8, rotate: -6, autoAlpha: 0 });
 
     const followers = [...photos.values()].map((photo) => ({
@@ -88,10 +169,17 @@ const PHOTO_WIDTHS = [280, 420, 560];
     }));
 
     const pointer = { x: 0, y: 0 };
+    // La photo suit le curseur mais ne recouvre pas le texte et reste dans l'écran.
     const updatePointer = (event: PointerEvent) => {
       const rect = hero.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
+      const photo = photos.values().next().value;
+      const halfWidth = (photo?.offsetWidth ?? 0) / 2;
+      const halfHeight = (photo?.offsetHeight ?? 0) / 2;
+      const introBottom = intro ? intro.getBoundingClientRect().bottom - rect.top : 0;
+      const top = introBottom + halfHeight + 8;
+      const bottom = Math.max(top, rect.height - halfHeight - 16);
+      pointer.x = gsap.utils.clamp(halfWidth + 16, rect.width - halfWidth - 16, event.clientX - rect.left);
+      pointer.y = gsap.utils.clamp(top, bottom, event.clientY - rect.top);
     };
 
     hero.addEventListener('pointermove', (event) => {
@@ -102,18 +190,18 @@ const PHOTO_WIDTHS = [280, 420, 560];
       });
     });
 
-    hero.querySelectorAll<HTMLElement>('[data-hero-word]').forEach((word) => {
-      const photo = word.dataset.heroWord ? photos.get(word.dataset.heroWord) : undefined;
+    hero.querySelectorAll<HTMLElement>('[data-hero-verb]').forEach((verb) => {
+      const photo = verb.dataset.heroVerb ? photos.get(verb.dataset.heroVerb) : undefined;
       if (!photo) return;
 
-      word.addEventListener('pointerenter', (event) => {
+      verb.addEventListener('pointerenter', (event) => {
         updatePointer(event);
         // Photo cachée : on la place directement sous le curseur avant de l'afficher.
         if (gsap.getProperty(photo, 'autoAlpha') === 0) gsap.set(photo, { x: pointer.x, y: pointer.y });
         gsap.to(photo, { autoAlpha: 1, scale: 1, rotate: -2, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
       });
 
-      word.addEventListener('pointerleave', () => {
+      verb.addEventListener('pointerleave', () => {
         gsap.to(photo, { autoAlpha: 0, scale: 0.8, rotate: -6, duration: 0.35, ease: 'power2.in', overwrite: 'auto' });
       });
     });
@@ -131,81 +219,156 @@ const PHOTO_WIDTHS = [280, 420, 560];
     display: grid;
     place-items: center;
     min-height: 100svh;
-    padding-block: clamp(5rem, 4rem + 4vw, 8rem) var(--space-xl);
+    padding-block: clamp(6rem, 4rem + 4vw, 8rem);
     overflow: hidden;
   }
 
+  /* Figma : 48 px entre titre et texte, 80 px avant les verbes ; colonne de 934 px. */
   .hero__inner {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: clamp(3rem, 2.4rem + 2.6vw, 5rem);
     text-align: center;
   }
 
-  /* ---- Titre : Mango SemiBold 200 px / 90 %, 28 px entre les lignes (Figma) ---- */
-  .hero__title {
+  .hero__text {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+  }
+
+  /* ---- Titre : Mango SemiBold 72 px, interlettrage 6 % ----
+     Rose : couleur de la maquette (contraste < 3:1 sur ce fond, cf. docs/AVANCEMENT.md). */
+  .hero__title {
+    color: var(--rose-titre);
     font-family: var(--font-display);
-    font-size: var(--step-display);
+    font-size: var(--step-h2);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* Figma rogne le bloc à la hauteur des capitales : on fait de même quand c'est possible. */
+  @supports (text-box: trim-both cap alphabetic) {
+    .hero__title,
+    .hero__verb {
+      text-box: trim-both cap alphabetic;
+    }
+  }
+
+  .hero__segment,
+  .hero__title-word,
+  .hero__letter,
+  .hero__told-word {
+    display: inline-block;
+  }
+
+  /* Le mot sert de « plateau » : les lettres montent de derrière son bord inférieur. */
+  .hero__title-word {
+    clip-path: inset(-0.25em -0.1em 0);
+  }
+
+  /* ---- Texte : Kalice 20 px / 140 %, violet intense ---- */
+  .hero__intro {
+    max-inline-size: 46.7em; /* 934 px */
+    color: var(--violet-intense);
+    font-size: var(--step-body);
+    line-height: var(--leading-body);
+    text-wrap: pretty;
+  }
+
+  /* Sur mobile le texte remonte sur la bande sombre du fond : encre pour garder le contraste AA. */
+  @media (max-width: 47.99rem) {
+    .hero__intro {
+      color: var(--encre);
+    }
+  }
+
+  /* Fenêtres peu hautes : le bord du texte touche la bande sombre, on fonce à peine le violet (AA). */
+  @media (min-width: 48rem) and (max-height: 46rem) {
+    .hero__intro {
+      color: color-mix(in srgb, var(--violet-intense) 70%, var(--encre));
+    }
+  }
+
+  .hero__intro p + p {
+    margin-block-start: 1.4em;
+  }
+
+  .hero__intro strong {
+    font-weight: 700;
+  }
+
+  /* ---- Verbes : Mango SemiBold 120 px ; en colonne sur mobile, en ligne ensuite ---- */
+  .hero__verbs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    inline-size: 100%;
+    max-inline-size: 58.375rem; /* 934 px */
+    font-family: var(--font-display);
+    font-size: 4.5rem;
     font-weight: 600;
     line-height: var(--leading-display);
     text-transform: uppercase;
   }
 
-  .hero__line {
+  @media (min-width: 48rem) {
+    .hero__verbs {
+      flex-direction: row;
+      justify-content: space-between;
+      font-size: clamp(4rem, 8.333vw, 7.5rem);
+    }
+  }
+
+  .hero__verb {
     display: block;
-  }
-
-  /* Figma rogne les blocs de texte à la hauteur des capitales : on fait de même quand c'est possible. */
-  @supports (text-box: trim-both cap alphabetic) {
-    .hero__title {
-      gap: 0.14em;
-    }
-    .hero__line {
-      text-box: trim-both cap alphabetic;
-    }
-  }
-
-  .hero__line[data-color='violet-intense'] {
     color: var(--violet-intense);
+    text-decoration: none;
+    transition: opacity 0.45s var(--ease-out);
   }
-  .hero__line[data-color='encre'] {
+
+  .hero__verb[data-color='lilas'] {
+    color: var(--lilas);
+  }
+  .hero__verb[data-color='indigo'] {
+    color: var(--indigo);
+  }
+  .hero__verb[data-color='encre'] {
     color: var(--encre);
   }
-  /* Rose pâle : choix de design assumé (contraste < 3:1 sur ce fond, cf. docs/AVANCEMENT.md). */
-  .hero__line[data-color='rose-pale'] {
+  .hero__verb[data-color='rose-pale'] {
     color: var(--rose-pale);
   }
 
-  .hero__word {
-    display: inline-block;
+  .hero__verb:focus-visible {
+    outline-offset: 0.12em;
   }
 
-  .hero.is-interactive .hero__word[data-hero-word] {
-    cursor: default;
+  /* Un verbe survolé (ou atteint au clavier) : les autres s'estompent. */
+  @media (hover: hover) and (pointer: fine) {
+    .hero__verbs:has(.hero__verb:hover) .hero__verb:not(:hover) {
+      opacity: 0.28;
+    }
+  }
+  .hero__verbs:has(.hero__verb:focus-visible):not(:has(.hero__verb:hover)) .hero__verb:not(:focus-visible) {
+    opacity: 0.28;
   }
 
-  /* ---- Texte de démarche : Kalice 20 px / 140 %, violet intense ---- */
-  .hero__intro {
-    max-inline-size: 36em;
-    margin-block-start: 1.75rem;
-    color: var(--violet-intense);
-    font-size: var(--step-body);
-    line-height: var(--leading-body);
-    text-wrap: balance;
-  }
-
-  /* ---- Photos de survol (280 × 380 px, coins 6 px) ---- */
+  /* ---- Photos de survol (280 × 380 px, coins 6 px), réduites sur les écrans peu hauts ---- */
   .hero__photo {
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 0;
     z-index: 1;
-    inline-size: clamp(11rem, 19.5vw, 17.5rem);
+    inline-size: min(clamp(11rem, 19.5vw, 17.5rem), 28svh);
     block-size: auto;
     aspect-ratio: 280 / 380;
     object-fit: cover;
@@ -219,6 +382,46 @@ const PHOTO_WIDTHS = [280, 420, 560];
   @media not ((hover: hover) and (pointer: fine)) {
     .hero__photo {
       display: none;
+    }
+  }
+
+  /* ---- Arrivée « récit » ----
+     fill-mode « backwards » : une fois finie, l'animation ne s'applique plus (le survol reste libre). */
+  @media (prefers-reduced-motion: no-preference) {
+    .is-told .hero__letter {
+      animation: hero-letter 0.9s var(--ease-out) var(--delay) backwards;
+    }
+    .is-told .hero__told-word {
+      animation: hero-told-word 0.8s var(--ease-out) var(--delay) backwards;
+    }
+    .is-told .hero__verb-item {
+      animation: hero-verb 1s var(--ease-out) var(--delay) backwards;
+    }
+  }
+
+  @keyframes hero-letter {
+    from {
+      opacity: 0;
+      transform: translateY(105%) rotate(9deg);
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-told-word {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(0.4em);
+    }
+  }
+
+  @keyframes hero-verb {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(0.25em);
     }
   }
 </style>
