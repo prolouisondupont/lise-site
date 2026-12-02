@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType, type SanityDocument } from 'sanity';
 import { StarIcon } from '@sanity/icons/Star';
 import { TextIcon } from '@sanity/icons/Text';
 
@@ -12,7 +12,14 @@ export const HERO_LINE_COLORS = [
 ] as const;
 
 /** Fonds disponibles (composant GradientBackground). D'autres variantes viendront avec leurs sections. */
-export const BACKGROUND_VARIANTS = [{ title: 'Lavande', value: 'lavande' }] as const;
+export const BACKGROUND_VARIANTS = [
+  { title: 'Lavande', value: 'lavande' },
+  { title: 'Aube', value: 'aube' },
+] as const;
+
+/** Le hero de l'Accueil (verbes) et celui des pages intérieures (surtitre) partagent ce type. */
+const isHome = (document: SanityDocument | undefined) =>
+  (document?.['slug'] as { current?: string } | undefined)?.current === 'accueil';
 
 export const heroPage = defineType({
   name: 'heroPage',
@@ -21,9 +28,16 @@ export const heroPage = defineType({
   icon: StarIcon,
   fields: [
     defineField({
+      name: 'kicker',
+      title: 'Surtitre',
+      description: 'Petite ligne au-dessus du titre : « Pratiquer & partager ».',
+      type: 'string',
+      hidden: ({ document }) => isHome(document),
+    }),
+    defineField({
       name: 'title',
       title: 'Titre',
-      description: 'En capitales, en rose. Un tiret entouré d’espaces marque un temps dans l’animation : « Lise Oudda - Candidature au CCNT ».',
+      description: 'En capitales. Un tiret entouré d’espaces marque un temps dans l’animation : « Lise Oudda - Candidature au CCNT ».',
       type: 'string',
       validation: (rule) => rule.required().max(60).warning('Au-delà de 60 caractères, le titre devient très long.'),
     }),
@@ -98,7 +112,11 @@ export const heroPage = defineType({
           },
         }),
       ],
-      validation: (rule) => rule.required().min(1).max(4),
+      hidden: ({ document }) => !isHome(document),
+      validation: (rule) =>
+        rule
+          .max(4)
+          .custom((lines, { document }) => (isHome(document) && !lines?.length ? 'Au moins un verbe.' : true)),
     }),
     defineField({
       name: 'background',

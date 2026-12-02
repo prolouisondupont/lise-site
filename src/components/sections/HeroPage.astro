@@ -1,17 +1,19 @@
 ---
-// Hero de page — Figma « Mid-fi — Accueil » V3 (63:247) : titre rose, texte, trois verbes en ligne.
+// Hero de l'Accueil — Figma « Mid-fi — Accueil » V3 (63:247) : titre rose, texte, trois verbes en ligne.
 //
 // Effets :
-// 1. Arrivée « récit » (CSS pur, rythme calculé dans lib/storytelling.ts) : les lettres du titre
+// 1. Arrivée « récit » (styles/storytelling.css, rythme : lib/storytelling.ts) : les lettres du titre
 //    montent une à une, le texte se révèle mot à mot comme s'il était dit, puis les verbes entrent.
 //    Lisible sans JS ; immobile avec prefers-reduced-motion et dans l'aperçu Sanity (animate=false).
 // 2. Survol / focus d'un verbe : les deux autres s'estompent ; sa photo apparaît et suit le curseur
 //    (souris uniquement), en restant sous le texte.
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
+import TellText from '../TellText.astro';
+import TellTitle from '../TellTitle.astro';
 import GradientBackground, { type GradientVariant } from '../GradientBackground.astro';
 import { isPageSlug, pagePath } from '../../lib/routes';
-import { tellText, tellTitle, verbDelay, type Fragment } from '../../lib/storytelling';
+import { tellText, tellTitle, verbDelay } from '../../lib/storytelling';
 import { srcSetFor, urlFor } from '../../sanity/lib/image';
 
 type Hero = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['hero']>;
@@ -28,7 +30,8 @@ const background = (stegaClean(hero.background) || 'lavande') as GradientVariant
 
 const title = hero.title || fallbackTitle || '';
 const toldTitle = tellTitle(stegaClean(title));
-const toldText = tellText(hero.intro ?? [], toldTitle.end);
+const intro = hero.intro ?? [];
+const toldText = tellText(intro, toldTitle.end);
 
 const lines = (hero.lines ?? [])
   .filter((line) => line.text)
@@ -36,8 +39,6 @@ const lines = (hero.lines ?? [])
     const slug = stegaClean(line.linkSlug) ?? undefined;
     return { ...line, href: slug && isPageSlug(slug) ? pagePath(slug, { preview }) : undefined };
   });
-
-const fragmentTag = (fragment: Fragment) => (fragment.strong ? 'strong' : fragment.em ? 'em' : 'span');
 
 // Format des photos (Figma V1 : 280 × 380 px).
 const PHOTO_RATIO = 280 / 380;
@@ -50,53 +51,13 @@ const PHOTO_WIDTHS = [280, 420, 560];
   <div class="hero__inner container">
     <div class="hero__text">
       <h1 id="hero-title" class="hero__title">
-        {
-          animate ? (
-            <>
-              <span class="visually-hidden">{title}</span>
-              <span aria-hidden="true">
-                {toldTitle.segments.map((segment) => (
-                  <>
-                    <span class="hero__segment">
-                      {segment.map((word) => (
-                        <>
-                          <span class="hero__title-word">
-                            {word.map((letter) => (
-                              <span class="hero__letter" style={`--delay: ${letter.delay}ms`}>
-                                {letter.char}
-                              </span>
-                            ))}
-                          </span>{' '}
-                        </>
-                      ))}
-                    </span>{' '}
-                  </>
-                ))}
-              </span>
-            </>
-          ) : (
-            title
-          )
-        }
+        <TellTitle text={title} animate={animate} />
       </h1>
 
       {
-        toldText.paragraphs.length > 0 && (
+        intro.length > 0 && (
           <div class="hero__intro" data-hero-intro>
-            {toldText.paragraphs.map((words) => (
-              <p>
-                {words.map((word) => (
-                  <>
-                    <span class="hero__told-word" style={`--delay: ${word.delay}ms`}>
-                      {word.fragments.map((fragment) => {
-                        const Tag = fragmentTag(fragment);
-                        return <Tag>{fragment.text}</Tag>;
-                      })}
-                    </span>{' '}
-                  </>
-                ))}
-              </p>
-            ))}
+            <TellText blocks={intro} start={toldTitle.end} />
           </div>
         )
       }
@@ -108,7 +69,7 @@ const PHOTO_WIDTHS = [280, 420, 560];
           {lines.map((line, index) => {
             const Tag = line.href ? 'a' : 'span';
             return (
-              <li class="hero__verb-item" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
+              <li class="hero__verb-item told-rise" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
                 <Tag
                   class="hero__verb"
                   href={line.href}
@@ -262,18 +223,6 @@ const PHOTO_WIDTHS = [280, 420, 560];
     }
   }
 
-  .hero__segment,
-  .hero__title-word,
-  .hero__letter,
-  .hero__told-word {
-    display: inline-block;
-  }
-
-  /* Le mot sert de « plateau » : les lettres montent de derrière son bord inférieur. */
-  .hero__title-word {
-    clip-path: inset(-0.25em -0.1em 0);
-  }
-
   /* ---- Texte : Kalice 20 px / 140 %, violet intense ---- */
   .hero__intro {
     max-inline-size: 46.7em; /* 934 px */
@@ -297,11 +246,11 @@ const PHOTO_WIDTHS = [280, 420, 560];
     }
   }
 
-  .hero__intro p + p {
+  .hero__intro :global(p + p) {
     margin-block-start: 1.4em;
   }
 
-  .hero__intro strong {
+  .hero__intro :global(strong) {
     font-weight: 700;
   }
 
@@ -382,46 +331,6 @@ const PHOTO_WIDTHS = [280, 420, 560];
   @media not ((hover: hover) and (pointer: fine)) {
     .hero__photo {
       display: none;
-    }
-  }
-
-  /* ---- Arrivée « récit » ----
-     fill-mode « backwards » : une fois finie, l'animation ne s'applique plus (le survol reste libre). */
-  @media (prefers-reduced-motion: no-preference) {
-    .is-told .hero__letter {
-      animation: hero-letter 0.9s var(--ease-out) var(--delay) backwards;
-    }
-    .is-told .hero__told-word {
-      animation: hero-told-word 0.8s var(--ease-out) var(--delay) backwards;
-    }
-    .is-told .hero__verb-item {
-      animation: hero-verb 1s var(--ease-out) var(--delay) backwards;
-    }
-  }
-
-  @keyframes hero-letter {
-    from {
-      opacity: 0;
-      transform: translateY(105%) rotate(9deg);
-    }
-    40% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-told-word {
-    from {
-      opacity: 0;
-      filter: blur(8px);
-      transform: translateY(0.4em);
-    }
-  }
-
-  @keyframes hero-verb {
-    from {
-      opacity: 0;
-      filter: blur(10px);
-      transform: translateY(0.25em);
     }
   }
 </style>

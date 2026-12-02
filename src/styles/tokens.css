@@ -71,6 +71,7 @@
   --space-2xl: clamp(5rem, 3rem + 8vw, 10rem);
 
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --page-inset: clamp(1.25rem, 8.333vw, 7.5rem); /* 120 px en 1440 (pages intérieures) */
   --content-max: 90rem;
   --measure: 65ch;
 

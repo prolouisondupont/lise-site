@@ -1,9 +1,9 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 import { DocumentIcon } from '@sanity/icons/Document';
 
 // Les 4 pages du site sont des documents fixes (page-accueil, page-danser, …) :
 // pas de création ni de suppression depuis le Studio (voir sanity.config.ts).
-// Le tableau de sections sera ajouté section par section.
+// Les types de sections s’ajoutent au fur et à mesure (tableau `sections`).
 export const page = defineType({
   name: 'page',
   title: 'Page',
@@ -35,6 +35,14 @@ export const page = defineType({
       title: 'En-tête (hero)',
       type: 'heroPage',
       group: 'content',
+    }),
+    defineField({
+      name: 'sections',
+      title: 'Sections',
+      description: 'Glisser-déposer pour changer l’ordre.',
+      type: 'array',
+      group: 'content',
+      of: [defineArrayMember({ type: 'frise' })],
     }),
     defineField({
       name: 'seo',

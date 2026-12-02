@@ -14,6 +14,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
     "slug": slug.current,
     hero{
       background,
+      kicker,
       title,
       intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },
       lines[]{
@@ -25,6 +26,26 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
           hotspot,
           crop
+        }
+      }
+    },
+    sections[]{
+      _key,
+      _type,
+      _type == "frise" => {
+        title,
+        steps[]{
+          _key,
+          age,
+          subtitle,
+          text,
+          photos[]{
+            _key,
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
+          }
         }
       }
     },

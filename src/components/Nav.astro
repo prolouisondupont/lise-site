@@ -1,6 +1,7 @@
 ---
-// Navigation principale en pilule — Figma « Mid-fi — Accueil », frame 37:301
-// (à 24 px du haut, padding 10 / 28 px, 36 px entre les liens, Mango 22 px, +6 %).
+// Navigation en pilule des pages intérieures (absente de l’Accueil) — Figma « Mid-fi — Danser », 63:319
+// (à droite, 24 px du haut, 80 px du bord, padding 10 / 28 px, 60 px entre les liens, Mango 22 px, +6 %).
+// Centrée sur mobile.
 export interface NavItem {
   key: string;
   label: string;
@@ -41,10 +42,17 @@ const { items } = Astro.props;
     pointer-events: none;
   }
 
+  @media (min-width: 48rem) {
+    .nav {
+      justify-content: flex-end;
+      padding-inline: max(5.556vw, (100vw - var(--content-max)) / 2 + 5rem);
+    }
+  }
+
   .nav__list {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 0.4rem + 2.5vw, 2.25rem);
+    gap: clamp(1rem, 0.2rem + 3.9vw, 3.75rem);
     padding: 0.625rem clamp(1.25rem, 0.9rem + 1.5vw, 1.75rem);
     border-radius: var(--radius-pill);
     background-color: var(--nav-bg);

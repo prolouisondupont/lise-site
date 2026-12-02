@@ -1,0 +1,45 @@
+---
+// Titre raconté lettre à lettre (contenu d'un titre, sans la balise).
+import { stegaClean } from '@sanity/client/stega';
+import { tellTitle } from '../lib/storytelling';
+
+interface Props {
+  text: string;
+  /** false : texte brut (aperçu Sanity, pour garder le clic-pour-éditer). */
+  animate?: boolean;
+  /** Départ, en ms. */
+  start?: number;
+}
+
+const { text, animate = true, start } = Astro.props;
+const { segments } = tellTitle(stegaClean(text), start);
+---
+
+{
+  animate ? (
+    <>
+      <span class="visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {segments.map((segment) => (
+          <>
+            <span class="told-segment">
+              {segment.map((word) => (
+                <>
+                  <span class="told-title-word">
+                    {word.map((letter) => (
+                      <span class="told-letter" style={`--delay: ${letter.delay}ms`}>
+                        {letter.char}
+                      </span>
+                    ))}
+                  </span>{' '}
+                </>
+              ))}
+            </span>{' '}
+          </>
+        ))}
+      </span>
+    </>
+  ) : (
+    text
+  )
+}

@@ -3,6 +3,8 @@
 // et par la route de prévisualisation (SSR, draft mode).
 import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Frise from './sections/Frise.astro';
+import HeroInner from './sections/HeroInner.astro';
 import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
 import { PAGES, type PageSlug } from '../lib/routes';
@@ -16,24 +18,31 @@ interface Props {
 
 const { data, slug, preview = false, draftMode = false } = Astro.props;
 const meta = buildMeta(data, slug);
-const nav = buildNav(data, slug, preview);
+const isHome = slug === 'accueil';
+// Accueil : pas de nav, les verbes du hero mènent aux pages.
+const nav = isHome ? [] : buildNav(data, slug, preview);
 const hero = data.page?.hero;
-const hasHero = Boolean(hero?.lines?.some((line) => line.text));
+const hasHero = Boolean(hero?.title || hero?.lines?.some((line) => line.text));
+const sections = data.page?.sections ?? [];
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
 ---
 
-<BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode} filmGrain={slug === 'accueil'}>
+<BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode} filmGrain={isHome}>
   <main id="contenu" class="page">
     {
       hasHero && hero ? (
-        <HeroPage hero={hero} fallbackTitle={heading} preview={preview} animate={!draftMode} />
+        isHome ? (
+          <HeroPage hero={hero} fallbackTitle={heading} preview={preview} animate={!draftMode} />
+        ) : (
+          <HeroInner hero={hero} fallbackTitle={heading} animate={!draftMode} />
+        )
       ) : (
         <header class="page__header container">
           <h1 class="t-display page__title">{heading}</h1>
         </header>
       )
     }
-    <!-- Les sections de la page seront intégrées une par une (cf. CLAUDE.md §9). -->
+    {sections.map((section) => section._type === 'frise' && <Frise section={section} animate={!draftMode} />)}
   </main>
 </BaseLayout>
 

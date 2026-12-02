@@ -1,0 +1,83 @@
+/*
+ * Arrivée « récit » (composants TellTitle / TellText, délais calculés par lib/storytelling.ts).
+ * - .is-told : joue au chargement.
+ * - .is-told + .tell-on-scroll : attend la classe .is-in (posée au scroll).
+ * fill-mode « backwards » : une fois finie, l'animation ne s'applique plus.
+ */
+.told-segment,
+.told-title-word,
+.told-letter,
+.told-word {
+  display: inline-block;
+}
+
+/* Le mot sert de « plateau » : les lettres montent de derrière son bord inférieur. */
+.told-title-word {
+  clip-path: inset(-0.25em -0.1em 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-told:not(.tell-on-scroll) .told-letter {
+    animation: told-letter 0.9s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .is-told:not(.tell-on-scroll) .told-word {
+    animation: told-word 0.8s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .is-told:not(.tell-on-scroll) .told-rise {
+    animation: told-rise 1s var(--ease-out) var(--delay, 0s) backwards;
+  }
+}
+
+/* Au scroll : seulement si JavaScript est actif (sinon tout reste visible). */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .is-told.tell-on-scroll .told-letter {
+    animation: told-letter 0.9s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .is-told.tell-on-scroll .told-word {
+    animation: told-word 0.8s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .is-told.tell-on-scroll .told-rise {
+    animation: told-rise 1s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .is-told.tell-on-scroll .told-photo {
+    animation: told-photo 1.2s var(--ease-out) var(--delay, 0s) backwards;
+  }
+  .is-told.tell-on-scroll:not(.is-in) :is(.told-letter, .told-word, .told-rise, .told-photo) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes told-letter {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(9deg);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes told-word {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.4em);
+  }
+}
+
+@keyframes told-rise {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.25em);
+  }
+}
+
+/* Photo : glisse depuis le bas, léger flou qui se dissipe (note « Motion » de la maquette). */
+@keyframes told-photo {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(7rem) rotate(7deg) scale(0.94);
+  }
+}

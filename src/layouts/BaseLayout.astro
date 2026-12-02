@@ -14,6 +14,7 @@ interface Props {
   draftMode?: boolean;
   /** Grain de film animé plein écran. */
   filmGrain?: boolean;
+  /** Vide : pas de navigation (Accueil, où les verbes en tiennent lieu). */
   nav: NavItem[];
 }
 
@@ -57,7 +58,7 @@ const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.sit
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <Nav items={nav} />
+    {nav.length > 0 && <Nav items={nav} />}
     <slot />
     {filmGrain && <FilmGrain />}
     <VisualEditing enabled={draftMode} />

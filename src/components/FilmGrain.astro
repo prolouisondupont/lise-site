@@ -8,12 +8,14 @@
 interface Props {
   /** Intensité (opacité du calque), 0 → 1. */
   intensity?: number;
+  /** true : limité au conteneur positionné (hero) au lieu de tout l'écran. */
+  contained?: boolean;
 }
 
-const { intensity = 0.35 } = Astro.props;
+const { intensity = 0.35, contained = false } = Astro.props;
 ---
 
-<div class="film-grain" style={`--film-grain-opacity: ${intensity}`} aria-hidden="true"></div>
+<div class:list={['film-grain', contained && 'film-grain--contained']} style={`--film-grain-opacity: ${intensity}`} aria-hidden="true"></div>
 
 <style>
   .film-grain {
@@ -24,6 +26,11 @@ const { intensity = 0.35 } = Astro.props;
     pointer-events: none;
     opacity: var(--film-grain-opacity, 0.35);
     mix-blend-mode: overlay;
+  }
+
+  .film-grain--contained {
+    position: absolute;
+    z-index: 3;
   }
 
   .film-grain::before {

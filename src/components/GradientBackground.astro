@@ -12,7 +12,7 @@
 // (cf. docs/AVANCEMENT.md — ne pas les amplifier sans refaire la simulation).
 // Immobile avec prefers-reduced-motion.
 
-export type GradientVariant = 'lavande';
+export type GradientVariant = 'lavande' | 'aube';
 
 /** Étape de trajectoire : décalage (dx, dy) en px du cadre 400 × 520, et échelle. */
 type Step = [dx: number, dy: number, scale: number];
@@ -30,6 +30,17 @@ interface HaloDef {
 }
 
 const VARIANTS: Record<GradientVariant, { base: string; halos: HaloDef[] }> = {
+  // Figma 27:21 « Fond dégradé/Aube » — lavande, pervenche, mauve, pêche, rose.
+  aube: {
+    base: '#e3cbcb',
+    halos: [
+      { color: '#a696c6', cx: 100, cy: 120, rx: 180, ry: 180, duration: 28, path: [[50, -20, 1.05], [110, -40, 1], [30, -60, 1.05]] },
+      { color: '#8f86c0', cx: 270, cy: 310, rx: 150, ry: 130, duration: 24, path: [[60, -60, 1], [100, 20, 1.05], [70, 70, 1]] },
+      { color: '#c9adc5', cx: 180, cy: 390, rx: 160, ry: 150, duration: 30, path: [[-60, -20, 1.1], [-20, 30, 1.05], [50, 0, 1.1]] },
+      { color: '#edc6b0', cx: 350, cy: 90, rx: 130, ry: 130, duration: 26, path: [[-80, -20, 1.1], [-40, 60, 1.15], [40, 90, 1]] },
+      { color: '#e5c4c5', cx: 330, cy: 490, rx: 150, ry: 130, duration: 32, path: [[-90, -20, 1.1], [-140, 10, 1], [-40, -60, 1.1]] },
+    ],
+  },
   // Figma 27:28 « Fond dégradé/Lavande » — bandes horizontales lavande / pervenche.
   lavande: {
     base: '#b6a7c3',

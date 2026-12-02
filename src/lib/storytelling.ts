@@ -1,4 +1,4 @@
-// Découpe les textes du hero pour l'animation « récit » (CSS pur, délais calculés au build).
+// Découpe les textes pour l'animation « récit » (CSS pur, délais calculés au build).
 // Le rythme suit la ponctuation : on marque un temps après une virgule, un plus long après un point.
 
 /** Réglages du rythme, en millisecondes. */
@@ -33,12 +33,15 @@ export interface Word {
   delay: number;
 }
 
-interface Block {
+export interface TellBlock {
   children?: Array<{ text?: string | null; marks?: string[] | null }> | null;
 }
 
-export function tellTitle(title: string): { segments: TitleSegment[]; end: number } {
-  let delay: number = RHYTHM.titleStart;
+export function tellTitle(
+  title: string,
+  start: number = RHYTHM.titleStart,
+): { segments: TitleSegment[]; end: number } {
+  let delay = start;
   // Le tiret reste à la fin du premier segment : « LISE OUDDA - » / « CANDIDATURE AU CCNT ».
   const parts = title.trim().split(/(?<=\s[-–—])\s+/);
   const segments = parts.map((part, index) => {
@@ -55,20 +58,22 @@ export function tellTitle(title: string): { segments: TitleSegment[]; end: numbe
 }
 
 /** Paragraphes → mots. Un mot peut mêler plusieurs styles (« (CCNT) » en gras suivi d'un point normal). */
-function splitWords(blocks: Block[]): Fragment[][][] {
+/** null = retour à la ligne voulu. */
+function splitWords(blocks: TellBlock[]): (Fragment[] | null)[][] {
   return blocks
     .map((block) => {
-      const words: Fragment[][] = [];
+      const words: (Fragment[] | null)[] = [];
       let current: Fragment[] = [];
       for (const span of block.children ?? []) {
         const strong = span.marks?.includes('strong') ?? false;
         const em = span.marks?.includes('em') ?? false;
         // Espaces ordinaires seulement : l'espace insécable (« mot : ») ne coupe pas le mot.
-        for (const piece of (span.text ?? '').split(/([ \t\n]+)/)) {
+        for (const piece of (span.text ?? '').split(/(\n|[ \t]+)/)) {
           if (piece === '') continue;
           if (/^[ \t\n]+$/.test(piece)) {
             if (current.length) words.push(current);
             current = [];
+            if (piece === '\n') words.push(null);
           } else {
             current.push({ text: piece, strong, em });
           }
@@ -80,19 +85,24 @@ function splitWords(blocks: Block[]): Fragment[][][] {
     .filter((words) => words.length > 0);
 }
 
-export function tellText(blocks: Block[], start: number): { paragraphs: Word[][]; end: number } {
+export function tellText(
+  blocks: TellBlock[],
+  start: number,
+  pace = 1,
+): { paragraphs: (Word | null)[][]; end: number } {
   let delay = start + RHYTHM.titleToText;
   const paragraphs = splitWords(blocks).map((words) =>
     words.map((fragments) => {
-      const word = { fragments, delay };
+      if (!fragments) return null;
+      const word = { fragments, delay: Math.round(delay) };
       const text = fragments.map((fragment) => fragment.text).join('');
-      delay += RHYTHM.word;
-      if (/[,;:]$/.test(text)) delay += RHYTHM.comma;
-      if (/[.!?…]$/.test(text)) delay += RHYTHM.period;
+      delay += RHYTHM.word * pace;
+      if (/[,;:]$/.test(text)) delay += RHYTHM.comma * pace;
+      if (/[.!?…]$/.test(text)) delay += RHYTHM.period * pace;
       return word;
     }),
   );
-  return { paragraphs, end: delay };
+  return { paragraphs, end: Math.round(delay) };
 }
 
 export function verbDelay(start: number, index: number): number {

@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-02** · Version 0.1.1 · Étape : hero de l'Accueil, disposition V3 en test.
+> **Dernière mise à jour : 2026-12-02** · Version 0.1.1 · Étape : page Danser, hero + « La pratiquante » (en test).
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -95,12 +95,12 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] Pages Danser / Regarder / Raconter : affichent pour l'instant uniquement leur titre (placeholder).
 
 ### Sections intégrées
-- [x] **Hero de l'Accueil — disposition V3 en test** (Figma 63:247, remplace la V2 37:286, 2026-12-02) :
+- [x] **Hero de l'Accueil — disposition V3** (Figma 63:247, remplace la V2 37:286, 2026-12-02) :
   - `<h1>` « LISE OUDDA - CANDIDATURE AU CCNT » (Mango SemiBold 72 px, +6 %, `--rose-titre #F6D0CD`), texte Kalice
     20 px avec gras, puis DANSER / REGARDER / RACONTER en ligne (Mango 120 px ; lilas / violet intense /
     `--indigo #2B095C`) ; en colonne sous 768 px. Positions mesurées à ≤ 7 px de la maquette en 1440 × 900.
-  - Les verbes sont des **liens** vers leur page (champ « Page ouverte au clic »). La nav pilule est conservée,
-    bien qu'absente de cette maquette (à confirmer par Louison).
+  - Les verbes sont des **liens** vers leur page (champ « Page ouverte au clic »). **Pas de nav pilule
+    sur l'Accueil** (décision du 2026-12-02) : elle n'existe que sur les pages intérieures.
   - **Arrivée « récit »** (CSS seul, `src/lib/storytelling.ts` calcule les délais) : lettres du titre qui montent une
     à une avec un temps au tiret ; texte révélé mot à mot (flou → net), pauses après virgules et points ; puis les
     verbes. ≈ 4 s. Rejouée à chaque chargement. Rien avec `prefers-reduced-motion` ni dans l'aperçu Sanity (stega).
@@ -114,14 +114,30 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   - Sanity : `heroPage` = `title`, `intro` (texte riche gras/italique), `lines` (verbe, couleur, page liée, photo), fond.
   - Contrastes (pire point, toutes positions des halos) : texte ≥ 4,5:1 (1440 × 900 et 768), ≥ 5,2:1 sur mobile (encre
     sous 768 px ; violet un peu foncé sur les fenêtres < 736 px de haut) ; REGARDER ≥ 3,08:1 ; RACONTER ≥ 3,9:1.
-    **Sous les seuils, couleurs de la maquette : titre rose ≈ 1,5 à 2,5:1, DANSER lilas ≈ 1,2 à 1,6:1** (seuil 3:1), à
-    arbitrer par Louison. Le mouvement ne les dégrade quasiment pas par rapport à la maquette fixe.
+    **Sous les seuils, couleurs de la maquette : titre rose ≈ 1,5 à 2,5:1, DANSER lilas ≈ 1,2 à 1,6:1** (seuil 3:1), laissés
+    tels quels pour le moment (décision de Louison, 2026-12-02). Le mouvement ne les dégrade quasiment pas par rapport à la maquette fixe.
   - Lighthouse (production, 2026-12-02) : desktop et mobile Perf 100 · Accessibilité 96 · Bonnes pratiques 100 · SEO 63
     (noindex de *.vercel.app). Le 96 vient de mots mesurés en plein fondu d'arrivée, pas de leur couleur finale.
   - Variantes de couleurs plus saturées testées (luminance conservée, contraste validé), non retenues pour
     l'instant — à réappliquer si besoin (base puis halos haut → bas) :
     B saturé `#bda3d2` / `#8576c7 #d2b3ce #9686cc #e2c2ce` · C vif `#c39ee2` / `#896fe3 #daafd6 #9980e4 #ebbecf` ·
     D contrasté `#bfa1d7` / `#7479d3 #ddb0c1 #8a88d7 #e7c1bb`.
+
+- [x] **Danser — hero** (Figma 63:314, 2026-12-02) : composant `HeroInner` (pages intérieures) : surtitre, titre 200 px,
+  accroche 40 px, fond `aube` animé (valeurs Figma 27:21), grain limité au hero, même arrivée « récit » que l'Accueil.
+  Contraste simulé en mouvement : surtitre ≥ 4,6:1, titre ≥ 4,6:1, accroche ≥ 3,9:1 (grand texte).
+- [x] **Nav des pages intérieures** : pilule à droite (80 px du bord, 60 px entre les liens), centrée sur mobile. Ordre
+  Accueil / Danser / Regarder / Raconter conservé (la pilule de la maquette est inversée, son pied de page non).
+- [x] **Danser 01 — La pratiquante** (Figma 63:324) : type de section `frise` (titre, étapes : repère, sous-titre, récit,
+  0 à 2 photos), 3 mises en page qui alternent, positions de la maquette ; empilé sous 1024 px.
+  - **Ruban** (idée : « draw path on scroll » d'Osmo, code original, `src/lib/ribbon.ts`) : sort de sous le hero, passe
+    derrière chaque photo, contourne les textes, fait une boucle entre deux âges, file vers la section suivante.
+    Dégradé pêche → rose poudré → lilas. La pointe reste vers 62 % de la hauteur d'écran, dans les deux sens.
+    Entier et immobile avec `prefers-reduced-motion`, absent sans JS. Sur mobile il longe le bord droit.
+  - **Révélation** élément par élément : repère lettre à lettre, récit mot à mot, photo qui glisse depuis le bas avec flou.
+  - Photos : 26 ans = photos déjà dans Sanity ; **12 et 22 ans = emplacements mauves, photos à fournir**.
+  - Non fait : pied de page (Figma 63:348), suite de la page Danser.
+- Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`.
 
 ### Supabase (préparé, inactif)
 - [x] Migration SQL `supabase/migrations/20261201000000_create_visits.sql` : table `visits`
@@ -143,7 +159,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 1. Intégrer les sections une par une, page par page (méthode CLAUDE.md §9) :
    lire la section dans Figma → schéma Sanity + contenu de démo → composant Astro + requête GROQ →
    animation → vérifications (desktop/mobile, contraste, clavier, `prefers-reduced-motion`, Lighthouse) → commit.
-   Prochaine section : **texte de démarche / suite de l'Accueil** ou **hero de Danser** (Figma 32:199), à confirmer.
+   Prochaine section : suite de **Danser** (respiration, 02 La scène aux amateur.rice.s), à lancer par Louison.
 2. Plus tard : schémas `format`, `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
    fond `<GradientBackground>` ; animations ; activation du suivi Supabase.
 
@@ -151,7 +167,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 
 - Achat de la licence web Kalice (prévu par Louison).
 - Domaine personnalisé pour le site ?
-- Hero V3 : garder la nav pilule ? Assombrir/éclaircir le titre rose et DANSER lilas (contraste) ?
+- Contraste du titre rose et de DANSER lilas sur l'Accueil (laissé tel quel pour le moment).
+- Photos de Danser : 12 ans et 22 ans.
+- Ordre des liens de la nav : celui du site ou celui, inversé, de la maquette ?
 - Photo de survol pour RACONTER (à fournir plus tard).
 
 ## Arborescence clé
@@ -167,7 +185,7 @@ src/pages/preview/[...slug].astro  Prévisualisation (SSR)
 src/pages/api/                  draft-mode (enable/disable), visit
 src/layouts/BaseLayout.astro    Gabarit HTML commun
 src/components/                 Nav, PageView, GradientBackground, FilmGrain, DisableDraftMode
-src/components/sections/        Composants de section (HeroPage)
+src/components/sections/        Composants de section (HeroPage, HeroInner, Frise)
 src/styles/                     tokens, polices, reset, styles de base
 supabase/migrations/            SQL
 ```

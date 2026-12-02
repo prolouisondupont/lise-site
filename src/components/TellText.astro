@@ -1,0 +1,36 @@
+---
+// Paragraphes racontés mot à mot (rythme suivant la ponctuation).
+import { tellText, type Fragment, type TellBlock } from '../lib/storytelling';
+
+interface Props {
+  blocks: TellBlock[];
+  start?: number;
+  /** Rythme : 1 = hero de l'accueil, < 1 = plus rapide (textes longs). */
+  pace?: number;
+}
+
+const { blocks, start = 0, pace = 1 } = Astro.props;
+const { paragraphs } = tellText(blocks, start, pace);
+const fragmentTag = (fragment: Fragment) => (fragment.strong ? 'strong' : fragment.em ? 'em' : 'span');
+---
+
+{
+  paragraphs.map((words) => (
+    <p>
+      {words.map((word) =>
+        word === null ? (
+          <br />
+        ) : (
+          <>
+            <span class="told-word" style={`--delay: ${word.delay}ms`}>
+              {word.fragments.map((fragment) => {
+                const Tag = fragmentTag(fragment);
+                return <Tag>{fragment.text}</Tag>;
+              })}
+            </span>{' '}
+          </>
+        ),
+      )}
+    </p>
+  ))
+}
