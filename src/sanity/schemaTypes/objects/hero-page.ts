@@ -17,7 +17,7 @@ export const BACKGROUND_VARIANTS = [
   { title: 'Aube', value: 'aube' },
 ] as const;
 
-/** Le hero de l'Accueil (verbes) et celui des pages intérieures (surtitre) partagent ce type. */
+/** Les verbes n'existent que sur l'Accueil ; les pages intérieures partagent ce type sans eux. */
 const isHome = (document: SanityDocument | undefined) =>
   (document?.['slug'] as { current?: string } | undefined)?.current === 'accueil';
 
@@ -27,13 +27,6 @@ export const heroPage = defineType({
   type: 'object',
   icon: StarIcon,
   fields: [
-    defineField({
-      name: 'kicker',
-      title: 'Surtitre',
-      description: 'Petite ligne au-dessus du titre : « Pratiquer & partager ».',
-      type: 'string',
-      hidden: ({ document }) => isHome(document),
-    }),
     defineField({
       name: 'title',
       title: 'Titre',

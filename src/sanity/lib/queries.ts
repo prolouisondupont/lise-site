@@ -14,7 +14,6 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
     "slug": slug.current,
     hero{
       background,
-      kicker,
       title,
       intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },
       lines[]{

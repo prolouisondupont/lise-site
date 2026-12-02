@@ -1,6 +1,6 @@
 ---
 // Hero des pages intérieures — Figma « Mid-fi — Danser », 63:314 :
-// surtitre, titre en très grand, accroche, aligné en bas à gauche sur un fond dégradé animé.
+// titre en très grand, accroche, aligné en bas à gauche sur un fond dégradé animé.
 // Même arrivée « récit » que l'Accueil (styles/storytelling.css).
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
@@ -22,17 +22,15 @@ const { hero, fallbackTitle, animate = true } = Astro.props;
 const background = (stegaClean(hero.background) || 'aube') as GradientVariant;
 const title = hero.title || fallbackTitle || '';
 const intro = hero.intro ?? [];
-const titleStart = 450;
-const { end } = tellTitle(stegaClean(title), titleStart);
+const { end } = tellTitle(stegaClean(title));
 ---
 
 <section class:list={['hero-inner', animate && 'is-told']} aria-labelledby="hero-title">
   <GradientBackground variant={background} />
 
   <div class="hero-inner__content">
-    {hero.kicker && <p class="hero-inner__kicker told-rise" style="--delay: 200ms">{hero.kicker}</p>}
     <h1 id="hero-title" class="hero-inner__title">
-      <TellTitle text={title} animate={animate} start={titleStart} />
+      <TellTitle text={title} animate={animate} />
     </h1>
     {
       intro.length > 0 && (
@@ -70,15 +68,6 @@ const { end } = tellTitle(stegaClean(title), titleStart);
     margin-inline: auto;
     padding-inline: var(--page-inset);
     color: var(--violet-intense);
-  }
-
-  .hero-inner__kicker {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
   }
 
   .hero-inner__title {

@@ -123,9 +123,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     B saturé `#bda3d2` / `#8576c7 #d2b3ce #9686cc #e2c2ce` · C vif `#c39ee2` / `#896fe3 #daafd6 #9980e4 #ebbecf` ·
     D contrasté `#bfa1d7` / `#7479d3 #ddb0c1 #8a88d7 #e7c1bb`.
 
-- [x] **Danser — hero** (Figma 63:314, 2026-12-02) : composant `HeroInner` (pages intérieures) : surtitre, titre 200 px,
+- [x] **Danser — hero** (Figma 63:314, surtitre retiré de la maquette) : composant `HeroInner` (pages intérieures) : titre 200 px,
   accroche 40 px, fond `aube` animé (valeurs Figma 27:21), grain limité au hero, même arrivée « récit » que l'Accueil.
-  Contraste simulé en mouvement : surtitre ≥ 4,6:1, titre ≥ 4,6:1, accroche ≥ 3,9:1 (grand texte).
+  Contraste simulé en mouvement : titre ≥ 4,6:1, accroche ≥ 3,9:1 (grand texte).
 - [x] **Nav des pages intérieures** : pilule à droite (80 px du bord, 60 px entre les liens), centrée sur mobile. Ordre
   Accueil / Danser / Regarder / Raconter conservé (la pilule de la maquette est inversée, son pied de page non).
 - [x] **Danser 01 — La pratiquante** (Figma 63:324) : type de section `frise` (titre, étapes : repère, sous-titre, récit,
