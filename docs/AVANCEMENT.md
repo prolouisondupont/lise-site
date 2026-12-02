@@ -116,7 +116,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     sous 768 px ; violet un peu foncé sur les fenêtres < 736 px de haut) ; REGARDER ≥ 3,08:1 ; RACONTER ≥ 3,9:1.
     **Sous les seuils, couleurs de la maquette : titre rose ≈ 1,5 à 2,5:1, DANSER lilas ≈ 1,2 à 1,6:1** (seuil 3:1), à
     arbitrer par Louison. Le mouvement ne les dégrade quasiment pas par rapport à la maquette fixe.
-  - Lighthouse : pas encore relancé sur la V3 (dernier relevé sur la V2, 2026-12-01 : desktop 100/100/100).
+  - Lighthouse (production, 2026-12-02) : desktop et mobile Perf 100 · Accessibilité 96 · Bonnes pratiques 100 · SEO 63
+    (noindex de *.vercel.app). Le 96 vient de mots mesurés en plein fondu d'arrivée, pas de leur couleur finale.
   - Variantes de couleurs plus saturées testées (luminance conservée, contraste validé), non retenues pour
     l'instant — à réappliquer si besoin (base puis halos haut → bas) :
     B saturé `#bda3d2` / `#8576c7 #d2b3ce #9686cc #e2c2ce` · C vif `#c39ee2` / `#896fe3 #daafd6 #9980e4 #ebbecf` ·
