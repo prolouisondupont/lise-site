@@ -118,7 +118,7 @@ const steps = (section.steps ?? []).map((step, index) => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 64rem)');
 
-  // Tracé desktop, dans le cadre de chaque étape (1200 px de large ; étapes à 0, 613 et 1247 px).
+  // Tracé desktop, dans le cadre de chaque étape (1200 px de large ; étapes à 0, 669 et 1359 px).
   // Il contourne les textes, passe derrière les photos et ondule d’un âge à l’autre.
   const FRAME = 1200;
   const START: Point[] = [
@@ -131,9 +131,9 @@ const steps = (section.steps ?? []).map((step, index) => {
       [770, 110],
       [914, 388],
       [1010, 520],
-      [1180, 575],
-      [1190, 680],
-      [1000, 690],
+      [1180, 590],
+      [1195, 705],
+      [1000, 728],
     ],
     [
       [760, 70],
@@ -144,13 +144,13 @@ const steps = (section.steps ?? []).map((step, index) => {
       [640, 470],
       [880, 400],
       [1080, 420],
-      [1120, 530],
-      [960, 592],
-      [700, 588],
-      [500, 596],
+      [1130, 555],
+      [960, 630],
+      [700, 636],
+      [500, 646],
     ],
     [
-      [390, -10],
+      [390, -20],
       [310, 110],
       [204, 350],
       [330, 520],
@@ -449,11 +449,11 @@ const steps = (section.steps ?? []).map((step, index) => {
     margin-inline-start: 1rem;
   }
 
-  /* ---- Desktop : positions de la maquette (cadre 1200 px, 24 px entre les étapes) ---- */
+  /* ---- Desktop : positions de la maquette (cadre 1200 px, 80 px entre les étapes) ---- */
   @media (min-width: 64rem) {
     .frise__steps {
       --u: calc(100cqi / 1200);
-      gap: calc(24 * var(--u));
+      gap: calc(80 * var(--u));
       margin-block-start: calc(56 * var(--u));
     }
 
