@@ -39,10 +39,13 @@
   .is-told.tell-on-scroll .told-rise {
     animation: told-rise 1s var(--ease-out) var(--delay, 0s) backwards;
   }
+  .is-told.tell-on-scroll .told-card {
+    animation: told-card 0.9s var(--ease-out) var(--delay, 0s) backwards;
+  }
   .is-told.tell-on-scroll .told-photo {
     animation: told-photo 1.2s var(--ease-out) var(--delay, 0s) backwards;
   }
-  .is-told.tell-on-scroll:not(.is-in) :is(.told-letter, .told-word, .told-rise, .told-photo) {
+  .is-told.tell-on-scroll:not(.is-in) :is(.told-letter, .told-word, .told-rise, .told-card, .told-photo) {
     animation-play-state: paused;
   }
 }
@@ -70,6 +73,14 @@
     opacity: 0;
     filter: blur(10px);
     transform: translateY(0.25em);
+  }
+}
+
+/* Cartouche : se pose avant que son texte s’écrive. */
+@keyframes told-card {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.92);
   }
 }
 

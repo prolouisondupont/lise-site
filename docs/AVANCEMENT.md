@@ -135,6 +135,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     Dégradé pêche → rose poudré → lilas. La pointe reste vers 62 % de la hauteur d'écran, dans les deux sens.
     Entier et immobile avec `prefers-reduced-motion`, absent sans JS. Sur mobile il longe le bord droit.
   - **Révélation** élément par élément : repère lettre à lettre, récit mot à mot, photo qui glisse depuis le bas avec flou.
+  - Âges dans des **cartouches** (Figma 63:369 / 443 / 447, 2026-12-02) : fond rgba(226,194,197,.34), coins 30 px. Corps
+    ajustés pour garder les proportions de la maquette (Antonio 60 → Mango 76, Cormorant 44 → Kalice 34). Titre indigo.
   - Photos : 26 ans = photos déjà dans Sanity ; **12 et 22 ans = emplacements mauves, photos à fournir**.
   - Lighthouse (production, 2026-12-02) : desktop 100/100/100, mobile 98/100/100 (SEO 66 : noindex de *.vercel.app).
   - Non fait : pied de page (Figma 63:348), suite de la page Danser.

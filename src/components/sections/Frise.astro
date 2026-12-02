@@ -64,14 +64,16 @@ const steps = (section.steps ?? []).map((step, index) => {
         steps.map((step) => (
           <li class="frise__step" data-step data-layout={step.layout}>
             <div class:list={['frise__head', told]} data-reveal>
-              <h3 class="frise__age">
-                <TellTitle text={step.age ?? ''} animate={animate} start={0} />
-              </h3>
-              {step.subtitle && (
-                <p class="frise__subtitle told-rise" style="--delay: 320ms">
-                  {step.subtitle}
-                </p>
-              )}
+              <div class="frise__card told-card">
+                <h3 class="frise__age">
+                  <TellTitle text={step.age ?? ''} animate={animate} start={180} />
+                </h3>
+                {step.subtitle && (
+                  <p class="frise__subtitle told-rise" style="--delay: 480ms">
+                    {step.subtitle}
+                  </p>
+                )}
+              </div>
             </div>
 
             {step.blocks.length > 0 && (
@@ -332,6 +334,7 @@ const steps = (section.steps ?? []).map((step, index) => {
   }
 
   .frise__title {
+    color: var(--indigo);
     font-family: var(--font-display);
     font-size: var(--step-h2);
     font-weight: 600;
@@ -353,23 +356,32 @@ const steps = (section.steps ?? []).map((step, index) => {
     gap: 2rem;
   }
 
-  .frise__head {
+  /* Cartouche de l'âge : 24 / 40 px de marges, coins 30 px, rose translucide (le ruban se devine derrière). */
+  .frise__card {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    inline-size: fit-content;
+    /* Haut un peu plus grand que le bas : compense l'interligne serré de l'âge. */
+    padding: clamp(1.375rem, 2.153vw, 1.9375rem) clamp(1.5rem, 2.778vw, 2.5rem) clamp(1rem, 1.597vw, 1.4375rem);
+    border-radius: clamp(1.25rem, 2.083vw, 1.875rem);
+    background-color: rgb(226 194 197 / 0.34);
   }
 
   .frise__age {
     color: var(--violet-500);
     font-family: var(--font-display);
-    font-size: var(--step-chiffre);
+    /* Maquette : Antonio 60 px. Mango est plus petit à corps égal : 76 px pour la même hauteur de capitales. */
+    font-size: clamp(3.125rem, 2.552rem + 2.441vw, 4.75rem);
     font-weight: 600;
-    line-height: var(--leading-chiffre);
+    line-height: 0.8;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
   .frise__subtitle {
-    font-size: var(--step-lead);
+    /* Maquette : Cormorant 44 px, soit 34 px en Kalice à largeur égale. */
+    font-size: clamp(1.5rem, 1.28rem + 0.939vw, 2.125rem);
     font-style: italic;
     line-height: var(--leading-lead);
   }
@@ -478,8 +490,8 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
 
     [data-layout='1'] .frise__head {
-      --x: 171;
-      --y: 76;
+      --x: 175;
+      --y: 37;
     }
     [data-layout='1'] .frise__text {
       --x: 516;
@@ -492,8 +504,11 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
 
     [data-layout='2'] .frise__head {
-      --x: 330;
-      --y: 54;
+      --x: 444;
+      --y: 35;
+    }
+    [data-layout='2'] .frise__card {
+      padding-inline: min(3.333vw, 3rem);
     }
     [data-layout='2'] .frise__text {
       --x: 444;
