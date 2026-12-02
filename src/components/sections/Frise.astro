@@ -1,6 +1,6 @@
 ---
 // Frise « La pratiquante » — Figma « Mid-fi — Danser », 63:324.
-// Trois mises en page qui alternent (positions de la maquette, cadre de 1200 × 699 px).
+// Trois mises en page qui alternent (positions de la maquette, cadre de 1200 px de large).
 //
 // Effets :
 // 1. Ruban continu qui se dessine au scroll et passe derrière les photos (lib/ribbon.ts).
@@ -23,9 +23,9 @@ const { section, animate = true } = Astro.props;
 const titleId = `frise-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 
-// Formats de la maquette : portrait 300 × 380, paysage 329 × 219.
+// Formats de la maquette : portrait 300 × 380, paysage 403 × 269.
 const PORTRAIT = { width: 300, height: 380, widths: [300, 450, 600] };
-const LANDSCAPE = { width: 329, height: 219, widths: [329, 494, 658] };
+const LANDSCAPE = { width: 403, height: 269, widths: [403, 605, 806] };
 
 const steps = (section.steps ?? []).map((step, index) => {
   const photos = (step.photos ?? []).filter((photo) => photo.asset);
@@ -118,47 +118,48 @@ const steps = (section.steps ?? []).map((step, index) => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 64rem)');
 
-  // Tracé desktop, dans le cadre 1200 × 699 de chaque étape (755 px d'une étape à l'autre).
+  // Tracé desktop, dans le cadre de chaque étape (1200 px de large ; étapes à 0, 613 et 1247 px).
   // Il contourne les textes, passe derrière les photos et ondule d’un âge à l’autre.
   const FRAME = 1200;
   const START: Point[] = [
-    [760, -340],
-    [640, -190],
-    [610, -20],
+    [900, -340],
+    [740, -200],
+    [720, -40],
   ];
   const ROUTES: Point[][] = [
     [
-      [690, 190],
-      [796, 430],
-      [930, 610],
-      [1150, 680],
-      [1190, 790],
+      [770, 110],
+      [914, 388],
+      [1010, 520],
+      [1180, 575],
+      [1190, 680],
+      [1000, 690],
     ],
     [
-      [1010, 72],
-      [760, 92],
-      [520, 112],
-      [405, 250],
-      [321, 461],
-      [400, 600],
-      [600, 600],
-      [840, 540],
-      [1080, 530],
-      [1160, 650],
-      [1030, 735],
+      [760, 70],
+      [520, 80],
+      [400, 190],
+      [312, 401],
+      [430, 500],
+      [640, 470],
+      [880, 400],
+      [1080, 420],
+      [1120, 530],
+      [960, 592],
+      [700, 588],
+      [500, 596],
     ],
     [
-      [740, -24],
-      [480, -24],
-      [240, 10],
-      [165, 170],
-      [226, 461],
-      [330, 625],
-      [510, 660],
-      [740, 570],
-      [1007, 533],
-      [1170, 600],
-      [1180, 720],
+      [390, -10],
+      [310, 110],
+      [204, 350],
+      [330, 520],
+      [480, 570],
+      [650, 500],
+      [897, 519],
+      [1120, 560],
+      [1190, 660],
+      [1120, 760],
     ],
   ];
 
@@ -199,8 +200,9 @@ const steps = (section.steps ?? []).map((step, index) => {
         const x = box.x + box.width / 2;
         const y = box.y + box.height / 2;
         const top = box.y - previous;
-        if (y - previous > 320) points.push([width * 0.975, previous + top * 0.5], [width * 0.975, previous + top * 0.8]);
-        points.push([x, y]);
+        if (y - previous > 320) points.push([width * 0.975, previous + top * 0.55], [width * 0.975, previous + top * 0.8]);
+        // Deux points dans la photo : la courbe, qui passe près des points, reste bien derrière elle.
+        points.push([x, y - box.height * 0.22], [x, y + box.height * 0.22]);
         previous = y;
       });
     });
@@ -393,6 +395,17 @@ const steps = (section.steps ?? []).map((step, index) => {
     text-wrap: pretty;
   }
 
+  /* Justifié comme la maquette ; aligné à gauche sur mobile, où les colonnes étroites feraient des trous. */
+  @media (min-width: 48rem) {
+    .frise__text {
+      text-align: justify;
+    }
+    /* « pretty » (reset) + justify : Chromium étire parfois la dernière ligne. */
+    .frise__text :global(p) {
+      text-wrap: wrap;
+    }
+  }
+
   .frise__photo {
     inline-size: min(72%, 18.75rem);
     rotate: var(--tilt);
@@ -403,7 +416,7 @@ const steps = (section.steps ?? []).map((step, index) => {
   }
 
   .frise__photo--2 {
-    aspect-ratio: 329 / 219;
+    aspect-ratio: 403 / 269;
   }
 
   .frise__image {
@@ -423,7 +436,7 @@ const steps = (section.steps ?? []).map((step, index) => {
     --tilt: -8.29deg;
   }
   .frise__photo--2 {
-    --tilt: -2.49deg;
+    --tilt: 8.81deg;
   }
 
   /* Mobile : photos alternées. */
@@ -436,17 +449,17 @@ const steps = (section.steps ?? []).map((step, index) => {
     margin-inline-start: 1rem;
   }
 
-  /* ---- Desktop : positions de la maquette (cadre 1200 × 699, 56 px entre les étapes) ---- */
+  /* ---- Desktop : positions de la maquette (cadre 1200 px, 24 px entre les étapes) ---- */
   @media (min-width: 64rem) {
     .frise__steps {
       --u: calc(100cqi / 1200);
-      gap: calc(56 * var(--u));
+      gap: calc(24 * var(--u));
       margin-block-start: calc(56 * var(--u));
     }
 
     .frise__step {
       display: block;
-      min-block-size: calc(699 * var(--u));
+      min-block-size: calc(var(--h) * var(--u));
     }
 
     .frise__head,
@@ -467,61 +480,76 @@ const steps = (section.steps ?? []).map((step, index) => {
       inline-size: calc(300 * var(--u));
     }
     .frise__photo--2 {
-      inline-size: calc(329 * var(--u));
+      inline-size: calc(403 * var(--u));
     }
 
+    /* Cartouche à droite, texte à gauche, photo à droite. */
+    [data-layout='0'] {
+      --h: 589;
+    }
     [data-layout='0'] .frise__head {
-      --x: 900;
-      --y: 40;
+      --y: 0;
+      inset-inline: auto 0;
     }
     [data-layout='0'] .frise__text {
-      --x: 146;
-      --y: 148;
-      --w: 466;
+      --x: 0;
+      --y: 113;
+      --w: 662;
     }
     [data-layout='0'] .frise__photo--1 {
-      --x: 646;
-      --y: 240;
+      --x: 764;
+      --y: 198;
     }
-    [data-layout='0'] .frise__photo--2,
-    [data-layout='1'] .frise__photo--2 {
-      --x: 700;
-      --y: 470;
+    [data-layout='0'] .frise__photo--2 {
+      --x: 260;
+      --y: 330;
     }
 
+    /* Cartouche à gauche, photo dessous, texte à droite. */
+    [data-layout='1'] {
+      --h: 610;
+    }
     [data-layout='1'] .frise__head {
-      --x: 175;
-      --y: 37;
+      --x: 0;
+      --y: 0;
     }
     [data-layout='1'] .frise__text {
-      --x: 516;
-      --y: 196;
-      --w: 619;
+      --x: 560;
+      --y: 135;
+      --w: 635;
     }
     [data-layout='1'] .frise__photo--1 {
-      --x: 171;
-      --y: 272;
+      --x: 162;
+      --y: 211;
+    }
+    [data-layout='1'] .frise__photo--2 {
+      --x: 660;
+      --y: 320;
     }
 
+    /* Photo à gauche, cartouche et texte alignés à droite, seconde photo dessous. */
+    [data-layout='2'] {
+      --h: 699;
+    }
     [data-layout='2'] .frise__head {
-      --x: 444;
-      --y: 35;
+      --x: 475;
+      --y: 0;
     }
     [data-layout='2'] .frise__card {
       padding-inline: min(3.333vw, 3rem);
     }
     [data-layout='2'] .frise__text {
-      --x: 444;
-      --y: 228;
-      --w: 466;
+      --x: 475;
+      --y: 191;
+      --w: 725;
     }
     [data-layout='2'] .frise__photo--1 {
-      --x: 76;
-      --y: 271;
+      --x: 54;
+      --y: 160;
     }
     [data-layout='2'] .frise__photo--2 {
-      --x: 842;
-      --y: 423;
+      --x: 695;
+      --y: 384;
     }
   }
 </style>
