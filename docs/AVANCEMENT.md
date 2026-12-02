@@ -136,6 +136,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     Entier et immobile avec `prefers-reduced-motion`, absent sans JS. Sur mobile il longe le bord droit.
   - **Révélation** élément par élément : repère lettre à lettre, récit mot à mot, photo qui glisse depuis le bas avec flou.
   - Photos : 26 ans = photos déjà dans Sanity ; **12 et 22 ans = emplacements mauves, photos à fournir**.
+  - Lighthouse (production, 2026-12-02) : desktop 100/100/100, mobile 98/100/100 (SEO 66 : noindex de *.vercel.app).
   - Non fait : pied de page (Figma 63:348), suite de la page Danser.
 - Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`.
 
