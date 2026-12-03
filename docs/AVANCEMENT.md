@@ -122,7 +122,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     (même page, photos inversées), chapeau de Regarder, fiche des clés.
 - [x] **Pied de page** (Figma 69:468) : nom + page suivante (dans l'ordre du menu), pages intérieures.
 - Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`, `lib/reveal.ts`.
-- **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans ; « Pourquoi dansez-vous ? » × 3 ; chapeau
+- **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans (la photo de 12 ans et un nouveau placement sont dans Figma 114:318, pas encore intégrés) ; « Pourquoi dansez-vous ? » × 3 ; chapeau
   de Regarder (copie de Danser) ; 4 angles identiques ; fiche format de Regarder (copie de Danser).
 
 ### Supabase (préparé, inactif)

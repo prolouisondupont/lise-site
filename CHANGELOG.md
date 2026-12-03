@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Textes (2026-12-03)
+- Danser, « La pratiquante » : textes de 22 et 26 ans (Figma 114:318).
 - Danser, « La scène aux amateur.ices » : nouveau texte sur toute la largeur, étiquette « Proposition de contenu ».
 - Regarder : nouveaux textes des « Clés d'un spectacle » et de « Coulisses en scène », avec gras et liste à puces.
 - Sanity : les présentations de section deviennent du texte riche (gras, italique, puces) ; champ « Étiquette » sur les capsules.
