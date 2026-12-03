@@ -109,7 +109,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   - **01 La pratiquante** (`frise`) : repères « 12 ANS / Les débuts » sans cartouche, photos 454 × 470 droites, textes justifiés,
     positions de la maquette. Courbes-fil = tracés exacts de Figma (69:510, 69:511), dessinées au scroll. Fonds : dégradé →
     rose pâle (12 et 22 ans) → blanc (26 ans), réglables par étape dans Sanity.
-  - **02 La scène aux amateur.ices** (`capsule`) : cartes questions inclinées qui tombent avec rebond et se redressent au survol,
+  - **02 La scène aux amateur.ices** (`capsule`) : texte du 2026-12-03 (Figma 114:306, 1208 px), étiquette « Proposition de contenu » ; cartes questions inclinées qui tombent avec rebond et se redressent au survol,
     panneau à points, fiche format (le surligneur suit la ligne survolée). Fond crème.
 - [x] **Regarder** (Figma 108:2070, **en test** depuis le 2026-12-03 ; version précédente 69:781 : commit bcf7cb4) : hero Rose.
   - **01 Les clés d'un spectacle** (`onglets`) : 4 angles (boutons radio, donc clavier et sans JS) + téléphone Instagram simulé + fiche.

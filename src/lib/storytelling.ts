@@ -34,6 +34,7 @@ export interface Word {
 }
 
 export interface TellBlock {
+  listItem?: string | null;
   children?: Array<{ text?: string | null; marks?: string[] | null }> | null;
 }
 
@@ -58,6 +59,9 @@ export function tellTitle(
 }
 
 /** Paragraphes → mots. Un mot peut mêler plusieurs styles (« (CCNT) » en gras suivi d'un point normal). */
+/** Typographie française : « : », « ; », « ? », « ! » et les guillemets ne passent jamais seuls à la ligne. */
+const keepPunctuation = (text: string) => text.replace(/ (?=[:;?!»])/g, ' ').replace(/« /g, '« ');
+
 /** null = retour à la ligne voulu. */
 function splitWords(blocks: TellBlock[]): (Fragment[] | null)[][] {
   return blocks
@@ -68,7 +72,7 @@ function splitWords(blocks: TellBlock[]): (Fragment[] | null)[][] {
         const strong = span.marks?.includes('strong') ?? false;
         const em = span.marks?.includes('em') ?? false;
         // Espaces ordinaires seulement : l'espace insécable (« mot : ») ne coupe pas le mot.
-        for (const piece of (span.text ?? '').split(/(\n|[ \t]+)/)) {
+        for (const piece of keepPunctuation(span.text ?? '').split(/(\n|[ \t]+)/)) {
           if (piece === '') continue;
           if (/^[ \t\n]+$/.test(piece)) {
             if (current.length) words.push(current);

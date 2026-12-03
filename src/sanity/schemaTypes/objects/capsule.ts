@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { CommentIcon } from '@sanity/icons/Comment';
-import { formatField, toneField, toneTitle } from '../shared';
+import { formatField, introField, toneField, toneTitle } from '../shared';
 
 /** Capsule : un titre, une présentation, des cartes questions et une fiche format. */
 export const capsule = defineType({
@@ -15,7 +15,14 @@ export const capsule = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'intro', title: 'Présentation', type: 'text', rows: 5 }),
+    defineField({
+      name: 'tag',
+      title: 'Étiquette',
+      description: 'Petit cartouche violet à côté du titre : « Proposition de contenu ». Vide : rien.',
+      type: 'string',
+      validation: (rule) => rule.max(28),
+    }),
+    introField(),
     defineField({
       name: 'questions',
       title: 'Questions',

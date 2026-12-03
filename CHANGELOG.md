@@ -5,6 +5,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Textes (2026-12-03)
+- Danser, « La scène aux amateur.ices » : nouveau texte sur toute la largeur, étiquette « Proposition de contenu ».
+- Regarder : nouveaux textes des « Clés d'un spectacle » et de « Coulisses en scène », avec gras et liste à puces.
+- Sanity : les présentations de section deviennent du texte riche (gras, italique, puces) ; champ « Étiquette » sur les capsules.
+
 ### Regarder — test des onglets et du téléphone (Figma 108:2070, 2026-12-03)
 - « Les clés d'un spectacle » : les cartes à ouvrir deviennent quatre angles à choisir ; la publication s'affiche dans un
   téléphone Instagram (simulé) dont le fil défile ; fond lilas qui glisse avec rebond.

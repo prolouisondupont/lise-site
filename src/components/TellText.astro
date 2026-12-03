@@ -1,6 +1,6 @@
 ---
-// Paragraphes racontés mot à mot (rythme suivant la ponctuation).
-import { tellText, type Fragment, type TellBlock } from '../lib/storytelling';
+// Paragraphes et listes à puces racontés mot à mot (rythme suivant la ponctuation).
+import { tellText, type Fragment, type TellBlock, type Word } from '../lib/storytelling';
 
 interface Props {
   blocks: TellBlock[];
@@ -10,27 +10,42 @@ interface Props {
 }
 
 const { blocks, start = 0, pace = 1 } = Astro.props;
-const { paragraphs } = tellText(blocks, start, pace);
+// Les blocs vides ne donnent pas de paragraphe.
+const filled = blocks.filter((block) => block.children?.some((span) => span.text?.trim()));
+const { paragraphs } = tellText(filled, start, pace);
 const fragmentTag = (fragment: Fragment) => (fragment.strong ? 'strong' : fragment.em ? 'em' : 'span');
+
+/** Puces qui se suivent = une seule liste. */
+const groups: { list: boolean; items: (Word | null)[][] }[] = [];
+paragraphs.forEach((words, index) => {
+  const list = Boolean(filled[index]?.listItem);
+  const last = groups.at(-1);
+  if (list && last?.list) last.items.push(words);
+  else groups.push({ list, items: [words] });
+});
 ---
 
 {
-  paragraphs.map((words) => (
-    <p>
-      {words.map((word) =>
-        word === null ? (
-          <br />
-        ) : (
-          <>
-            <span class="told-word" style={`--delay: ${word.delay}ms`}>
-              {word.fragments.map((fragment) => {
-                const Tag = fragmentTag(fragment);
-                return <Tag>{fragment.text}</Tag>;
-              })}
-            </span>{' '}
-          </>
-        ),
-      )}
-    </p>
-  ))
+  groups.map(({ list, items }) => {
+    const Item = list ? 'li' : 'p';
+    const content = items.map((words) => (
+      <Item>
+        {words.map((word) =>
+          word === null ? (
+            <br />
+          ) : (
+            <>
+              <span class="told-word" style={`--delay: ${word.delay}ms`}>
+                {word.fragments.map((fragment) => {
+                  const Tag = fragmentTag(fragment);
+                  return <Tag>{fragment.text}</Tag>;
+                })}
+              </span>{' '}
+            </>
+          ),
+        )}
+      </Item>
+    ));
+    return list ? <ul>{content}</ul> : content;
+  })
 }

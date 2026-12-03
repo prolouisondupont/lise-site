@@ -50,14 +50,15 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "capsule" => {
         title,
-        intro,
+        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
         questions,
+        tag,
         tone,
         format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
       },
       _type == "onglets" => {
         title,
-        intro,
+        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
         tone,
         angles[]{
           _key,
@@ -87,7 +88,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "coulisses" => {
         title,
-        intro,
+        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
         tone,
         toneEnd,
         regards[]{

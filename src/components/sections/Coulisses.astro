@@ -26,7 +26,7 @@ const { section, animate = true, first = false, flush = false } = Astro.props;
 const titleId = `coulisses-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 const tones = sectionTones(section);
-const blocks = section.intro ? [{ children: [{ text: section.intro }] }] : [];
+const blocks = Array.isArray(section.intro) ? section.intro : [];
 const regards = (section.regards ?? []).filter((regard) => regard.label);
 ---
 
@@ -39,7 +39,7 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
     </h2>
     {
       blocks.length > 0 && (
-        <div class:list={['coulisses__intro t-recit', told]} data-reveal>
+        <div class:list={['coulisses__intro t-recit t-recit--serre', told]} data-reveal>
           <TellText blocks={blocks} pace={0.6} />
         </div>
       )

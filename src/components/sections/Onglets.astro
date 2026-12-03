@@ -27,7 +27,7 @@ const { section, animate = true, first = false, flush = false } = Astro.props;
 const titleId = `onglets-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 const tone = sectionTones(section).start;
-const blocks = section.intro ? [{ children: [{ text: section.intro }] }] : [];
+const blocks = Array.isArray(section.intro) ? section.intro : [];
 const angles = (section.angles ?? []).filter((angle) => angle.title);
 const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
 ---
@@ -41,7 +41,7 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
     </h2>
     {
       blocks.length > 0 && (
-        <div class:list={['onglets__intro t-recit', told]} data-reveal>
+        <div class:list={['onglets__intro t-recit t-recit--serre', told]} data-reveal>
           <TellText blocks={blocks} pace={0.6} />
         </div>
       )

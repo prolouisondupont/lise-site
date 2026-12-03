@@ -1,7 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { StackCompactIcon } from '@sanity/icons/StackCompact';
 import { ImagesIcon } from '@sanity/icons/Images';
-import { formatField, postField, toneField, toneTitle } from '../shared';
+import { formatField, introField, postField, toneField, toneTitle } from '../shared';
 
 /** Angles éditoriaux : des onglets, la publication choisie dans un téléphone, et une fiche format. */
 export const onglets = defineType({
@@ -16,7 +16,7 @@ export const onglets = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'intro', title: 'Présentation', type: 'text', rows: 6 }),
+    introField(),
     defineField({
       name: 'angles',
       title: 'Angles',

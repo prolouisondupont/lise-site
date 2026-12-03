@@ -42,6 +42,29 @@ export const imageMember = () =>
     fields: [...imageWithAlt.fields],
   });
 
+/** Présentation d'une section : paragraphes, gras, italique, liste à puces. */
+export const introField = () =>
+  defineField({
+    name: 'intro',
+    title: 'Présentation',
+    description: 'Gras, italique et liste à puces possibles ; Entrée pour un nouveau paragraphe.',
+    type: 'array',
+    of: [
+      defineArrayMember({
+        type: 'block',
+        styles: [{ title: 'Paragraphe', value: 'normal' }],
+        lists: [{ title: 'Liste à puces', value: 'bullet' }],
+        marks: {
+          decorators: [
+            { title: 'Gras', value: 'strong' },
+            { title: 'Italique', value: 'em' },
+          ],
+          annotations: [],
+        },
+      }),
+    ],
+  });
+
 export const postField = (title: string, description: string) =>
   defineField({ name: 'post', title, description, type: 'reference', to: [{ type: 'post' }] });
 

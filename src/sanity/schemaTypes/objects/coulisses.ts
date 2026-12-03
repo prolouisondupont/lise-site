@@ -1,7 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { DesktopIcon } from '@sanity/icons/Desktop';
 import { EyeOpenIcon } from '@sanity/icons/EyeOpen';
-import { formatField, imageWithAlt, postField, toneField, toneTitle, TONES } from '../shared';
+import { formatField, imageWithAlt, introField, postField, toneField, toneTitle, TONES } from '../shared';
 
 /** Coulisses : une bascule entre deux regards, chacun avec sa page web et son carrousel. */
 export const coulisses = defineType({
@@ -16,7 +16,7 @@ export const coulisses = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'intro', title: 'Présentation', type: 'text', rows: 6 }),
+    introField(),
     defineField({
       name: 'regards',
       title: 'Regards',

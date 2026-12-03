@@ -92,6 +92,40 @@ a {
   }
 }
 
+/* Paragraphes qui s'enchaînent sans espace, gras et puces (présentations de section). */
+.t-recit--serre p + p {
+  margin-block-start: 0;
+}
+
+.t-recit strong {
+  font-weight: 700;
+}
+
+.t-recit ul {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+
+.t-recit li {
+  text-wrap: wrap;
+}
+
+.t-recit li::marker {
+  color: var(--violet-intense);
+}
+
+.t-tag {
+  padding: 0.625rem 1.5rem;
+  border-radius: 8px;
+  background-color: var(--violet-intense);
+  color: var(--rose-pale);
+  font-family: var(--font-display);
+  font-size: clamp(0.8125rem, 0.77rem + 0.19vw, 1rem);
+  line-height: 1;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+}
+
 .t-legende {
   color: var(--legende-text);
   font-size: var(--step-legende);

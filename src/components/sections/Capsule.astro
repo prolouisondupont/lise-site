@@ -24,7 +24,7 @@ const { section, animate = true, first = false } = Astro.props;
 const titleId = `capsule-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 const tone = ((stegaClean(section.tone) as Tone | null) ?? 'creme') satisfies Tone;
-const blocks = section.intro ? [{ children: [{ text: section.intro }] }] : [];
+const blocks = Array.isArray(section.intro) ? section.intro : [];
 const questions = (section.questions ?? []).filter(Boolean);
 
 // Cartes de la maquette : inclinaison, décalage et couleur, en boucle.
@@ -42,12 +42,21 @@ const LONG = 32;
   {!first && <Backdrop tone={tone} />}
 
   <div class="column">
-    <h2 id={titleId} class:list={['capsule__title t-section', told]} data-reveal>
-      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
-    </h2>
+    <div class:list={['capsule__heading', told]} data-reveal>
+      <h2 id={titleId} class="capsule__title t-section">
+        <TellTitle text={section.title ?? ''} animate={animate} start={0} />
+      </h2>
+      {
+        section.tag && (
+          <p class="capsule__tag t-tag told-rise" style="--delay: 650ms">
+            {section.tag}
+          </p>
+        )
+      }
+    </div>
     {
       blocks.length > 0 && (
-        <div class:list={['capsule__intro t-recit', told]} data-reveal>
+        <div class:list={['capsule__intro t-recit t-recit--serre', told]} data-reveal>
           <TellText blocks={blocks} pace={0.6} />
         </div>
       )
@@ -90,13 +99,30 @@ const LONG = 32;
     padding-block: clamp(3.5rem, 5.417vw, 4.875rem) 0;
   }
 
+  /* L'étiquette se pose au bout de la dernière ligne du titre. */
+  .capsule__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    align-items: last baseline;
+    gap: 1rem 1.125rem;
+  }
+
+  /* Le bas du cartouche, et non son texte, repose sur la ligne du titre (maquette). */
+  @media (min-width: 48rem) {
+    .capsule__tag {
+      position: relative;
+      inset-block-end: 0.625rem;
+    }
+  }
+
   .capsule__title {
-    max-inline-size: 7.2em; /* deux lignes, comme la maquette */
+    max-inline-size: 5.6em; /* deux lignes, comme la maquette */
   }
 
   .capsule__intro {
-    max-inline-size: 42.75rem; /* 684 px */
-    margin-block-start: clamp(1.75rem, 3.7vw, 3.3125rem);
+    max-inline-size: 75.5rem; /* 1208 px */
+    margin-block-start: clamp(1.5rem, 2.5vw, 2.25rem);
   }
 
   .capsule__body {
@@ -195,6 +221,13 @@ const LONG = 32;
     .capsule__card {
       --x: 0 !important;
       rotate: calc(var(--tilt) * 0.6);
+    }
+  }
+
+  /* La présentation déborde un peu de la colonne, comme le panneau (maquette). */
+  @media (min-width: 75rem) {
+    .capsule__intro {
+      margin-inline-end: -3.9375rem;
     }
   }
 
