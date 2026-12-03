@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-02** · Version 0.1.1 · Étape : DA v2 intégrée (Accueil V4, Danser, début de Regarder), en test.
+> **Dernière mise à jour : 2026-12-03** · Version 0.1.1 · Étape : Regarder, test onglets + téléphone + coulisses (Figma 108:2070).
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -111,10 +111,15 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
     rose pâle (12 et 22 ans) → blanc (26 ans), réglables par étape dans Sanity.
   - **02 La scène aux amateur.ices** (`capsule`) : cartes questions inclinées qui tombent avec rebond et se redressent au survol,
     panneau à points, fiche format (le surligneur suit la ligne survolée). Fond crème.
-- [x] **Regarder** (Figma 69:781, début) : hero Rose ; **Les clés d'un spectacle** (`onglets`) : cartes d'angles en `<details name>`
-  (une seule ouverte, clavier, sans JS), ouverture avec rebond, visuels en file, mention « Proposition — maquette », fiche collante.
-  - Les deux variantes typographiques de la carte (« à trancher » dans Figma) servent d'états : **fermée = titre Apfel + légende Kalice ;
-    ouverte = titre Kalice + surtitre Apfel**. Légende foncée en #7C5653 (maquette #8D6764 : 3,9:1 à 12 px).
+- [x] **Regarder** (Figma 108:2070, **en test** depuis le 2026-12-03 ; version précédente 69:781 : commit bcf7cb4) : hero Rose.
+  - **01 Les clés d'un spectacle** (`onglets`) : 4 angles (boutons radio, donc clavier et sans JS) + téléphone Instagram simulé + fiche.
+    Le fond lilas glisse avec rebond ; le fil du téléphone défile jusqu'à la publication de l'angle. Mobile : angles en rangée à faire défiler.
+  - **02 Coulisses en scène** (`coulisses`) : bascule « Regard extérieur / Regard de l'artiste », page web dans un navigateur, carrousel
+    (doigt, souris, points, clavier). Fond blanc puis crème à mi-hauteur de la page web (champ « Fond du bas »).
+  - Les publications viennent du document `post` (aussi prévu pour le calendrier). Mention « Proposition — maquette » ajoutée.
+  - Étiquette rouge #D8392F (maquette #E7463D, 3,9:1). Interface simulée en police système (maquette : Inter).
+  - Démo, à remplacer : 4 angles identiques (une photo sur deux change), textes « Nina Morel », regard de l'artiste sans maquette
+    (même page, photos inversées), chapeau de Regarder, fiche des clés.
 - [x] **Pied de page** (Figma 69:468) : nom + page suivante (dans l'ordre du menu), pages intérieures.
 - Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`, `lib/reveal.ts`.
 - **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans ; « Pourquoi dansez-vous ? » × 3 ; chapeau

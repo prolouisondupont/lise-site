@@ -13,6 +13,7 @@ import type { PAGE_VIEW_QUERY_RESULT } from '../../../sanity.types';
 import Backdrop, { type Tone } from '../Backdrop.astro';
 import TellText from '../TellText.astro';
 import TellTitle from '../TellTitle.astro';
+import { FRISE_TONES } from '../../lib/sections';
 import { srcSetFor, urlFor } from '../../sanity/lib/image';
 
 type Section = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['sections']>[number];
@@ -31,7 +32,6 @@ const told = animate && 'is-told tell-on-scroll';
 // Formats de la maquette : 454 × 470, et 567 × 309 pour une seconde photo.
 const SQUARE = { width: 454, height: 470, widths: [454, 681, 908] };
 const LANDSCAPE = { width: 567, height: 309, widths: [567, 850, 1134] };
-const TONES: Tone[] = ['rose', 'rose', 'blanc'];
 
 const steps = (section.steps ?? []).map((step, index) => {
   const photos = (step.photos ?? []).filter((photo) => photo.asset);
@@ -42,7 +42,7 @@ const steps = (section.steps ?? []).map((step, index) => {
     number,
     unit,
     layout: index % 3,
-    tone: (stegaClean(step.tone) as Tone | null) ?? TONES[index % 3]!,
+    tone: (stegaClean(step.tone) as Tone | null) ?? FRISE_TONES[index % 3]!,
     // Pas de photo : emplacement vide de la maquette.
     frames: (photos.length ? photos : [null]).map((photo, i) => ({ photo, format: i === 0 ? SQUARE : LANDSCAPE })),
     blocks: step.text ? [{ children: [{ text: step.text }] }] : [],

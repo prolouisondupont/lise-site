@@ -1,0 +1,109 @@
+---
+// Visuel 4:5 d'une publication simulée (téléphone, carrousel) : photo désaturée et teintée,
+// étiquette rouge, titre et sous-titre turquoise — Figma 110:2298 / 110:2571.
+import type { SanityImage } from '../lib/sections';
+import { srcSetFor, urlFor } from '../sanity/lib/image';
+
+interface Props {
+  image: SanityImage | null | undefined;
+  label?: string | null;
+  headline?: string | null;
+  subline?: string | null;
+  /** Voile de couleur, en multiplication. */
+  tint?: string;
+}
+
+const { image, label, headline, subline, tint = 'rgb(232 169 210 / 0.35)' } = Astro.props;
+const RATIO = 4 / 5;
+---
+
+<div class="post-visual" style={`--tint: ${tint}`}>
+  {
+    image?.asset && (
+      <img
+        src={urlFor(image).width(680).height(850).fit('crop').url()}
+        srcset={srcSetFor(image, [340, 510, 680], RATIO)}
+        sizes="340px"
+        width="340"
+        height="425"
+        alt={image.alt ?? ''}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    )
+  }
+  {label && <p class="post-visual__label">{label}</p>}
+  {
+    (headline || subline) && (
+      <div class="post-visual__text">
+        {headline && <p class="post-visual__headline">{headline}</p>}
+        {subline && <p class="post-visual__subline">{subline}</p>}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .post-visual {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--rose-the);
+    container-type: inline-size;
+  }
+
+  .post-visual img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: saturate(0.75);
+  }
+
+  .post-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: var(--tint);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .post-visual__label {
+    position: absolute;
+    inset-block-start: 17px;
+    inset-inline-start: 20px;
+    z-index: 2;
+    padding: 2px 10px;
+    border-radius: 4px;
+    /* Maquette #E7463D : à peine foncé pour le contraste AA du blanc. */
+    background-color: #d8392f;
+    color: #fff;
+    font: 400 12.5px/1.2 var(--font-ui);
+    text-transform: uppercase;
+  }
+
+  .post-visual__text {
+    position: absolute;
+    inset-inline: 20px;
+    inset-block-end: 18px;
+    z-index: 2;
+    color: #50bbce;
+  }
+
+  .post-visual__headline {
+    font-family: var(--font-display);
+    font-size: min(48px, 16cqi);
+    line-height: 1;
+  }
+
+  .post-visual__subline {
+    margin-block-start: 4px;
+    font-family: var(--font-text);
+    font-size: min(20px, 7.4cqi);
+    font-style: italic;
+    line-height: 1.1;
+  }
+</style>

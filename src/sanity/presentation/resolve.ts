@@ -23,6 +23,14 @@ export const resolve: PresentationPluginOptions['resolve'] = {
         href: pagePath(page.slug, { preview: true }),
       })),
     }),
+    post: defineLocations({
+      message: 'Publication affichée sur les pages qui l’utilisent.',
+      tone: 'positive',
+      locations: PAGES.filter((page) => page.slug !== 'accueil').map((page) => ({
+        title: page.title,
+        href: pagePath(page.slug, { preview: true }),
+      })),
+    }),
     settings: defineLocations({
       message: 'Ces réglages s’appliquent à toutes les pages.',
       tone: 'positive',

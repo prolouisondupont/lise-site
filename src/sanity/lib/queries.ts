@@ -63,18 +63,71 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           _key,
           title,
           kind,
+          post->{
+            _id,
+            _type,
+            kind,
+            label,
+            headline,
+            subline,
+            captionTitle,
+            caption,
+            hashtags,
+            likes,
+            visuals[]{
+              _key,
+              alt,
+              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+              hotspot,
+              crop
+            }
+          }
+        },
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+      },
+      _type == "coulisses" => {
+        title,
+        intro,
+        tone,
+        toneEnd,
+        regards[]{
+          _key,
+          label,
+          url,
+          kicker,
+          pageTitle,
+          note,
+          text,
           image{
             alt,
             asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
             hotspot,
             crop
           },
-          visuals[]{
-            _key,
+          image2{
             alt,
             asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
             hotspot,
             crop
+          },
+          post->{
+            _id,
+            _type,
+            kind,
+            label,
+            headline,
+            subline,
+            captionTitle,
+            caption,
+            hashtags,
+            likes,
+            visuals[]{
+              _key,
+              alt,
+              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+              hotspot,
+              crop
+            }
           }
         },
         format->{ _id, _type, concept, objectif, publication, realisation, declinaison }

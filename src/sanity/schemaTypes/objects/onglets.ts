@@ -1,9 +1,9 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { StackCompactIcon } from '@sanity/icons/StackCompact';
 import { ImagesIcon } from '@sanity/icons/Images';
-import { formatField, imageMember, imageWithAlt, toneField, toneTitle } from '../shared';
+import { formatField, postField, toneField, toneTitle } from '../shared';
 
-/** Angles éditoriaux : des cartes à ouvrir une par une, et une fiche format. */
+/** Angles éditoriaux : des onglets, la publication choisie dans un téléphone, et une fiche format. */
 export const onglets = defineType({
   name: 'onglets',
   title: 'Angles éditoriaux',
@@ -20,7 +20,7 @@ export const onglets = defineType({
     defineField({
       name: 'angles',
       title: 'Angles',
-      description: 'La première carte est ouverte à l’arrivée. Glisser-déposer pour changer l’ordre.',
+      description: 'Le premier est choisi à l’arrivée. Glisser-déposer pour changer l’ordre.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -41,17 +41,9 @@ export const onglets = defineType({
               description: 'Petit texte au-dessus du titre : « Portrait / interview ».',
               type: 'string',
             }),
-            defineField({ name: 'image', title: 'Image', ...imageWithAlt, fields: [...imageWithAlt.fields] }),
-            defineField({
-              name: 'visuals',
-              title: 'Visuels du carrousel',
-              description: 'Affichés quand la carte est ouverte, au format portrait (4 au maximum).',
-              type: 'array',
-              of: [imageMember()],
-              validation: (rule) => rule.max(4),
-            }),
+            postField('Publication', 'Affichée dans le téléphone quand l’angle est choisi.'),
           ],
-          preview: { select: { title: 'title', subtitle: 'kind', media: 'image' } },
+          preview: { select: { title: 'title', subtitle: 'kind', media: 'post.visuals.0' } },
         }),
       ],
       validation: (rule) => rule.required().min(1).max(6),

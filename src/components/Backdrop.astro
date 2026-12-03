@@ -9,12 +9,14 @@ export type Tone = 'rose' | 'lilas' | 'blanc' | 'creme';
 
 interface Props {
   tone: Tone;
+  /** Même fond que la section précédente : ni bord granuleux, ni mouvement. */
+  flush?: boolean;
 }
 
-const { tone } = Astro.props;
+const { tone, flush = false } = Astro.props;
 ---
 
-<div class="backdrop" data-tone={tone} aria-hidden="true"></div>
+<div class:list={['backdrop', flush && 'backdrop--flush']} data-tone={tone} aria-hidden="true"></div>
 
 <style>
   .backdrop {
@@ -65,6 +67,14 @@ const { tone } = Astro.props;
     from {
       transform: translateY(6rem);
     }
+  }
+
+  .backdrop--flush {
+    animation: none;
+  }
+
+  .backdrop--flush::before {
+    content: none;
   }
 
   @media print {

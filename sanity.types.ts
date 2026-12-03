@@ -30,9 +30,18 @@ export type HeroLineImage = {
   _type: "image";
 };
 
-export type AngleImage = {
+export type RegardImage = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "angle.image.media" in schema
+  media?: unknown; // Unable to locate the referenced type "regard.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
+export type Image2 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "image2.media" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   alt?: string;
@@ -53,11 +62,40 @@ export type Seo = {
   };
 };
 
+export type PostReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "post";
+};
+
 export type FormatReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "format";
+};
+
+export type Coulisses = {
+  _type: "coulisses";
+  title?: string;
+  intro?: string;
+  regards?: Array<{
+    label?: string;
+    url?: string;
+    kicker?: string;
+    pageTitle?: string;
+    image?: RegardImage;
+    image2?: Image2;
+    note?: string;
+    text?: string;
+    post?: PostReference;
+    _type: "regard";
+    _key: string;
+  }>;
+  format?: FormatReference;
+  tone?: "rose" | "lilas" | "blanc" | "creme";
+  toneEnd?: "rose" | "lilas" | "blanc" | "creme";
 };
 
 export type Onglets = {
@@ -67,16 +105,7 @@ export type Onglets = {
   angles?: Array<{
     title?: string;
     kind?: string;
-    image?: AngleImage;
-    visuals?: Array<{
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      _type: "image";
-      _key: string;
-    }>;
+    post?: PostReference;
     _type: "angle";
     _key: string;
   }>;
@@ -150,20 +179,6 @@ export type HeroPage = {
   background?: "lavande" | "aube" | "rose";
 };
 
-export type Format = {
-  _id: string;
-  _type: "format";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  concept?: string;
-  objectif?: string;
-  publication?: string;
-  realisation?: string;
-  declinaison?: string;
-};
-
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -217,6 +232,9 @@ export type Page = {
     | ({
         _key: string;
       } & Onglets)
+    | ({
+        _key: string;
+      } & Coulisses)
   >;
   seo?: Seo;
 };
@@ -235,6 +253,48 @@ export type SanityImageHotspot = {
   y?: number;
   height?: number;
   width?: number;
+};
+
+export type Post = {
+  _id: string;
+  _type: "post";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  kind?: "post" | "carrousel" | "reel" | "story" | "web";
+  visuals?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+    _key: string;
+  }>;
+  label?: string;
+  headline?: string;
+  subline?: string;
+  captionTitle?: string;
+  caption?: string;
+  hashtags?: Array<string>;
+  likes?: number;
+  dayOffset?: number;
+  format?: FormatReference;
+};
+
+export type Format = {
+  _id: string;
+  _type: "format";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  concept?: string;
+  objectif?: string;
+  publication?: string;
+  realisation?: string;
+  declinaison?: string;
 };
 
 export type Slug = {
@@ -381,20 +441,24 @@ export type Geopoint = {
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | HeroLineImage
-  | AngleImage
+  | RegardImage
+  | Image2
   | Seo
+  | PostReference
   | FormatReference
+  | Coulisses
   | Onglets
   | Capsule
   | Frise
   | PageReference
   | HeroPage
-  | Format
   | SanityFileAssetReference
   | Settings
   | Page
   | SanityImageCrop
   | SanityImageHotspot
+  | Post
+  | Format
   | Slug
   | SanityReleaseMetadata
   | SystemRelease
@@ -409,7 +473,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: PAGE_VIEW_QUERY
-// Query: {  "settings": *[_type == "settings"][0]{    siteName,    nav[]{ _key, label, "slug": page->slug.current },    seo{ title, description, "image": image.asset->url }  },  "page": *[_type == "page" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    hero{      background,      title,      intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },      lines[]{        _key,        text,        color,        "linkSlug": link->slug.current,        image{          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },          hotspot,          crop        }      }    },    sections[]{      _key,      _type,      _type == "frise" => {        title,        steps[]{          _key,          age,          subtitle,          tone,          text,          photos[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        }      },      _type == "capsule" => {        title,        intro,        questions,        tone,        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "onglets" => {        title,        intro,        tone,        angles[]{          _key,          title,          kind,          image{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          visuals[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      }    },    seo{ title, description, "image": image.asset->url }  }}
+// Query: {  "settings": *[_type == "settings"][0]{    siteName,    nav[]{ _key, label, "slug": page->slug.current },    seo{ title, description, "image": image.asset->url }  },  "page": *[_type == "page" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    hero{      background,      title,      intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },      lines[]{        _key,        text,        color,        "linkSlug": link->slug.current,        image{          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },          hotspot,          crop        }      }    },    sections[]{      _key,      _type,      _type == "frise" => {        title,        steps[]{          _key,          age,          subtitle,          tone,          text,          photos[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        }      },      _type == "capsule" => {        title,        intro,        questions,        tone,        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "onglets" => {        title,        intro,        tone,        angles[]{          _key,          title,          kind,          post->{            _id,            _type,            kind,            label,            headline,            subline,            captionTitle,            caption,            hashtags,            likes,            visuals[]{              _key,              alt,              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },              hotspot,              crop            }          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "coulisses" => {        title,        intro,        tone,        toneEnd,        regards[]{          _key,          label,          url,          kicker,          pageTitle,          note,          text,          image{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          image2{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          post->{            _id,            _type,            kind,            label,            headline,            subline,            captionTitle,            caption,            hashtags,            likes,            visuals[]{              _key,              alt,              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },              hotspot,              crop            }          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      }    },    seo{ title, description, "image": image.asset->url }  }}
 export type PAGE_VIEW_QUERY_RESULT = {
   settings: {
     siteName: string | null;
@@ -486,6 +550,96 @@ export type PAGE_VIEW_QUERY_RESULT = {
         }
       | {
           _key: string;
+          _type: "coulisses";
+          title: string | null;
+          intro: string | null;
+          tone: "blanc" | "creme" | "lilas" | "rose" | null;
+          toneEnd: "blanc" | "creme" | "lilas" | "rose" | null;
+          regards: Array<{
+            _key: string;
+            label: string | null;
+            url: string | null;
+            kicker: string | null;
+            pageTitle: string | null;
+            note: string | null;
+            text: string | null;
+            image: {
+              alt: string | null;
+              asset: {
+                _id: string;
+                url: string | null;
+                metadata: {
+                  lqip: string | null;
+                  dimensions: {
+                    width: number | null;
+                    height: number | null;
+                    aspectRatio: number | null;
+                  } | null;
+                } | null;
+              } | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+            } | null;
+            image2: {
+              alt: string | null;
+              asset: {
+                _id: string;
+                url: string | null;
+                metadata: {
+                  lqip: string | null;
+                  dimensions: {
+                    width: number | null;
+                    height: number | null;
+                    aspectRatio: number | null;
+                  } | null;
+                } | null;
+              } | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+            } | null;
+            post: {
+              _id: string;
+              _type: "post";
+              kind: "carrousel" | "post" | "reel" | "story" | "web" | null;
+              label: string | null;
+              headline: string | null;
+              subline: string | null;
+              captionTitle: string | null;
+              caption: string | null;
+              hashtags: Array<string> | null;
+              likes: number | null;
+              visuals: Array<{
+                _key: string;
+                alt: string | null;
+                asset: {
+                  _id: string;
+                  url: string | null;
+                  metadata: {
+                    lqip: string | null;
+                    dimensions: {
+                      width: number | null;
+                      height: number | null;
+                      aspectRatio: number | null;
+                    } | null;
+                  } | null;
+                } | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              }> | null;
+            } | null;
+          }> | null;
+          format: {
+            _id: string;
+            _type: "format";
+            concept: string | null;
+            objectif: string | null;
+            publication: string | null;
+            realisation: string | null;
+            declinaison: string | null;
+          } | null;
+        }
+      | {
+          _key: string;
           _type: "frise";
           title: string | null;
           steps: Array<{
@@ -524,41 +678,36 @@ export type PAGE_VIEW_QUERY_RESULT = {
             _key: string;
             title: string | null;
             kind: string | null;
-            image: {
-              alt: string | null;
-              asset: {
-                _id: string;
-                url: string | null;
-                metadata: {
-                  lqip: string | null;
-                  dimensions: {
-                    width: number | null;
-                    height: number | null;
-                    aspectRatio: number | null;
+            post: {
+              _id: string;
+              _type: "post";
+              kind: "carrousel" | "post" | "reel" | "story" | "web" | null;
+              label: string | null;
+              headline: string | null;
+              subline: string | null;
+              captionTitle: string | null;
+              caption: string | null;
+              hashtags: Array<string> | null;
+              likes: number | null;
+              visuals: Array<{
+                _key: string;
+                alt: string | null;
+                asset: {
+                  _id: string;
+                  url: string | null;
+                  metadata: {
+                    lqip: string | null;
+                    dimensions: {
+                      width: number | null;
+                      height: number | null;
+                      aspectRatio: number | null;
+                    } | null;
                   } | null;
                 } | null;
-              } | null;
-              hotspot: SanityImageHotspot | null;
-              crop: SanityImageCrop | null;
+                hotspot: SanityImageHotspot | null;
+                crop: SanityImageCrop | null;
+              }> | null;
             } | null;
-            visuals: Array<{
-              _key: string;
-              alt: string | null;
-              asset: {
-                _id: string;
-                url: string | null;
-                metadata: {
-                  lqip: string | null;
-                  dimensions: {
-                    width: number | null;
-                    height: number | null;
-                    aspectRatio: number | null;
-                  } | null;
-                } | null;
-              } | null;
-              hotspot: SanityImageHotspot | null;
-              crop: SanityImageCrop | null;
-            }> | null;
           }> | null;
           format: {
             _id: string;
@@ -582,7 +731,7 @@ export type PAGE_VIEW_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '{\n  "settings": *[_type == "settings"][0]{\n    siteName,\n    nav[]{ _key, label, "slug": page->slug.current },\n    seo{ title, description, "image": image.asset->url }\n  },\n  "page": *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    hero{\n      background,\n      title,\n      intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },\n      lines[]{\n        _key,\n        text,\n        color,\n        "linkSlug": link->slug.current,\n        image{\n          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n          hotspot,\n          crop\n        }\n      }\n    },\n    sections[]{\n      _key,\n      _type,\n      _type == "frise" => {\n        title,\n        steps[]{\n          _key,\n          age,\n          subtitle,\n          tone,\n          text,\n          photos[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        }\n      },\n      _type == "capsule" => {\n        title,\n        intro,\n        questions,\n        tone,\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "onglets" => {\n        title,\n        intro,\n        tone,\n        angles[]{\n          _key,\n          title,\n          kind,\n          image{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          visuals[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      }\n    },\n    seo{ title, description, "image": image.asset->url }\n  }\n}': PAGE_VIEW_QUERY_RESULT;
+    '{\n  "settings": *[_type == "settings"][0]{\n    siteName,\n    nav[]{ _key, label, "slug": page->slug.current },\n    seo{ title, description, "image": image.asset->url }\n  },\n  "page": *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    hero{\n      background,\n      title,\n      intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },\n      lines[]{\n        _key,\n        text,\n        color,\n        "linkSlug": link->slug.current,\n        image{\n          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n          hotspot,\n          crop\n        }\n      }\n    },\n    sections[]{\n      _key,\n      _type,\n      _type == "frise" => {\n        title,\n        steps[]{\n          _key,\n          age,\n          subtitle,\n          tone,\n          text,\n          photos[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        }\n      },\n      _type == "capsule" => {\n        title,\n        intro,\n        questions,\n        tone,\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "onglets" => {\n        title,\n        intro,\n        tone,\n        angles[]{\n          _key,\n          title,\n          kind,\n          post->{\n            _id,\n            _type,\n            kind,\n            label,\n            headline,\n            subline,\n            captionTitle,\n            caption,\n            hashtags,\n            likes,\n            visuals[]{\n              _key,\n              alt,\n              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n              hotspot,\n              crop\n            }\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "coulisses" => {\n        title,\n        intro,\n        tone,\n        toneEnd,\n        regards[]{\n          _key,\n          label,\n          url,\n          kicker,\n          pageTitle,\n          note,\n          text,\n          image{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          image2{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          post->{\n            _id,\n            _type,\n            kind,\n            label,\n            headline,\n            subline,\n            captionTitle,\n            caption,\n            hashtags,\n            likes,\n            visuals[]{\n              _key,\n              alt,\n              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n              hotspot,\n              crop\n            }\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      }\n    },\n    seo{ title, description, "image": image.asset->url }\n  }\n}': PAGE_VIEW_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

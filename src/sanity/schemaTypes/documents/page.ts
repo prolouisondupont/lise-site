@@ -46,6 +46,7 @@ export const page = defineType({
         defineArrayMember({ type: 'frise' }),
         defineArrayMember({ type: 'capsule' }),
         defineArrayMember({ type: 'onglets' }),
+        defineArrayMember({ type: 'coulisses' }),
       ],
     }),
     defineField({

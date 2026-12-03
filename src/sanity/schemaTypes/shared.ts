@@ -42,9 +42,13 @@ export const imageMember = () =>
     fields: [...imageWithAlt.fields],
   });
 
-export const formatField = () =>
+export const postField = (title: string, description: string) =>
+  defineField({ name: 'post', title, description, type: 'reference', to: [{ type: 'post' }] });
+
+export const formatField = (group?: string) =>
   defineField({
     name: 'format',
+    ...(group ? { group } : {}),
     title: 'Fiche format',
     description: 'Affichée à droite de la section. Les fiches se modifient dans « Fiches format ».',
     type: 'reference',

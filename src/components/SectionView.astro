@@ -1,22 +1,26 @@
 ---
 // Aiguillage : une section du page builder → son composant.
-import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
+import { sectionTones, type Section } from '../lib/sections';
+import type { Tone } from './Backdrop.astro';
 import Capsule from './sections/Capsule.astro';
+import Coulisses from './sections/Coulisses.astro';
 import Frise from './sections/Frise.astro';
 import Onglets from './sections/Onglets.astro';
-
-type Section = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['sections']>[number];
 
 interface Props {
   section: Section;
   animate?: boolean;
   /** Première section sous le hero. */
   first?: boolean;
+  /** Fond sur lequel finit la section précédente. */
+  previousTone?: Tone | undefined;
 }
 
-const { section, animate = true, first = false } = Astro.props;
+const { section, animate = true, first = false, previousTone } = Astro.props;
+const flush = previousTone === sectionTones(section).start;
 ---
 
 {section._type === 'frise' && <Frise section={section} animate={animate} first={first} />}
 {section._type === 'capsule' && <Capsule section={section} animate={animate} first={first} />}
-{section._type === 'onglets' && <Onglets section={section} animate={animate} first={first} />}
+{section._type === 'onglets' && <Onglets section={section} animate={animate} first={first} flush={flush} />}
+{section._type === 'coulisses' && <Coulisses section={section} animate={animate} first={first} flush={flush} />}

@@ -1,0 +1,168 @@
+---
+// Carrousel Instagram (simulé) — Figma 110:2587 : 300 × 375, points dessous. Se fait glisser comme sur
+// mobile (défilement natif aimanté), au doigt, à la souris, au clavier ou avec les points.
+import PostVisual from './PostVisual.astro';
+import type { PostData } from '../lib/sections';
+
+interface Props {
+  post: PostData;
+  label: string;
+}
+
+const { post, label } = Astro.props;
+const visuals = (post.visuals ?? []).filter((visual) => visual.asset);
+---
+
+<div class="carousel" data-carousel>
+  <div class="carousel__view" data-carousel-view role="group" aria-label={label} tabindex="0">
+    {
+      visuals.map((visual, index) => (
+        <div class="carousel__slide">
+          <PostVisual
+            image={visual}
+            label={index === 0 ? post.label : null}
+            headline={index === 0 ? post.headline : null}
+            subline={index === 0 ? post.subline : null}
+            tint="rgb(202 173 255 / 0.6)"
+          />
+        </div>
+      ))
+    }
+  </div>
+  {
+    visuals.length > 1 && (
+      <div class="carousel__dots">
+        {visuals.map((_, index) => (
+          <button
+            class="carousel__dot"
+            type="button"
+            aria-label={`Visuel ${index + 1} sur ${visuals.length}`}
+            aria-current={index === 0 ? 'true' : undefined}
+          />
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const view = carousel.querySelector<HTMLElement>('[data-carousel-view]');
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('.carousel__dot')];
+    if (!view) return;
+    const go = (index: number) => view.scrollTo({ left: index * view.clientWidth, behavior: 'smooth' });
+
+    let frame = 0;
+    view.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const current = Math.round(view.scrollLeft / view.clientWidth);
+          dots.forEach((dot, index) => {
+            if (index === current) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+          });
+        });
+      },
+      { passive: true },
+    );
+    dots.forEach((dot, index) => dot.addEventListener('click', () => go(index)));
+
+    // Glisser à la souris (le doigt défile déjà nativement).
+    view.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      const startX = event.clientX;
+      const startLeft = view.scrollLeft;
+      view.setPointerCapture(event.pointerId);
+      view.classList.add('is-dragging');
+      const move = (e: PointerEvent) => {
+        view.scrollLeft = startLeft - (e.clientX - startX);
+      };
+      const end = (e: PointerEvent) => {
+        view.removeEventListener('pointermove', move);
+        view.removeEventListener('pointerup', end);
+        view.removeEventListener('pointercancel', end);
+        const moved = e.clientX - startX;
+        const from = Math.round(startLeft / view.clientWidth);
+        const step = Math.abs(moved) > view.clientWidth * 0.15 ? -Math.sign(moved) : 0;
+        go(Math.min(Math.max(from + step, 0), view.children.length - 1));
+        // L'aimantation revient une fois le visuel en place.
+        setTimeout(() => view.classList.remove('is-dragging'), 450);
+      };
+      view.addEventListener('pointermove', move);
+      view.addEventListener('pointerup', end);
+      view.addEventListener('pointercancel', end);
+    });
+  });
+</script>
+
+<style>
+  .carousel {
+    display: grid;
+    justify-items: center;
+    gap: 0.4375rem;
+  }
+
+  .carousel__view {
+    display: flex;
+    inline-size: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-photo);
+    box-shadow: 0 16px 30px rgb(43 9 92 / 0.12);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+  }
+
+  .carousel__view::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel__view.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .carousel__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .carousel__dots {
+    display: flex;
+  }
+
+  /* Point de 8 px, zone de clic plus large ; 16 px d'un point à l'autre (maquette). */
+  .carousel__dot {
+    display: grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .carousel__dot::before {
+    content: '';
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background-color: var(--rose-the);
+    transition:
+      background-color var(--duration-base),
+      scale var(--duration-base) var(--ease-bounce);
+  }
+
+  .carousel__dot[aria-current]::before {
+    background-color: var(--violet-intense);
+  }
+
+  .carousel__dot:hover::before {
+    scale: 1.3;
+  }
+</style>

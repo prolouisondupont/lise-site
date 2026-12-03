@@ -1,10 +1,7 @@
 ---
 // Fiche format — Figma 69:744 (Danser) / 69:783 + 69:784 (Regarder). Intitulés en gras ; le premier est
 // surligné au scroll, puis le surligneur suit la ligne survolée (souris).
-import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
-
-type Section = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['sections']>[number];
-type Format = NonNullable<Extract<Section, { _type: 'capsule' }>['format']>;
+import type { Format } from '../lib/sections';
 
 interface Props {
   format: Format;

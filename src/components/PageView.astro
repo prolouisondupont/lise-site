@@ -14,6 +14,7 @@ import SectionView from './SectionView.astro';
 import HeroInner from './sections/HeroInner.astro';
 import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
+import { sectionTones } from '../lib/sections';
 import { PAGES, type PageSlug } from '../lib/routes';
 
 interface Props {
@@ -35,7 +36,8 @@ const next = links[(links.findIndex((link) => link.current) + 1) % links.length]
 const hero = data.page?.hero;
 const hasHero = Boolean(hero?.title || hero?.lines?.some((line) => line.text));
 const background = (stegaClean(hero?.background) || 'aube') as GradientVariant;
-const [first, ...rest] = data.page?.sections ?? [];
+const sections = data.page?.sections ?? [];
+const [first, ...rest] = sections;
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
 const animate = !draftMode;
 ---
@@ -69,8 +71,8 @@ const animate = !draftMode;
               )}
               {first && <SectionView section={first} animate={animate} first={hasHero} />}
             </div>
-            {rest.map((section) => (
-              <SectionView section={section} animate={animate} />
+            {rest.map((section, index) => (
+              <SectionView section={section} animate={animate} previousTone={sectionTones(sections[index]!).end} />
             ))}
           </main>
           {next && <PageFooter next={next} />}

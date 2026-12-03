@@ -1,0 +1,162 @@
+---
+// Téléphone « compte Instagram du CCNT » (simulé) — Figma 110:2294 : 340 × 700, coins 44.
+// Les publications sont empilées dans le fil ; la variable --i (posée par le parent) fait défiler
+// le fil jusqu'à celle qui est choisie.
+import PostVisual from './PostVisual.astro';
+import type { PostData } from '../lib/sections';
+
+interface Props {
+  posts: PostData[];
+}
+
+const { posts } = Astro.props;
+---
+
+<figure class="phone">
+  <div class="phone__screen">
+    <p class="phone__time" aria-hidden="true">9:41</p>
+    <div class="phone__feed">
+      <div class="phone__track">
+        {
+          posts.map((post) => (
+            <article class="phone__post">
+              <p class="phone__account">
+                <img src="/maquettes/ccnt-avatar.png" width="29" height="29" alt="" loading="lazy" />
+                ccntours
+              </p>
+              <PostVisual
+                image={post.visuals?.[0]}
+                label={post.label}
+                headline={post.headline}
+                subline={post.subline}
+              />
+              <div class="phone__actions" aria-hidden="true">
+                <svg viewBox="0 0 24.93 24.93"><path d="M12.47 20.78s-7.28-4.57-7.28-10.39a4.16 4.16 0 0 1 7.28-2.7 4.16 4.16 0 0 1 7.27 2.7c0 5.82-7.27 10.39-7.27 10.39Z" stroke-linejoin="round" /></svg>
+                <svg viewBox="0 0 24.93 24.93"><path d="M20.78 20.78l-2.5-2.29m2.5-6.54a8.84 8.84 0 1 1-3.12-6.76 8.84 8.84 0 0 1 3.12 6.76Z" stroke-linecap="round" /></svg>
+                <svg viewBox="0 0 24.93 24.93"><path d="M21.82 3.12 10.7 14.23m0 0-6.54-2.8 17.66-8.31-7.28 18.7-3.11-7.28-.73-.31Z" stroke-linejoin="round" /></svg>
+                <svg class="phone__save" viewBox="0 0 24.93 24.93"><path d="M6.23 3.12H18.7v18.7l-6.23-4.68-6.24 4.68V3.12Z" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="phone__caption">
+                {typeof post.likes === 'number' && <p class="phone__likes">{post.likes} J’aime</p>}
+                {post.captionTitle && <p class="phone__caption-title">{post.captionTitle}</p>}
+                {post.caption && <p>{post.caption}</p>}
+                {post.hashtags?.length ? <p class="phone__tags">{post.hashtags.map((tag) => `#${tag}`).join(' ')}</p> : null}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <figcaption class="phone__mention t-legende">Proposition — maquette</figcaption>
+</figure>
+
+<style>
+  .phone {
+    inline-size: min(100%, 21.25rem); /* 340 px */
+    margin: 0;
+  }
+
+  .phone__screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    block-size: 43.75rem; /* 700 px */
+    overflow: hidden;
+    border-radius: 44px;
+    background-color: var(--blanc);
+    box-shadow: 0 5px 60px -20px var(--encre);
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+
+  .phone__time {
+    flex: none;
+    padding: 14px 20px 7px;
+    font-weight: 600;
+  }
+
+  .phone__feed {
+    flex: 1;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .phone__track {
+    display: grid;
+    grid-auto-rows: 100%;
+    block-size: 100%;
+    transform: translateY(calc(var(--i, 0) * -100%));
+    transition: transform 0.9s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+
+  .phone__post {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .phone__account {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px 11px;
+    font-size: 13.6px;
+    font-weight: 600;
+  }
+
+  .phone__account img {
+    border-radius: 50%;
+  }
+
+  .phone__post :global(.post-visual) {
+    flex: none;
+  }
+
+  .phone__actions {
+    flex: none;
+    display: flex;
+    gap: 11px;
+    padding: 12px 13px 10px;
+  }
+
+  .phone__actions svg {
+    inline-size: 25px;
+    block-size: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .phone__save {
+    margin-inline-start: auto;
+  }
+
+  .phone__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-inline: 14px;
+  }
+
+  .phone__likes {
+    font-weight: 600;
+  }
+
+  .phone__caption-title {
+    text-transform: uppercase;
+  }
+
+  .phone__mention {
+    margin-block-start: 1rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phone__track {
+      transition: none;
+    }
+  }
+</style>

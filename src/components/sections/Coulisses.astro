@@ -1,0 +1,322 @@
+---
+// « Coulisses en scène » — Figma 108:2086 → 110:2588 (test du 2026-12-03) : bascule entre deux regards,
+// page du spectacle dans un navigateur, carrousel Instagram posé dessus, fiche format à droite.
+// Le fond change à mi-hauteur de la page web (blanc → crème).
+//
+// La bascule est un groupe de boutons radio : flèches du clavier, fonctionne sans JavaScript (:has).
+// Effet : la page et le carrousel du regard choisi reviennent au premier plan, l'un après l'autre.
+import type { SectionOf } from '../../lib/sections';
+import { sectionTones } from '../../lib/sections';
+import Backdrop from '../Backdrop.astro';
+import Browser from '../Browser.astro';
+import Carousel from '../Carousel.astro';
+import Fiche from '../Fiche.astro';
+import TellText from '../TellText.astro';
+import TellTitle from '../TellTitle.astro';
+
+interface Props {
+  section: SectionOf<'coulisses'>;
+  animate?: boolean;
+  first?: boolean;
+  /** Même fond que la section précédente. */
+  flush?: boolean;
+}
+
+const { section, animate = true, first = false, flush = false } = Astro.props;
+const titleId = `coulisses-${section._key}`;
+const told = animate && 'is-told tell-on-scroll';
+const tones = sectionTones(section);
+const blocks = section.intro ? [{ children: [{ text: section.intro }] }] : [];
+const regards = (section.regards ?? []).filter((regard) => regard.label);
+---
+
+<section class="coulisses" data-coulisses aria-labelledby={titleId}>
+  {!first && <Backdrop tone={tones.start} flush={flush} />}
+
+  <div class="column">
+    <h2 id={titleId} class:list={['t-section', told]} data-reveal>
+      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
+    </h2>
+    {
+      blocks.length > 0 && (
+        <div class:list={['coulisses__intro t-recit', told]} data-reveal>
+          <TellText blocks={blocks} pace={0.6} />
+        </div>
+      )
+    }
+
+    <div class="coulisses__zone">
+      {
+        regards.length > 1 && (
+          <fieldset class="toggle" style={`--n: ${regards.length}`}>
+            <legend class="visually-hidden">Choisir un regard</legend>
+            <span class="toggle__thumb" aria-hidden="true" />
+            {regards.map((regard, index) => (
+              <label class="toggle__option">
+                <input type="radio" name={titleId} value={index} data-i={index} checked={index === 0} />
+                <span>{regard.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        )
+      }
+
+      <div class="coulisses__body">
+        <div class="coulisses__fold">
+          {tones.end !== tones.start && <Backdrop tone={tones.end} />}
+        </div>
+
+        <div class:list={['coulisses__stage', told]} data-reveal>
+          <div class="coulisses__scenes told-photo">
+            {
+              regards.map((regard, index) => (
+                <div class="scene" data-scene={index}>
+                  <div class="scene__browser">
+                    <Browser page={regard} />
+                  </div>
+                  {regard.post && (
+                    <div class="scene__post">
+                      <Carousel post={regard.post} label={`Carrousel Instagram — ${regard.label}`} />
+                    </div>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+          <p class="coulisses__mention t-legende">Proposition — maquette</p>
+        </div>
+
+        {section.format && <Fiche format={section.format} animate={animate} />}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revealIn } from '../../lib/reveal';
+  document.querySelectorAll<HTMLElement>('[data-coulisses]').forEach(revealIn);
+</script>
+
+<style>
+  .coulisses {
+    position: relative;
+    padding-block: clamp(4rem, 8.6vw, 7.75rem) 2rem;
+  }
+
+  .coulisses__intro {
+    max-inline-size: 42.75rem;
+    margin-block-start: clamp(1.5rem, 2.222vw, 2rem);
+  }
+
+  .coulisses__zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block-start: clamp(3rem, 7.29vw, 6.5625rem);
+  }
+
+  .coulisses__body {
+    position: relative;
+    display: grid;
+    gap: 3.5rem;
+    inline-size: 100%;
+    margin-block-start: clamp(2rem, 3.333vw, 3rem);
+  }
+
+  /* Le second fond arrive à mi-hauteur de la page web. */
+  .coulisses__fold {
+    position: absolute;
+    inset-block: 18.5rem -2rem;
+    inset-inline: 0;
+  }
+
+  /* ---- Bascule : 52 px de haut, pastille encre qui glisse ---- */
+  .toggle {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    min-inline-size: 0;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: rgb(71 0 152 / 0.1);
+  }
+
+  .toggle__thumb {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    z-index: -1;
+    inline-size: calc((100% - 8px) / var(--n));
+    border-radius: var(--radius-pill);
+    background-color: var(--encre);
+    transform: translateX(calc(var(--i, 0) * 100%));
+    transition: transform 0.6s var(--ease-bounce);
+  }
+
+  .toggle__option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 44px;
+    padding-inline: clamp(0.75rem, 1.53vw, 1.375rem);
+    font-family: var(--font-display);
+    font-size: clamp(0.6875rem, 0.6rem + 0.35vw, 0.875rem);
+    line-height: 1;
+    letter-spacing: var(--tracking-nav);
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.35s;
+  }
+
+  .toggle__option:has(:checked) {
+    color: var(--rose-pale);
+  }
+
+  .toggle__option input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .toggle__option:has(:focus-visible) {
+    border-radius: var(--radius-pill);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .coulisses__zone:has(.toggle [data-i='1']:checked) {
+    --i: 1;
+  }
+  .coulisses__zone:has(.toggle [data-i='2']:checked) {
+    --i: 2;
+  }
+
+  /* ---- Scènes superposées : une seule visible ---- */
+  .coulisses__scenes {
+    display: grid;
+  }
+
+  .scene {
+    position: relative;
+    grid-area: 1 / 1;
+    display: grid;
+    justify-items: end;
+  }
+
+  .scene:not([data-scene='0']),
+  .coulisses__zone:has(.toggle [data-i='1']:checked) .scene:not([data-scene='1']),
+  .coulisses__zone:has(.toggle [data-i='2']:checked) .scene:not([data-scene='2']) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .coulisses__zone:has(.toggle [data-i='1']:checked) .scene[data-scene='1'],
+  .coulisses__zone:has(.toggle [data-i='2']:checked) .scene[data-scene='2'] {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .scene__browser {
+    inline-size: 100%;
+  }
+
+  .scene__post {
+    inline-size: min(72%, 18.75rem);
+    margin-block-start: -2.5rem;
+  }
+
+  .coulisses__mention {
+    margin-block-start: 1rem;
+  }
+
+  /* Chaque pièce quitte la scène et y revient avec un léger décalage. */
+  @media (prefers-reduced-motion: no-preference) {
+    .scene {
+      transition: visibility 0.45s;
+    }
+    .scene__browser,
+    .scene__post {
+      transition:
+        opacity 0.4s var(--ease-out),
+        transform 0.75s var(--ease-bounce);
+    }
+    .scene__post {
+      transition-delay: 0.1s;
+    }
+
+    .scene:not([data-scene='0']) .scene__browser,
+    .coulisses__zone:has(.toggle [data-i='1']:checked) .scene:not([data-scene='1']) .scene__browser,
+    .coulisses__zone:has(.toggle [data-i='2']:checked) .scene:not([data-scene='2']) .scene__browser {
+      opacity: 0;
+      transform: translateX(-3rem) rotate(-3deg) scale(0.96);
+    }
+    .scene:not([data-scene='0']) .scene__post,
+    .coulisses__zone:has(.toggle [data-i='1']:checked) .scene:not([data-scene='1']) .scene__post,
+    .coulisses__zone:has(.toggle [data-i='2']:checked) .scene:not([data-scene='2']) .scene__post {
+      opacity: 0;
+      transform: translateX(4rem) rotate(7deg) scale(0.92);
+    }
+
+    .coulisses__zone:has(.toggle [data-i='1']:checked) .scene[data-scene='1'] :is(.scene__browser, .scene__post),
+    .coulisses__zone:has(.toggle [data-i='2']:checked) .scene[data-scene='2'] :is(.scene__browser, .scene__post) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle__thumb,
+    .toggle__option {
+      transition: none;
+    }
+  }
+
+  /* ---- Navigateur 634 px, carrousel posé en bas à droite (433 / 208 px) ---- */
+  @media (min-width: 48rem) {
+    .scene {
+      inline-size: 100%;
+      max-inline-size: 45.8125rem; /* 733 px */
+      justify-items: start;
+      padding-block-end: 7.875rem;
+    }
+
+    .scene__browser {
+      inline-size: 86.5%; /* 634 / 733 */
+    }
+
+    .scene__post {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-end: 0;
+      inline-size: 41%; /* 300 / 733 */
+      margin: 0;
+    }
+
+    /* Sous le navigateur, à gauche du carrousel. */
+    .coulisses__mention {
+      position: relative;
+      max-inline-size: 50%;
+      margin-block-start: -6rem;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .coulisses__body {
+      grid-template-columns: minmax(0, 733fr) minmax(0, 338fr);
+      column-gap: clamp(2.5rem, 5.2vw, 4.6875rem); /* 75 px */
+      align-items: start;
+    }
+
+    .coulisses__body :global(.fiche) {
+      margin-block-start: 0.875rem;
+    }
+  }
+</style>

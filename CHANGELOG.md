@@ -5,6 +5,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Regarder — test des onglets et du téléphone (Figma 108:2070, 2026-12-03)
+- « Les clés d'un spectacle » : les cartes à ouvrir deviennent quatre angles à choisir ; la publication s'affiche dans un
+  téléphone Instagram (simulé) dont le fil défile ; fond lilas qui glisse avec rebond.
+- Nouvelle section « Coulisses en scène » (`coulisses`) : bascule entre deux regards, page web du spectacle, carrousel à faire glisser.
+- Sanity : document `post` (publications, source unique), type `coulisses` ; un angle pointe vers une publication.
+- Fonds : deux sections de même couleur s'enchaînent sans bord granuleux ; un second fond peut arriver au milieu d'une section.
+
 ### Corrigé (2026-12-02)
 - Rechargement : la page revient exactement à sa position (Chrome se recalait 50 à 150 px trop bas sur un texte en cours d'animation).
 - Angles éditoriaux : la carte ouverte reste en place pendant que l'autre se referme.
