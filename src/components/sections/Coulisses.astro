@@ -81,7 +81,6 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
               ))
             }
           </div>
-          <p class="coulisses__mention t-legende">Proposition — maquette</p>
         </div>
 
         {section.format && <Fiche format={section.format} animate={animate} />}
@@ -231,9 +230,6 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
     margin-block-start: -2.5rem;
   }
 
-  .coulisses__mention {
-    margin-block-start: 1rem;
-  }
 
   /* Chaque pièce quitte la scène et y revient avec un léger décalage. */
   @media (prefers-reduced-motion: no-preference) {
@@ -296,13 +292,6 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
       inset-inline-end: 0;
       inline-size: 41%; /* 300 / 733 */
       margin: 0;
-    }
-
-    /* Sous le navigateur, à gauche du carrousel. */
-    .coulisses__mention {
-      position: relative;
-      max-inline-size: 50%;
-      margin-block-start: -6rem;
     }
   }
 

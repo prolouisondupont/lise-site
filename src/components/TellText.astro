@@ -1,5 +1,6 @@
 ---
 // Paragraphes et listes à puces racontés mot à mot (rythme suivant la ponctuation).
+// Les puces sont dessinées (::before) pour apparaître avec le premier mot de leur ligne, pas avant.
 import { tellText, type Fragment, type TellBlock, type Word } from '../lib/storytelling';
 
 interface Props {
@@ -29,7 +30,10 @@ paragraphs.forEach((words, index) => {
   groups.map(({ list, items }) => {
     const Item = list ? 'li' : 'p';
     const content = items.map((words) => (
-      <Item>
+      <Item
+        class={list ? 'told-bullet' : undefined}
+        style={list ? `--delay: ${words.find((word) => word !== null)?.delay ?? 0}ms` : undefined}
+      >
         {words.map((word) =>
           word === null ? (
             <br />
@@ -46,6 +50,6 @@ paragraphs.forEach((words, index) => {
         )}
       </Item>
     ));
-    return list ? <ul>{content}</ul> : content;
+    return list ? <ul role="list">{content}</ul> : content;
   })
 }

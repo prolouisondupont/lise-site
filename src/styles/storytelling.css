@@ -22,7 +22,8 @@
   .is-told:not(.tell-on-scroll) .told-letter {
     animation: told-letter 0.9s var(--ease-out) var(--delay, 0s) backwards;
   }
-  .is-told:not(.tell-on-scroll) .told-word {
+  .is-told:not(.tell-on-scroll) .told-word,
+  .is-told:not(.tell-on-scroll) .told-bullet::before {
     animation: told-word 0.8s var(--ease-out) var(--delay, 0s) backwards;
   }
   .is-told:not(.tell-on-scroll) .told-rise {
@@ -65,7 +66,8 @@
   .is-told.tell-on-scroll .told-letter {
     animation: told-letter 0.9s var(--ease-out) var(--delay, 0s) backwards;
   }
-  .is-told.tell-on-scroll .told-word {
+  .is-told.tell-on-scroll .told-word,
+  .is-told.tell-on-scroll .told-bullet::before {
     animation: told-word 0.8s var(--ease-out) var(--delay, 0s) backwards;
   }
   .is-told.tell-on-scroll .told-rise {
@@ -77,7 +79,8 @@
   .is-told.tell-on-scroll .told-photo {
     animation: told-photo 1.2s var(--ease-out) var(--delay, 0s) backwards;
   }
-  .is-told.tell-on-scroll:not(.is-in) :is(.told-letter, .told-word, .told-rise, .told-card, .told-photo) {
+  .is-told.tell-on-scroll:not(.is-in) :is(.told-letter, .told-word, .told-rise, .told-card, .told-photo),
+  .is-told.tell-on-scroll:not(.is-in) .told-bullet::before {
     animation-play-state: paused;
   }
 }

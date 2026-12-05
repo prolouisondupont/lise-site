@@ -61,7 +61,6 @@ const { slides, label } = Astro.props;
   <div class="deck__dots" aria-hidden="true">
     {slides.map((_, index) => <span class="deck__dot" data-dot={index} data-on={index === 0 ? '' : undefined} />)}
   </div>
-  <p class="deck__mention t-legende">Proposition — maquette</p>
 </div>
 
 <script>

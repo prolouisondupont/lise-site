@@ -7,7 +7,7 @@ Contexte projet pour Claude Code. À placer à la racine du dépôt.
 Site « CV interactif » de Lise, qui candidate au poste de **chargée de communication du CCNT** (centre chorégraphique national). Le site doit **démontrer** ce qu'elle ferait dans le poste : ses idées de formats (posts, carrousels, Reels, stories, pages web) sont présentées **mises en situation** (faux téléphone Instagram, miniatures vidéo, page spectacle dans un navigateur, plan de com en calendrier).
 
 - Pièce **fictive** servant de fil rouge : **« MUE »**, représentation le **vendredi 26 février 2027**.
-- Tout contenu simulé (compte Instagram, posts, vues) porte la mention **« Proposition — maquette »**.
+- Contenus simulés (compte Instagram, posts, vues) : **pas de mention « Proposition — maquette »** (retirée à la demande de Louison le 2026-12-05) ; les sections portent l’étiquette « Proposition de contenu » quand c’est utile.
 - Langue du site : français (`<html lang="fr">`).
 
 ## 2. Stack

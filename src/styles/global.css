@@ -113,16 +113,22 @@ a {
   }
 }
 
+/* Puces dessinées : elles suivent l'arrivée du texte (styles/storytelling.css, .told-bullet). */
 .t-recit ul {
   margin: 0;
   padding-inline-start: 1.5em;
+  list-style: none;
 }
 
 .t-recit li {
+  position: relative;
   text-wrap: wrap;
 }
 
-.t-recit li::marker {
+.t-recit li::before {
+  content: '•';
+  position: absolute;
+  inset-inline-start: -0.9em;
   color: var(--violet-intense);
 }
 

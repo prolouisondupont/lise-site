@@ -5,6 +5,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Retouches (2026-12-05)
+- Mentions « Proposition — maquette » retirées partout (téléphone, Reels, carrousels, navigateur, plan de com).
+- Listes à puces : les puces apparaissent avec le premier mot de leur ligne au lieu d'être visibles dès le chargement.
+
 ### Plan de communication (Figma 155:309, 2026-12-05)
 - Nouvelle page /plan-de-communication, hors de la nav : on y arrive par le pied de page de Raconter (puis Accueil).
 - Calendrier de février 2027 autour du Jour J de MUE : chaque jour de publication ouvre son aperçu (date, titre, visuel,
