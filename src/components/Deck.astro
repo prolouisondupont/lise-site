@@ -1,0 +1,297 @@
+---
+// Carrousel en pile de cartes — Figma 125:710 → 125:726 : visuels 400 × 500 empilés, chacun décalé et incliné
+// de 2,5° de plus. On fait glisser la carte du dessus (souris ou doigt), on clique, ou on utilise les flèches
+// du clavier : elle part en arrière de la pile. Sans JavaScript : la pile reste lisible (texte de chaque carte
+// dans la page). Sans mouvement si demandé.
+import type { SectionOf } from '../lib/sections';
+import GradientBackground from './GradientBackground.astro';
+import { urlFor } from '../sanity/lib/image';
+
+interface Props {
+  slides: NonNullable<SectionOf<'carrousel'>['slides']>;
+  label: string;
+}
+
+const { slides, label } = Astro.props;
+---
+
+<div class="deck" data-deck style={`--n: ${slides.length}`}>
+  <div
+    class="deck__stack"
+    data-deck-stack
+    role="group"
+    aria-roledescription="carrousel"
+    aria-label={label}
+    tabindex="0"
+  >
+    {
+      slides.map((slide, index) => (
+        <article
+          class="deck__card"
+          data-tone={slide.tone ?? 'rose'}
+          data-pos={index}
+          style={`--pos: ${index}`}
+          aria-label={`Visuel ${index + 1} sur ${slides.length}`}
+          aria-hidden={index === 0 ? undefined : 'true'}
+        >
+          {slide.tone === 'aube' && <GradientBackground variant="aube" />}
+          {slide.kicker && <p class="deck__kicker">{slide.kicker}</p>}
+          {slide.image?.asset && (
+            <img
+              class="deck__image"
+              src={slide.image.asset.url?.endsWith('.svg') ? slide.image.asset.url : urlFor(slide.image).width(400).url()}
+              alt={slide.image.alt ?? ''}
+              width="200"
+              height="260"
+              loading="lazy"
+              draggable="false"
+            />
+          )}
+          {slide.title && (
+            <p class:list={['deck__title', slide.titleSize === 'moyen' && 'deck__title--moyen', slide.accent && 'deck__title--accent']}>
+              {slide.title}
+            </p>
+          )}
+          {slide.text && <p class="deck__text">{slide.text}</p>}
+          {slide.footer && <p class="deck__footer">{slide.footer}</p>}
+        </article>
+      ))
+    }
+  </div>
+  <div class="deck__dots" aria-hidden="true">
+    {slides.map((_, index) => <span class="deck__dot" data-dot={index} data-on={index === 0 ? '' : undefined} />)}
+  </div>
+  <p class="deck__mention t-legende">Proposition — maquette</p>
+</div>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach((deck) => {
+    const stack = deck.querySelector<HTMLElement>('[data-deck-stack]');
+    const cards = [...deck.querySelectorAll<HTMLElement>('.deck__card')];
+    const dots = [...deck.querySelectorAll<HTMLElement>('[data-dot]')];
+    if (!stack || cards.length < 2) return;
+    const n = cards.length;
+    let top = 0; // index de la carte du dessus
+    let busy = false;
+
+    const layout = () => {
+      cards.forEach((card, index) => {
+        const pos = (index - top + n) % n;
+        card.style.setProperty('--pos', String(pos));
+        card.dataset.pos = String(pos);
+        if (pos === 0) card.removeAttribute('aria-hidden');
+        else card.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach((dot, index) => dot.toggleAttribute('data-on', index === top));
+    };
+
+    /** La carte du dessus s'envole (dans le sens du geste) puis passe derrière la pile. */
+    const next = (direction = -1) => {
+      if (busy) return;
+      const card = cards[top]!;
+      const done = () => {
+        card.classList.remove('is-leaving');
+        card.style.removeProperty('--fly');
+        card.style.removeProperty('--drag');
+        top = (top + 1) % n;
+        layout();
+        busy = false;
+      };
+      if (reducedMotion.matches) return done();
+      busy = true;
+      card.style.setProperty('--fly', String(direction));
+      card.classList.add('is-leaving');
+      setTimeout(done, 320);
+    };
+
+    const previous = () => {
+      if (busy) return;
+      top = (top - 1 + n) % n;
+      layout();
+    };
+
+    stack.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next(-1);
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') previous();
+      else return;
+      event.preventDefault();
+    });
+
+    // Glisser (souris ou doigt) ; un simple clic fait aussi avancer.
+    stack.addEventListener('pointerdown', (event) => {
+      if (busy || event.button !== 0) return;
+      const card = cards[top]!;
+      const startX = event.clientX;
+      let moved = 0;
+      stack.setPointerCapture(event.pointerId);
+      card.classList.add('is-dragging');
+      const move = (e: PointerEvent) => {
+        moved = e.clientX - startX;
+        card.style.setProperty('--drag', String(moved));
+      };
+      const end = () => {
+        stack.removeEventListener('pointermove', move);
+        stack.removeEventListener('pointerup', end);
+        stack.removeEventListener('pointercancel', end);
+        card.classList.remove('is-dragging');
+        if (Math.abs(moved) > 80 || Math.abs(moved) < 4) next(moved > 0 ? 1 : -1);
+        else card.style.removeProperty('--drag');
+      };
+      stack.addEventListener('pointermove', move);
+      stack.addEventListener('pointerup', end);
+      stack.addEventListener('pointercancel', end);
+    });
+
+    layout();
+  });
+</script>
+
+<style>
+  .deck {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  .deck__stack {
+    position: relative;
+    inline-size: min(100%, 25rem);
+    aspect-ratio: 4 / 5;
+    margin-inline-end: calc(var(--n) * 1.625rem);
+    margin-block-end: calc(var(--n) * 1.375rem);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .deck__stack:focus-visible {
+    outline-offset: 8px;
+    border-radius: 12px;
+  }
+
+  /* Pile : chaque carte 26 px à droite, 22 px plus bas et 2,5° plus inclinée que celle du dessus. */
+  .deck__card {
+    position: absolute;
+    inset: 0;
+    z-index: calc(var(--n) - var(--pos));
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 7%;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--card);
+    box-shadow: 0 10px 30px -18px rgb(43 9 92 / 0.45);
+    container-type: inline-size;
+    /* --drag : déplacement du doigt, en px (sans unité). */
+    transform: translate(calc(var(--pos) * 1.625rem + var(--drag, 0) * 1px), calc(var(--pos) * 1.375rem))
+      rotate(calc(var(--pos) * 2.5deg + var(--drag, 0) * 0.03deg));
+    transition: transform 0.6s var(--ease-bounce);
+  }
+
+  .deck__card.is-dragging {
+    transition: none;
+  }
+
+  .deck__card.is-leaving {
+    z-index: 99;
+    transform: translate(calc(var(--fly) * 120%), -3rem) rotate(calc(var(--fly) * 14deg));
+    transition: transform 0.32s var(--ease-out);
+  }
+
+  .deck__card[data-tone='rose'] {
+    --card: var(--rose-pale);
+  }
+  .deck__card[data-tone='creme'] {
+    --card: var(--creme-50);
+  }
+  .deck__card[data-tone='lilas'] {
+    --card: var(--lilas);
+  }
+  .deck__card[data-tone='aube'] {
+    --card: #e3cbcb;
+  }
+
+  .deck__card > :global(.gradient-bg) {
+    z-index: -1;
+  }
+
+  .deck__kicker,
+  .deck__footer {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .deck__footer {
+    margin-block-start: auto;
+  }
+
+  .deck__image {
+    inline-size: 50%;
+    block-size: auto;
+    margin: 4% auto 0;
+  }
+
+  .deck__title {
+    margin-block: auto 0;
+    font-family: var(--font-display);
+    font-size: 30cqi; /* 120 px sur 400 */
+    line-height: 1;
+  }
+
+  .deck__kicker + .deck__title,
+  .deck__card > .deck__title:first-child {
+    margin-block-start: 22%;
+  }
+
+  .deck__title--moyen {
+    margin-block: 0;
+    font-size: 12cqi; /* 48 px */
+  }
+
+  .deck__title--accent {
+    color: var(--violet-intense);
+  }
+
+  .deck__text {
+    margin-block-start: 2rem;
+    font-size: min(1.5rem, 6cqi);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .deck__dots {
+    display: flex;
+    gap: 8px;
+    margin-inline-end: calc(var(--n) * 1.625rem);
+  }
+
+  .deck__dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background-color: var(--rose-the);
+    transition: background-color var(--duration-base);
+  }
+
+  .deck__dot[data-on] {
+    background-color: var(--violet-intense);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deck__card {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .deck__card {
+      position: static;
+      transform: none;
+    }
+  }
+</style>

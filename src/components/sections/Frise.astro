@@ -1,5 +1,5 @@
 ---
-// Frise « La pratiquante » — Figma 69:459 → 69:490 (DA v2). Trois mises en page qui alternent
+// Frise « La pratiquante » — Figma 114:318 (DA v2, 2026-12-05). Trois mises en page qui alternent
 // (positions de la maquette, colonne de 1145 px ; unité --u), empilées sous 1024 px.
 //
 // Effets :
@@ -29,8 +29,12 @@ const { section, animate = true, first = false } = Astro.props;
 const titleId = `frise-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 
-// Formats de la maquette : 454 × 470, et 567 × 309 pour une seconde photo.
-const SQUARE = { width: 454, height: 470, widths: [454, 681, 908] };
+// Formats de la maquette (Figma 114:318) : une photo par mise en page, et 567 × 309 pour une seconde photo.
+const FIRST = [
+  { width: 337, height: 475 },
+  { width: 355, height: 367 },
+  { width: 403, height: 427 },
+].map((f) => ({ ...f, widths: [f.width, Math.round(f.width * 1.5), f.width * 2] }));
 const LANDSCAPE = { width: 567, height: 309, widths: [567, 850, 1134] };
 
 const steps = (section.steps ?? []).map((step, index) => {
@@ -44,7 +48,7 @@ const steps = (section.steps ?? []).map((step, index) => {
     layout: index % 3,
     tone: (stegaClean(step.tone) as Tone | null) ?? FRISE_TONES[index % 3]!,
     // Pas de photo : emplacement vide de la maquette.
-    frames: (photos.length ? photos : [null]).map((photo, i) => ({ photo, format: i === 0 ? SQUARE : LANDSCAPE })),
+    frames: (photos.length ? photos : [null]).map((photo, i) => ({ photo, format: i === 0 ? FIRST[index % 3]! : LANDSCAPE })),
     blocks: step.text ? [{ children: [{ text: step.text }] }] : [],
   };
 });
@@ -102,7 +106,12 @@ const steps = (section.steps ?? []).map((step, index) => {
             )}
 
             {step.frames.map(({ photo, format }, i) => (
-              <div class:list={['frise__photo', `frise__photo--${i + 1}`, told]} data-reveal data-photo>
+              <div
+                class:list={['frise__photo', `frise__photo--${i + 1}`, told]}
+                style={`--ratio: ${format.width} / ${format.height}`}
+                data-reveal
+                data-photo
+              >
                 {photo?.asset ? (
                   <img
                     class="frise__image told-photo"
@@ -139,19 +148,19 @@ const steps = (section.steps ?? []).map((step, index) => {
   const desktop = window.matchMedia('(min-width: 64rem)');
 
   // Courbes de la maquette (Figma 69:510 et 69:511), dans la colonne de 1145 px ;
-  // y = 0 en haut de la première étape, étapes à 0, 704 et 1233 px.
+  // y = 0 en haut de la première étape, étapes à 0, 704 et 1262 px (Figma 114:325 / 114:326).
   const FRAME = 1145;
-  const STEP_TOPS = [0, 704, 1233];
+  const STEP_TOPS = [0, 704, 1262];
   const CURVES: Point[][] = [
     // 12 ans → derrière la photo → 22 ans.
     [
-      [944, 146.5],
-      [944, 297.7],
-      [755, 392.8],
-      [660.5, 421.5],
-      [455.3, 439.3],
-      [45, 510.5],
-      [45, 652.5],
+      [807, 151],
+      [807, 308.5],
+      [646.4, 407.6],
+      [566.1, 437.4],
+      [391.7, 456],
+      [43, 530.1],
+      [43, 678],
     ],
     // 22 ans → derrière la photo → 26 ans.
     [
@@ -353,7 +362,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 
   .frise__photo {
     inline-size: min(86%, 28.375rem);
-    aspect-ratio: 454 / 470;
+    aspect-ratio: var(--ratio, 454 / 470);
   }
 
   .frise__photo--2 {
@@ -428,7 +437,7 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
 
     .frise__photo--1 {
-      inline-size: calc(454 * var(--u));
+      inline-size: calc(var(--pw) * var(--u));
     }
     .frise__photo--2 {
       inline-size: calc(567 * var(--u));
@@ -445,8 +454,8 @@ const steps = (section.steps ?? []).map((step, index) => {
       --h: 704;
     }
     [data-layout='0'] .frise__head {
-      --x: 831;
-      --y: 6;
+      --x: 696;
+      --y: 16;
     }
     [data-layout='0'] .frise__text {
       --x: 0;
@@ -454,8 +463,9 @@ const steps = (section.steps ?? []).map((step, index) => {
       --w: 568;
     }
     [data-layout='0'] .frise__photo--1 {
-      --x: 345;
-      --y: 200;
+      --x: 393;
+      --y: 203;
+      --pw: 337;
     }
     [data-layout='0'] .frise__photo--2 {
       --x: 0;
@@ -464,7 +474,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 
     /* Repère et texte à gauche, photo à droite. */
     [data-layout='1'] {
-      --h: 529;
+      --h: 558;
     }
     [data-layout='1'] .frise__head {
       --x: 7;
@@ -476,8 +486,9 @@ const steps = (section.steps ?? []).map((step, index) => {
       --w: 566;
     }
     [data-layout='1'] .frise__photo--1 {
-      --x: 691;
-      --y: 33;
+      --x: 681;
+      --y: 85;
+      --pw: 355;
     }
     [data-layout='1'] .frise__photo--2 {
       --x: 60;
@@ -486,24 +497,25 @@ const steps = (section.steps ?? []).map((step, index) => {
 
     /* Photo à gauche, repère et texte à droite, seconde photo dessous. */
     [data-layout='2'] {
-      --h: 820;
+      --h: 753;
     }
     [data-layout='2'] .frise__head {
       --x: 543;
-      --y: 165;
+      --y: 143;
     }
     [data-layout='2'] .frise__text {
       --x: 501;
-      --y: 317;
+      --y: 295;
       --w: 643;
     }
     [data-layout='2'] .frise__photo--1 {
-      --x: 2;
+      --x: 43;
       --y: 0;
+      --pw: 403;
     }
     [data-layout='2'] .frise__photo--2 {
-      --x: 462;
-      --y: 511;
+      --x: 543;
+      --y: 444;
     }
   }
 </style>

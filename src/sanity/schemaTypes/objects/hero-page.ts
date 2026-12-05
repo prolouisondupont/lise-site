@@ -15,6 +15,7 @@ export const BACKGROUND_VARIANTS = [
   { title: 'Lavande', value: 'lavande' },
   { title: 'Aube', value: 'aube' },
   { title: 'Rose', value: 'rose' },
+  { title: 'Rose mauve', value: 'rose-mauve' },
 ] as const;
 
 /** Les verbes n'existent que sur l'Accueil ; les pages intérieures partagent ce type sans eux. */

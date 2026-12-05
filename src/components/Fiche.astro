@@ -1,6 +1,5 @@
 ---
-// Fiche format — Figma 69:744 (Danser) / 69:783 + 69:784 (Regarder). Intitulés en gras ; le premier est
-// surligné au scroll, puis le surligneur suit la ligne survolée (souris).
+// Fiche format — Figma 114:319 / 125:1120 / 112:3030. Intitulés en gras, surlignés l'un après l'autre au scroll.
 import type { Format } from '../lib/sections';
 
 interface Props {
@@ -24,7 +23,7 @@ const rows = [
   <dl class="fiche__rows">
     {
       rows.map((row, index) => (
-        <div class="fiche__row told-rise" style={`--delay: ${150 + index * 110}ms`}>
+        <div class="fiche__row told-rise" style={`--delay: ${150 + index * 110}ms; --row: ${index}`}>
           <dt>
             <span class="fiche__label">{row.label}</span>
             {' : '}
@@ -38,6 +37,7 @@ const rows = [
 
 <style>
   .fiche__rows {
+    text-wrap: pretty;
     display: flex;
     flex-direction: column;
     gap: 1.5em;
@@ -49,6 +49,15 @@ const rows = [
     letter-spacing: -0.019em;
   }
 
+  @media (min-width: 48rem) {
+    .fiche__rows {
+      text-align: justify;
+    }
+    .fiche__row {
+      text-wrap: wrap;
+    }
+  }
+
   .fiche__row dt,
   .fiche__row dd {
     display: inline;
@@ -57,30 +66,17 @@ const rows = [
 
   .fiche__label {
     font-weight: 700;
-    background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 0 1em no-repeat;
-    transition: background-size 0.5s var(--ease-out);
+    background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 100% 1em no-repeat;
+    transition: background-size 0.6s var(--ease-out) var(--delay, 0s);
   }
 
-  .fiche__row:first-child .fiche__label {
-    background-size: 100% 1em;
-  }
-
-  /* Le trait de surligneur part quand la fiche apparaît. */
+  /* Le surligneur passe sur chaque intitulé, l'un après l'autre, quand la fiche apparaît. */
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .fiche.is-told:not(.is-in) .fiche__row:first-child .fiche__label {
+    .fiche.is-told:not(.is-in) .fiche__label {
       background-size: 0 1em;
     }
-    .fiche.is-told.is-in:not(:hover) .fiche__row:first-child .fiche__label {
-      transition-delay: 0.7s;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .fiche__rows:has(.fiche__row:hover) .fiche__row:not(:hover) .fiche__label {
-      background-size: 0 1em;
-    }
-    .fiche__rows .fiche__row:hover .fiche__label {
-      background-size: 100% 1em;
+    .fiche.is-told .fiche__row:nth-child(n) .fiche__label {
+      --delay: calc(0.5s + var(--row, 0) * 0.18s);
     }
   }
 

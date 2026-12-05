@@ -51,10 +51,10 @@ export const post = defineType({
     defineField({
       name: 'label',
       title: 'Étiquette',
-      description: 'Bandeau rouge sur le premier visuel : « À la rencontre de ».',
+      description: 'Bandeau rouge sur le premier visuel : « À la rencontre de ». Pour un Reel : la phrase en sous-titre.',
       type: 'string',
       group: 'visuel',
-      validation: (rule) => rule.max(28),
+      validation: (rule) => rule.max(40),
     }),
     defineField({
       name: 'headline',
@@ -69,6 +69,13 @@ export const post = defineType({
       type: 'string',
       group: 'visuel',
       validation: (rule) => rule.max(40),
+    }),
+    defineField({
+      name: 'credit',
+      title: 'Crédit photo',
+      description: 'Affiché en petit sur le visuel : « ©Julien Reyes ».',
+      type: 'string',
+      group: 'visuel',
     }),
     defineField({ name: 'captionTitle', title: 'Première ligne de la légende', type: 'string', group: 'legende' }),
     defineField({ name: 'caption', title: 'Légende', type: 'text', rows: 5, group: 'legende' }),

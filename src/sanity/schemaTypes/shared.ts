@@ -65,8 +65,8 @@ export const introField = () =>
     ],
   });
 
-export const postField = (title: string, description: string) =>
-  defineField({ name: 'post', title, description, type: 'reference', to: [{ type: 'post' }] });
+export const postField = (title: string, description: string, name = 'post') =>
+  defineField({ name, title, description, type: 'reference', to: [{ type: 'post' }] });
 
 export const formatField = (group?: string) =>
   defineField({

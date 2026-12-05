@@ -31,6 +31,10 @@ export function sectionTones(section: Section): { start: Tone; end: Tone } {
       const tone = clean(section.tone, 'blanc');
       return { start: tone, end: tone };
     }
+    case 'carrousel': {
+      const tone = clean(section.tone, 'blanc');
+      return { start: tone, end: tone };
+    }
     case 'coulisses': {
       const start = clean(section.tone, 'blanc');
       return { start, end: clean(section.toneEnd, start) };

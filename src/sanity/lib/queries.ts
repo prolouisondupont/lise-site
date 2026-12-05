@@ -53,11 +53,43 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
         intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
         questions,
         tag,
+        work{
+          title,
+          subtitle,
+          credit,
+          image{
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
+          }
+        },
+        "reel": reel->{
+          _id,
+          _type,
+          kind,
+          label,
+          headline,
+          subline,
+          credit,
+          captionTitle,
+          caption,
+          hashtags,
+          likes,
+          visuals[]{
+            _key,
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
+          }
+        },
         tone,
         format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
       },
       _type == "onglets" => {
         title,
+        tag,
         intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
         tone,
         angles[]{
@@ -71,6 +103,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
             label,
             headline,
             subline,
+            credit,
             captionTitle,
             caption,
             hashtags,
@@ -88,6 +121,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "coulisses" => {
         title,
+        tag,
         intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
         tone,
         toneEnd,
@@ -118,6 +152,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
             label,
             headline,
             subline,
+            credit,
             captionTitle,
             caption,
             hashtags,
@@ -132,6 +167,22 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           }
         },
         format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+      },
+      _type == "carrousel" => {
+        title,
+        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        tone,
+        slides[]{
+          _key,
+          tone,
+          kicker,
+          title,
+          titleSize,
+          accent,
+          text,
+          footer,
+          image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }
+        }
       }
     },
     seo{ title, description, "image": image.asset->url }

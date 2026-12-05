@@ -12,7 +12,7 @@ import DotPanel from '../DotPanel.astro';
 import Fiche from '../Fiche.astro';
 import Phone from '../Phone.astro';
 import TellText from '../TellText.astro';
-import TellTitle from '../TellTitle.astro';
+import SectionHeading from '../SectionHeading.astro';
 
 interface Props {
   section: SectionOf<'onglets'>;
@@ -36,12 +36,10 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
   {!first && <Backdrop tone={tone} flush={flush} />}
 
   <div class="column">
-    <h2 id={titleId} class:list={['t-section', told]} data-reveal>
-      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
-    </h2>
+    <SectionHeading id={titleId} title={section.title ?? ''} tag={section.tag} animate={animate} />
     {
       blocks.length > 0 && (
-        <div class:list={['onglets__intro t-recit t-recit--serre', told]} data-reveal>
+        <div class:list={['onglets__intro t-recit t-recit--serre t-recit--20', told]} data-reveal>
           <TellText blocks={blocks} pace={0.6} />
         </div>
       )
@@ -125,7 +123,7 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
   }
 
   .onglets__intro {
-    max-inline-size: 42.75rem; /* 684 px */
+    max-inline-size: 62.5rem; /* 1000 px */
     margin-block-start: clamp(1.5rem, 2.222vw, 2rem);
   }
 

@@ -47,6 +47,7 @@ export const page = defineType({
         defineArrayMember({ type: 'capsule' }),
         defineArrayMember({ type: 'onglets' }),
         defineArrayMember({ type: 'coulisses' }),
+        defineArrayMember({ type: 'carrousel' }),
       ],
     }),
     defineField({

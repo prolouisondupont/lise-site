@@ -12,7 +12,7 @@ import Browser from '../Browser.astro';
 import Carousel from '../Carousel.astro';
 import Fiche from '../Fiche.astro';
 import TellText from '../TellText.astro';
-import TellTitle from '../TellTitle.astro';
+import SectionHeading from '../SectionHeading.astro';
 
 interface Props {
   section: SectionOf<'coulisses'>;
@@ -34,12 +34,10 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
   {!first && <Backdrop tone={tones.start} flush={flush} />}
 
   <div class="column">
-    <h2 id={titleId} class:list={['t-section', told]} data-reveal>
-      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
-    </h2>
+    <SectionHeading id={titleId} title={section.title ?? ''} tag={section.tag} animate={animate} />
     {
       blocks.length > 0 && (
-        <div class:list={['coulisses__intro t-recit t-recit--serre', told]} data-reveal>
+        <div class:list={['coulisses__intro t-recit t-recit--serre t-recit--20', told]} data-reveal>
           <TellText blocks={blocks} pace={0.6} />
         </div>
       )
@@ -104,7 +102,7 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
   }
 
   .coulisses__intro {
-    max-inline-size: 42.75rem;
+    max-inline-size: 75.5rem; /* 1208 px */
     margin-block-start: clamp(1.5rem, 2.222vw, 2rem);
   }
 

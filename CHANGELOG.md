@@ -5,6 +5,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Danser, Regarder, Raconter — maquettes du 2026-12-05 (Figma 114:318, 108:2070, 112:2795)
+- **Raconter** : hero « Rose mauve » ; section « Je repars avec » (carte de l'œuvre, Reel, fiche) ; section « Histoires de danse »
+  (nouveau type `carrousel` : pile de visuels à faire glisser, clic, flèches du clavier).
+- **Danser** : nouvelles photos (12 et 22 ans), positions et courbe de la frise reprises ; « La scène aux amateur.ices » :
+  questions en ligne, Reel et fiche sur le panneau à points.
+- **Regarder** : nouveaux angles et post « Michèle Murray » dans le téléphone, étiquettes « Proposition de contenu »,
+  textes à 20 px, fiches à jour.
+- Composants `Reel`, `Deck`, `SectionHeading` ; crédit photo sur les visuels ; fiches : tous les intitulés surlignés.
+- Chapeaux des heros justifiés. Sanity : capsule avec œuvre et Reel, publication avec crédit, étiquette sur les angles et coulisses.
+
 ### Textes (2026-12-03)
 - Danser, « La pratiquante » : textes de 22 et 26 ans (Figma 114:318).
 - Danser, « La scène aux amateur.ices » : nouveau texte sur toute la largeur, étiquette « Proposition de contenu ».

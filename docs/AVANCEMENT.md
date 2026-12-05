@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-03** · Version 0.1.1 · Étape : Regarder, test onglets + téléphone + coulisses (Figma 108:2070).
+> **Dernière mise à jour : 2026-12-05** · Version 0.1.1 · Étape : les trois pages intérieures suivent les maquettes du 2026-12-05.
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -120,6 +120,10 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   - Étiquette rouge #D8392F (maquette #E7463D, 3,9:1). Interface simulée en police système (maquette : Inter).
   - Démo, à remplacer : 4 angles identiques (une photo sur deux change), textes « Nina Morel », regard de l'artiste sans maquette
     (même page, photos inversées), chapeau de Regarder, fiche des clés.
+- [x] **Raconter** (Figma 112:2795) : hero dégradé « Rose mauve » (Rose décalé de 870 px, comme la maquette).
+  - **01 « Je repars avec »** (`capsule` avec œuvre) : carte « Suspended Chorus » (©Andrea Macchia), Reel simulé, fiche.
+  - **02 Histoires de danse** (`carrousel`) : 4 visuels en pile (dégradé, rose, crème + pictogramme, lilas) ; glisser, clic ou flèches
+    pour passer au suivant. Polices de la maquette (Host Grotesk, Newsreader) remplacées par Apfel / Kalice.
 - [x] **Pied de page** (Figma 69:468) : nom + page suivante (dans l'ordre du menu), pages intérieures.
 - Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`, `lib/reveal.ts`.
 - **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans (la photo de 12 ans et un nouveau placement sont dans Figma 114:318, pas encore intégrés) ; « Pourquoi dansez-vous ? » × 3 ; chapeau

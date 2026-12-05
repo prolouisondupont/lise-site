@@ -9,11 +9,12 @@ interface Props {
   label?: string | null;
   headline?: string | null;
   subline?: string | null;
+  credit?: string | null;
   /** Voile de couleur, en multiplication. */
   tint?: string;
 }
 
-const { image, label, headline, subline, tint = 'rgb(232 169 210 / 0.35)' } = Astro.props;
+const { image, label, headline, subline, credit, tint = 'rgb(232 169 210 / 0.35)' } = Astro.props;
 const RATIO = 4 / 5;
 ---
 
@@ -37,11 +38,16 @@ const RATIO = 4 / 5;
   {
     (headline || subline) && (
       <div class="post-visual__text">
-        {headline && <p class="post-visual__headline">{headline}</p>}
+        {headline && (
+          <p class="post-visual__headline" style={`--len: ${Math.max(10, headline.length)}`}>
+            {headline}
+          </p>
+        )}
         {subline && <p class="post-visual__subline">{subline}</p>}
       </div>
     )
   }
+  {credit && <p class="post-visual__credit">{credit}</p>}
 </div>
 
 <style>
@@ -93,9 +99,21 @@ const RATIO = 4 / 5;
     color: #50bbce;
   }
 
+  /* Maquette : encre sur la photo ; blanc pour rester lisible sur les photos sombres. */
+  .post-visual__credit {
+    position: absolute;
+    inset-block-end: 4px;
+    inset-inline-end: 6px;
+    z-index: 2;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 12px;
+  }
+
   .post-visual__headline {
     font-family: var(--font-display);
-    font-size: min(48px, 16cqi);
+    /* 48 px, réduit pour que les noms longs tiennent sur une ligne (« Michèle Murray »). */
+    font-size: min(48px, (100cqi - 26px) / (var(--len) * 0.47));
+    white-space: nowrap;
     line-height: 1;
   }
 

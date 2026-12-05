@@ -101,6 +101,13 @@ a {
   font-weight: 700;
 }
 
+/* Présentations de Regarder : 20 px (maquette). */
+@media (min-width: 48rem) {
+  .t-recit--20 {
+    font-size: 1.25rem;
+  }
+}
+
 .t-recit ul {
   margin: 0;
   padding-inline-start: 1.5em;

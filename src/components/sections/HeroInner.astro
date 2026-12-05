@@ -48,8 +48,15 @@ const { end } = tellTitle(stegaClean(title));
     margin-inline-start: -0.01em;
   }
 
+  /* Justifié (maquettes du 2026-12-05). */
   .hero-inner__intro {
-    max-inline-size: 47.5rem; /* 760 px */
+    max-inline-size: 52.5rem; /* 841 px */
+  }
+
+  @media (min-width: 48rem) {
+    .hero-inner__intro {
+      text-align: justify;
+    }
   }
 
   /* Petits écrans : le retour à la ligne voulu ferait deux lignes orphelines. */

@@ -27,7 +27,7 @@ Avant d'utiliser une API Astro, Sanity, Vercel ou Supabase, **vérifier la docum
 Fichier : https://www.figma.com/design/RDPIuKVZb1aeO2bza9b2Ke/Lise---Site
 
 - Page **Structure** : wireframes low-fi (référence de structure) et maquettes mid-fi validées :
-  - Accueil : node `69:1012` · Danser : `69:454` · Regarder : `108:2070` (test en cours) · Raconter : à venir
+  - Accueil : node `69:1012` · Danser : `69:454` · Regarder : `108:2070` · Raconter : `112:2795` (Danser à jour : `114:318`)
 - Page **Style Guide v2** : typographie (`77:36`), couleurs (`78:57`), rythme des fonds et matières (`80:60`),
   variables Figma (collection « Couleurs »). Le style guide v1 est archivé (`77:35`).
 

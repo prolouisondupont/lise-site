@@ -1,8 +1,8 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { CommentIcon } from '@sanity/icons/Comment';
-import { formatField, introField, toneField, toneTitle } from '../shared';
+import { formatField, imageWithAlt, introField, postField, toneField, toneTitle } from '../shared';
 
-/** Capsule : un titre, une présentation, des cartes questions et une fiche format. */
+/** Capsule : un titre, une présentation, des questions ou une œuvre, un Reel et une fiche format. */
 export const capsule = defineType({
   name: 'capsule',
   title: 'Capsule',
@@ -32,6 +32,20 @@ export const capsule = defineType({
       of: [defineArrayMember({ type: 'string' })],
       validation: (rule) => rule.max(6),
     }),
+    defineField({
+      name: 'work',
+      title: 'Œuvre',
+      description: 'Carte d’un spectacle à gauche du téléphone (facultatif).',
+      type: 'object',
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({ name: 'image', title: 'Photo', ...imageWithAlt, fields: [...imageWithAlt.fields] }),
+        defineField({ name: 'title', title: 'Titre', type: 'string' }),
+        defineField({ name: 'subtitle', title: 'Chorégraphe', type: 'string' }),
+        defineField({ name: 'credit', title: 'Crédit photo', type: 'string' }),
+      ],
+    }),
+    postField('Reel', 'Vidéo verticale simulée, affichée dans un téléphone (publication de type Reel).', 'reel'),
     formatField(),
     toneField('creme'),
   ],

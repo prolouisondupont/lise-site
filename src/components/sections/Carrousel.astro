@@ -1,0 +1,91 @@
+---
+// Carrousel « Histoires de danse » — Figma 125:708 → 125:739 : texte à gauche, pile de visuels à droite,
+// panneau à points derrière. Effet : la pile se fait glisser carte par carte (Deck).
+import type { SectionOf } from '../../lib/sections';
+import { sectionTones } from '../../lib/sections';
+import Backdrop from '../Backdrop.astro';
+import Deck from '../Deck.astro';
+import DotPanel from '../DotPanel.astro';
+import TellText from '../TellText.astro';
+import TellTitle from '../TellTitle.astro';
+
+interface Props {
+  section: SectionOf<'carrousel'>;
+  animate?: boolean;
+  first?: boolean;
+  flush?: boolean;
+}
+
+const { section, animate = true, first = false, flush = false } = Astro.props;
+const titleId = `carrousel-${section._key}`;
+const told = animate && 'is-told tell-on-scroll';
+const tone = sectionTones(section).start;
+const blocks = Array.isArray(section.intro) ? section.intro : [];
+const slides = section.slides ?? [];
+---
+
+<section class="carrousel" data-carrousel aria-labelledby={titleId}>
+  {!first && <Backdrop tone={tone} flush={flush} />}
+  <div class="column carrousel__inner">
+    <DotPanel class="carrousel__panel" />
+    <h2 id={titleId} class:list={['t-section carrousel__title', told]} data-reveal>
+      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
+    </h2>
+    <div class="carrousel__body">
+      {
+        blocks.length > 0 && (
+          <div class:list={['carrousel__intro t-recit t-recit--serre', told]} data-reveal>
+            <TellText blocks={blocks} pace={0.6} />
+          </div>
+        )
+      }
+      {
+        slides.length > 0 && (
+          <div class:list={['carrousel__deck', told]} data-reveal>
+            <div class="told-photo">
+              <Deck slides={slides} label={section.title ?? 'Carrousel'} />
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revealIn } from '../../lib/reveal';
+  document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach(revealIn);
+</script>
+
+<style>
+  .carrousel {
+    position: relative;
+    padding-block: clamp(4rem, 8vw, 7rem) clamp(4rem, 6vw, 5rem);
+  }
+
+  .carrousel__inner :global(.carrousel__panel) {
+    inset: -1.25rem calc(-0.6 * var(--page-inset)) -2rem;
+  }
+
+  .carrousel__body {
+    display: grid;
+    gap: 3rem;
+    margin-block-start: clamp(1.5rem, 3.7vw, 3.6875rem);
+  }
+
+  @media (min-width: 64rem) {
+    .carrousel__body {
+      grid-template-columns: minmax(0, 532fr) minmax(0, 613fr);
+      column-gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: start;
+    }
+
+    .carrousel__deck {
+      margin-block-start: -0.25rem;
+    }
+
+    .carrousel__inner :global(.carrousel__panel) {
+      inset: -27.5rem -5.5rem -2rem -4rem;
+    }
+  }
+</style>
