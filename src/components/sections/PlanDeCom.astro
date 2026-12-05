@@ -28,6 +28,8 @@ const told = animate && 'is-told tell-on-scroll';
 const tone = sectionTones(section).start;
 const blocks = Array.isArray(section.intro) ? section.intro : [];
 const Heading = pageTitle ? 'h1' : 'h2';
+// Titres de l'aperçu : un niveau sous celui de la section.
+const DayHeading = pageTitle ? 'h2' : 'h3';
 
 const KINDS = {
   carrousel: { label: 'Carrousel', tab: 'Carrousel Instagram' },
@@ -182,7 +184,7 @@ const pieceTitle = section.piece?.title ?? '';
             return (
               <article class="plan__day" data-day={day} aria-label={`${head.when.split(' · ')[0]} : ${head.title}`}>
                 <p class="plan__when">{head.when}</p>
-                <h3 class="plan__heading">{head.title}</h3>
+                <DayHeading class="plan__heading">{head.title}</DayHeading>
                 {pubs.length > 1 && (
                   <fieldset class="plan__tabs">
                     <legend class="visually-hidden">Choisir la publication</legend>
@@ -619,6 +621,15 @@ const pieceTitle = section.piece?.title ?? '';
 
   .plan__visual :global(.gradient-bg) {
     z-index: -1;
+  }
+
+  /* Visuel typographique : voile sombre en bas, pour que la ligne en italique reste lisible sur le halo rose. */
+  .plan__visual--type::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 45%, rgb(26 6 55 / 0.6));
   }
 
   .plan__visual-label {
