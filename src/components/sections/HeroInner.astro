@@ -57,6 +57,10 @@ const { end } = tellTitle(stegaClean(title));
     .hero-inner__intro {
       text-align: justify;
     }
+    /* « pretty » + justify : Chromium étire parfois la dernière ligne. */
+    .hero-inner__intro :global(p) {
+      text-wrap: wrap;
+    }
   }
 
   /* Petits écrans : le retour à la ligne voulu ferait deux lignes orphelines. */
