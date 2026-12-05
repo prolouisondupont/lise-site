@@ -19,7 +19,7 @@ export const post = defineType({
   groups: [
     { name: 'visuel', title: 'Visuel', default: true },
     { name: 'legende', title: 'Légende' },
-    { name: 'plan', title: 'Planification' },
+    { name: 'plan', title: 'Plan de communication' },
   ],
   fields: [
     defineField({
@@ -42,11 +42,12 @@ export const post = defineType({
     defineField({
       name: 'visuals',
       title: 'Visuels',
-      description: 'Format portrait 4:5 (1080 × 1350 px conseillé). Plusieurs visuels = un carrousel à faire glisser.',
+      description:
+        'Format portrait 4:5 (1080 × 1350 px conseillé). Plusieurs visuels = un carrousel à faire glisser. Sans visuel : visuel typographique sur fond violet (plan de communication).',
       type: 'array',
       group: 'visuel',
       of: [imageMember()],
-      validation: (rule) => rule.required().min(1).max(10),
+      validation: (rule) => rule.max(10),
     }),
     defineField({
       name: 'label',
@@ -68,7 +69,7 @@ export const post = defineType({
       title: 'Sous-titre sur le visuel',
       type: 'string',
       group: 'visuel',
-      validation: (rule) => rule.max(40),
+      validation: (rule) => rule.max(80),
     }),
     defineField({
       name: 'credit',
@@ -101,6 +102,42 @@ export const post = defineType({
       type: 'number',
       group: 'plan',
       validation: (rule) => rule.integer(),
+    }),
+    defineField({
+      name: 'time',
+      title: 'Heure de publication',
+      description: '« 18h »',
+      type: 'string',
+      group: 'plan',
+    }),
+    defineField({
+      name: 'heading',
+      title: 'Titre dans le plan',
+      description: '« 1 mot pour entrer dans l’œuvre ». Vide : le titre sur le visuel.',
+      type: 'string',
+      group: 'plan',
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Description dans le plan',
+      description: 'Vide : le concept de la fiche format.',
+      type: 'text',
+      rows: 3,
+      group: 'plan',
+    }),
+    defineField({
+      name: 'channel',
+      title: 'Canal',
+      description: 'Vide : la publication de la fiche format.',
+      type: 'string',
+      group: 'plan',
+    }),
+    defineField({
+      name: 'goal',
+      title: 'Objectif',
+      description: 'Vide : l’objectif de la fiche format.',
+      type: 'string',
+      group: 'plan',
     }),
     formatField('plan'),
   ],

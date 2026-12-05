@@ -8,6 +8,7 @@ import { structure } from './src/sanity/structure';
 import { resolve } from './src/sanity/presentation/resolve';
 
 // Actions autorisées sur les documents fixes (réglages + 4 pages).
+// Les 5 pages (4 + plan de communication) sont créées par le site, jamais depuis le Studio.
 const FIXED_DOCUMENT_ACTIONS = new Set(['publish', 'discardChanges', 'restore']);
 
 export default defineConfig({

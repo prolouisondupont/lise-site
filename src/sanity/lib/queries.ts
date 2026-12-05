@@ -183,6 +183,39 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           footer,
           image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }
         }
+      },
+      _type == "planDeCom" => {
+        title,
+        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        tone,
+        piece->{ title, date, time },
+        posts[]->{
+          _id,
+          kind,
+          label,
+          headline,
+          subline,
+          credit,
+          caption,
+          dayOffset,
+          time,
+          heading,
+          summary,
+          channel,
+          goal,
+          "format": format->{ concept, objectif, publication },
+          "target": *[_type == "page" && references(^.format._ref)][0]{
+            "slug": slug.current,
+            "section": sections[format._ref == ^.^.format._ref][0]{ _key, _type, title }
+          },
+          visuals[0...1]{
+            _key,
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
+          }
+        }
       }
     },
     seo{ title, description, "image": image.asset->url }

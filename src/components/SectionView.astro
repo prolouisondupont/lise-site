@@ -7,6 +7,7 @@ import Carrousel from './sections/Carrousel.astro';
 import Coulisses from './sections/Coulisses.astro';
 import Frise from './sections/Frise.astro';
 import Onglets from './sections/Onglets.astro';
+import PlanDeCom from './sections/PlanDeCom.astro';
 
 interface Props {
   section: Section;
@@ -15,14 +16,17 @@ interface Props {
   first?: boolean;
   /** Fond sur lequel finit la section précédente. */
   previousTone?: Tone | undefined;
+  /** Page sans hero : le titre de la section est le titre de la page. */
+  pageTitle?: boolean;
 }
 
-const { section, animate = true, first = false, previousTone } = Astro.props;
+const { section, animate = true, first = false, previousTone, pageTitle = false } = Astro.props;
 const flush = previousTone === sectionTones(section).start;
 ---
 
 {section._type === 'frise' && <Frise section={section} animate={animate} first={first} />}
 {section._type === 'capsule' && <Capsule section={section} animate={animate} first={first} flush={flush} />}
+{section._type === 'planDeCom' && <PlanDeCom section={section} animate={animate} flush={flush} pageTitle={pageTitle} />}
 {section._type === 'carrousel' && <Carrousel section={section} animate={animate} first={first} flush={flush} />}
 {section._type === 'onglets' && <Onglets section={section} animate={animate} first={first} flush={flush} />}
 {section._type === 'coulisses' && <Coulisses section={section} animate={animate} first={first} flush={flush} />}

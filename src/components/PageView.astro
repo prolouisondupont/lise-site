@@ -15,7 +15,7 @@ import HeroInner from './sections/HeroInner.astro';
 import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
 import { sectionTones } from '../lib/sections';
-import { PAGES, type PageSlug } from '../lib/routes';
+import { PAGES, pagePath, type PageSlug } from '../lib/routes';
 
 interface Props {
   data: PAGE_VIEW_QUERY_RESULT;
@@ -31,7 +31,15 @@ const links = buildNav(data, slug, preview);
 // Accueil : pas de nav, les verbes du hero mènent aux pages.
 const nav = isHome ? [] : links;
 // Page suivante : dans l'ordre du menu, en boucle.
-const next = links[(links.findIndex((link) => link.current) + 1) % links.length];
+const order = PAGES.map((page) => page.slug);
+const nextSlug = order[(order.indexOf(slug) + 1) % order.length]!;
+const nextPage = PAGES.find((page) => page.slug === nextSlug)!;
+const next = links.find((link) => link.href === pagePath(nextSlug, { preview })) ?? {
+  key: nextSlug,
+  label: nextPage.title,
+  href: pagePath(nextSlug, { preview }),
+  current: false,
+};
 
 const hero = data.page?.hero;
 const hasHero = Boolean(hero?.title || hero?.lines?.some((line) => line.text));
@@ -64,12 +72,12 @@ const animate = !draftMode;
                   </div>
                   <HeroInner hero={hero} fallbackTitle={heading} animate={animate} />
                 </>
-              ) : (
+              ) : first ? null : (
                 <header class="page__header column">
                   <h1 class="t-display">{heading}</h1>
                 </header>
               )}
-              {first && <SectionView section={first} animate={animate} first={hasHero} />}
+              {first && <SectionView section={first} animate={animate} first={hasHero} pageTitle={!hasHero} />}
             </div>
             {rest.map((section, index) => (
               <SectionView section={section} animate={animate} previousTone={sectionTones(sections[index]!).end} />

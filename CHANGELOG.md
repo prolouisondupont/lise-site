@@ -5,6 +5,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Plan de communication (Figma 155:309, 2026-12-05)
+- Nouvelle page /plan-de-communication, hors de la nav : on y arrive par le pied de page de Raconter (puis Accueil).
+- Calendrier de février 2027 autour du Jour J de MUE : chaque jour de publication ouvre son aperçu (date, titre, visuel,
+  description, canal, objectif, « Voir le format », publication suivante) ; deux publications le même jour = onglets.
+  Fonctionne au clavier et sans JavaScript (boutons radio).
+- Sanity : document `piece` (MUE, 26/02/2027, 20h), section `planDeCom`, champs « plan » sur les publications ; le lien
+  « Voir le format » retrouve tout seul la section qui présente la fiche ; dégradé « Scène ».
+
 ### Danser, Regarder, Raconter — maquettes du 2026-12-05 (Figma 114:318, 108:2070, 112:2795)
 - **Raconter** : hero « Rose mauve » ; section « Je repars avec » (carte de l'œuvre, Reel, fiche) ; section « Histoires de danse »
   (nouveau type `carrousel` : pile de visuels à faire glisser, clic, flèches du clavier).

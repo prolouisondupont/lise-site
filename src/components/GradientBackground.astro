@@ -11,7 +11,7 @@
 // (cf. docs/AVANCEMENT.md — ne pas les amplifier sans refaire la simulation).
 // Immobile avec prefers-reduced-motion.
 
-export type GradientVariant = 'lavande' | 'aube' | 'rose' | 'rose-mauve';
+export type GradientVariant = 'lavande' | 'aube' | 'rose' | 'rose-mauve' | 'scene';
 
 /** Étape de trajectoire : décalage (dx, dy) en px du cadre 400 × 520, et échelle. */
 type Step = [dx: number, dy: number, scale: number];
@@ -28,7 +28,7 @@ interface HaloDef {
   duration: number;
 }
 
-const VARIANTS: Record<Exclude<GradientVariant, 'rose-mauve'>, { base: string; halos: HaloDef[] }> & Partial<Record<GradientVariant, { base: string; halos: HaloDef[] }>> = {
+const VARIANTS: Record<Exclude<GradientVariant, 'rose-mauve' | 'scene'>, { base: string; halos: HaloDef[] }> & Partial<Record<GradientVariant, { base: string; halos: HaloDef[] }>> = {
   // Figma 27:21 « Fond dégradé/Aube » — lavande, pervenche, mauve, pêche, rose.
   aube: {
     base: '#e3cbcb',
@@ -72,6 +72,11 @@ const VARIANTS: Record<Exclude<GradientVariant, 'rose-mauve'>, { base: string; h
 
 // Figma 112:2796 (Raconter) : le dégradé Rose remonté de 870 px sur 2175 (208 px du cadre 400 × 520).
 VARIANTS['rose-mauve'] = { ...VARIANTS.rose, halos: VARIANTS.rose.halos.map((h) => ({ ...h, cy: h.cy - 208 })) };
+// Figma 94:109 « Fond dégradé/Scène » : la géométrie d'Aube, en violets de nuit (aperçus du plan de com).
+VARIANTS.scene = {
+  base: '#2b095c',
+  halos: VARIANTS.aube.halos.map((h, i) => ({ ...h, color: ['#470098', '#6a3fb0', '#8e4fc9', '#1a0637', '#e8a9d2'][i]! })),
+};
 
 interface Props {
   variant?: GradientVariant;

@@ -13,7 +13,7 @@ export async function loadPageView(slug: PageSlug, perspectiveCookie?: string) {
 export function buildNav(data: PAGE_VIEW_QUERY_RESULT, slug: PageSlug, preview: boolean): NavItem[] {
   const source = data.settings?.nav?.length
     ? data.settings.nav
-    : PAGES.map((page) => ({ _key: page.slug, label: page.title, slug: page.slug }));
+    : PAGES.filter((page) => page.slug !== 'plan-de-communication').map((page) => ({ _key: page.slug, label: page.title, slug: page.slug }));
 
   return source.flatMap((item) => {
     // Le slug sert dans un href et une comparaison : on retire le stega.

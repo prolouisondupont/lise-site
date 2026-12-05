@@ -1,7 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { ImagesIcon } from '@sanity/icons/Images';
 import { DocumentIcon } from '@sanity/icons/Document';
-import { introField, toneField, toneTitle } from '../shared';
+import { formatField, introField, toneField, toneTitle } from '../shared';
 
 export const SLIDE_TONES = [
   { title: 'Dégradé Aube', value: 'aube' },
@@ -77,6 +77,7 @@ export const carrousel = defineType({
       ],
       validation: (rule) => rule.required().min(1).max(10),
     }),
+    defineField({ ...formatField(), description: 'Non affichée ici ; sert au bouton « Voir le format » du plan de communication.' }),
     toneField('blanc'),
   ],
   preview: {

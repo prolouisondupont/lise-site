@@ -1,0 +1,859 @@
+---
+// Plan de communication — Figma 155:369 → 155:518 : calendrier du mois de la représentation, chaque jour de
+// publication s'ouvre dans l'aperçu à droite (date, titre, visuel, description, canal, objectif, lien vers le format).
+//
+// Sans JavaScript : les jours sont des boutons radio (flèches du clavier) et l'aperçu suit par :has() ;
+// un jour avec deux publications a ses onglets. Effet : l'aperçu se renouvelle avec un léger rebond.
+import type { SectionOf } from '../../lib/sections';
+import { sectionTones } from '../../lib/sections';
+import { pagePath } from '../../lib/routes';
+import Backdrop from '../Backdrop.astro';
+import GradientBackground from '../GradientBackground.astro';
+import TellText from '../TellText.astro';
+import TellTitle from '../TellTitle.astro';
+import { urlFor } from '../../sanity/lib/image';
+import { stegaClean } from '@sanity/client/stega';
+
+interface Props {
+  section: SectionOf<'planDeCom'>;
+  animate?: boolean;
+  flush?: boolean;
+  /** Page sans hero : le titre de la section est le titre de la page (h1). */
+  pageTitle?: boolean;
+}
+
+const { section, animate = true, flush = false, pageTitle = false } = Astro.props;
+const id = `planDeCom-${section._key}`;
+const told = animate && 'is-told tell-on-scroll';
+const tone = sectionTones(section).start;
+const blocks = Array.isArray(section.intro) ? section.intro : [];
+const Heading = pageTitle ? 'h1' : 'h2';
+
+const KINDS = {
+  carrousel: { label: 'Carrousel', tab: 'Carrousel Instagram' },
+  post: { label: 'Post', tab: 'Post Instagram' },
+  reel: { label: 'Reel', tab: 'Reel Instagram' },
+  story: { label: 'Story', tab: 'Story Instagram' },
+  web: { label: 'Web', tab: 'Page du spectacle' },
+} as const;
+type Kind = keyof typeof KINDS;
+
+// ---- Dates (UTC : pas de décalage horaire au build)
+const [y, m, d] = (stegaClean(section.piece?.date) ?? '2027-02-26').split('-').map(Number) as [number, number, number];
+const dayJ = new Date(Date.UTC(y, m - 1, d));
+const shift = (offset: number) => new Date(dayJ.getTime() + offset * 86_400_000);
+const fmt = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...options }).format(date);
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const jLabel = (offset: number) => (offset === 0 ? 'Jour J' : `J${offset > 0 ? '+' : '-'}${Math.abs(offset)}`);
+
+const posts = (section.posts ?? [])
+  .filter((post) => post && typeof post.dayOffset === 'number')
+  .map((post) => {
+    const offset = post.dayOffset!;
+    const date = shift(offset);
+    const kind = ((stegaClean(post.kind) as Kind | null) ?? 'post') in KINDS ? ((stegaClean(post.kind) as Kind) ?? 'post') : 'post';
+    const target = post.target?.slug && post.target.section ? post.target : null;
+    return {
+      ...post,
+      offset,
+      kind,
+      day: date.getUTCDate(),
+      month: date.getUTCMonth(),
+      when: [jLabel(offset), capital(fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), post.time]
+        .filter(Boolean)
+        .join(' · '),
+      title: post.heading || post.headline || KINDS[kind].label,
+      summary: post.summary || post.format?.concept,
+      channel: post.channel || post.format?.publication,
+      goal: post.goal || post.format?.objectif,
+      formatHref: target ? `${pagePath(target.slug)}#${target.section!._type}-${target.section!._key}` : null,
+    };
+  });
+
+// Jours de publication, dans l'ordre du calendrier ; le jour ouvert d'abord est celui de la 1re publication de la liste.
+const month = dayJ.getUTCMonth();
+const days = [...new Set(posts.filter((post) => post.month === month).map((post) => post.day))].sort((a, b) => a - b);
+const byDay = new Map(days.map((day) => [day, posts.filter((post) => post.month === month && post.day === day)]));
+const selected = posts[0]?.month === month ? posts[0].day : days[0];
+
+const firstOfMonth = new Date(Date.UTC(y, month, 1));
+const lead = (firstOfMonth.getUTCDay() + 6) % 7; // lundi = 0
+const length = new Date(Date.UTC(y, month + 1, 0)).getUTCDate();
+const cells = [...Array(lead).fill(null), ...Array.from({ length }, (_, i) => i + 1)];
+
+const sorted = [...posts].sort((a, b) => a.offset - b.offset);
+const span = sorted.length
+  ? `${posts.length} publication${posts.length > 1 ? 's' : ''} · de ${jLabel(sorted[0]!.offset)} (${fmt(shift(sorted[0]!.offset), { day: 'numeric', month: 'short' })}) à ${jLabel(sorted.at(-1)!.offset)} (${fmt(shift(sorted.at(-1)!.offset), { day: 'numeric', month: 'short' })})`
+  : '';
+
+// Visibilité par jour et par onglet, sans JavaScript.
+const css = days
+  .map((day) => {
+    const rules = [`#${id}:has(#${id}-d${day}:checked) [data-day="${day}"] { display: block; }`];
+    byDay.get(day)!.forEach((_, i) => {
+      rules.push(`#${id} [data-day="${day}"]:has(#${id}-t${day}-${i}:checked) [data-pub="${i}"] { display: block; }`);
+    });
+    return rules.join('\n');
+  })
+  .join('\n');
+
+const nextDay = (day: number) => days[(days.indexOf(day) + 1) % days.length]!;
+const pieceTitle = section.piece?.title ?? '';
+---
+
+<section class:list={["plan", pageTitle && "plan--page"]} {id} aria-labelledby={`${id}-title`}>
+  <Backdrop tone={tone} flush={flush} />
+  <Fragment set:html={`<style>${css}</style>`} />
+
+  <div class="column">
+    <Heading id={`${id}-title`} class:list={['plan__title t-section', told]} data-reveal>
+      <TellTitle text={section.title ?? ''} animate={animate} start={0} />
+    </Heading>
+    {
+      blocks.length > 0 && (
+        <div class:list={['plan__intro t-recit t-recit--serre', told]} data-reveal>
+          <TellText blocks={blocks} pace={0.6} />
+        </div>
+      )
+    }
+
+    <div class:list={['plan__board', told]} data-reveal>
+      <div class="plan__calendar told-card">
+        <div class="plan__month">
+          <button class="plan__arrow" type="button" disabled aria-label="Mois précédent (aucune publication)">←</button>
+          <p class="plan__month-name">{capital(fmt(firstOfMonth, { month: 'long', year: 'numeric' }))}</p>
+          <button class="plan__arrow" type="button" disabled aria-label="Mois suivant (aucune publication)">→</button>
+        </div>
+
+        <fieldset class="plan__grid">
+          <legend class="visually-hidden">Choisir un jour de publication</legend>
+          {['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((name) => <span class="plan__weekday" aria-hidden="true">{name}</span>)}
+          {
+            cells.map((day) => {
+              if (day === null) return <span class="plan__cell plan__cell--empty" />;
+              const pubs = byDay.get(day);
+              const isJ = day === dayJ.getUTCDate();
+              if (!pubs)
+                return (
+                  <span class:list={['plan__cell', isJ && 'plan__cell--j']}>
+                    {day}
+                    {isJ && <small>{pieceTitle}</small>}
+                  </span>
+                );
+              const kind = pubs[0]!.kind;
+              return (
+                <label class="plan__cell plan__cell--pub" data-kind={kind}>
+                  <input
+                    type="radio"
+                    name={`${id}-day`}
+                    id={`${id}-d${day}`}
+                    value={day}
+                    checked={day === selected}
+                    aria-label={`${day} ${fmt(firstOfMonth, { month: 'long' })}, ${pubs[0]!.when.split(' · ')[0]} : ${pubs.map((pub) => KINDS[pub.kind].label.toLowerCase()).join(' et ')}`}
+                  />
+                  <span aria-hidden="true">{day}</span>
+                  {pubs.length > 1 && <span class="plan__badge" aria-hidden="true">{pubs.length}</span>}
+                </label>
+              );
+            })
+          }
+        </fieldset>
+
+        <ul class="plan__legend" role="list">
+          {(Object.keys(KINDS) as Kind[]).map((kind) => <li class="plan__chip" data-kind={kind}>{KINDS[kind].label}</li>)}
+          <li class="plan__chip plan__chip--selection">Sélection</li>
+          {pieceTitle && (
+            <li class="plan__chip plan__chip--j">
+              Jour J · {pieceTitle} {section.piece?.time}
+            </li>
+          )}
+        </ul>
+        {span && <p class="plan__span">{span}</p>}
+      </div>
+
+      <div class="plan__preview">
+        {
+          days.map((day) => {
+            const pubs = byDay.get(day)!;
+            const head = pubs[0]!;
+            const next = nextDay(day);
+            const nextPub = byDay.get(next)![0]!;
+            return (
+              <article class="plan__day" data-day={day} aria-label={`${head.when.split(' · ')[0]} : ${head.title}`}>
+                <p class="plan__when">{head.when}</p>
+                <h3 class="plan__heading">{head.title}</h3>
+                {pubs.length > 1 && (
+                  <fieldset class="plan__tabs">
+                    <legend class="visually-hidden">Choisir la publication</legend>
+                    {pubs.map((pub, i) => (
+                      <label class="plan__tab">
+                        <input type="radio" name={`${id}-tab-${day}`} id={`${id}-t${day}-${i}`} checked={i === 0} />
+                        <span>{KINDS[pub.kind].tab}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                {pubs.map((pub, i) => {
+                  const image = pub.visuals?.[0];
+                  return (
+                    <div class="plan__pub" data-pub={pubs.length > 1 ? i : undefined}>
+                      <div class:list={['plan__visual', `plan__visual--${pub.kind}`, !image?.asset && 'plan__visual--type']}>
+                        {pub.kind === 'web' ? (
+                          <div class="plan__browser" aria-hidden="true">
+                            <span class="plan__browser-bar">
+                              <i />
+                              <i />
+                              <i />
+                            </span>
+                            <span class="plan__browser-page">
+                              <small>Spectacle · {pieceTitle}</small>
+                              <b>{pub.headline || pub.title}</b>
+                              {pub.subline && <em>{pub.subline}</em>}
+                            </span>
+                          </div>
+                        ) : image?.asset ? (
+                          <img
+                            src={urlFor(image).width(682).height(500).fit('crop').url()}
+                            width="341"
+                            height="250"
+                            alt={image.alt ?? ''}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <GradientBackground variant="scene" />
+                        )}
+                        {pub.kind !== 'web' && (
+                          <>
+                            {pub.label && <p class="plan__visual-label">{pub.label}</p>}
+                            {pub.headline && <p class="plan__visual-headline">{pub.headline}</p>}
+                            {pub.subline && <p class="plan__visual-subline">{pub.subline}</p>}
+                            {pub.kind === 'reel' && (
+                              <span class="plan__play" aria-hidden="true">
+                                <svg viewBox="0 0 30 30">
+                                  <path d="M10 7.5v15l12.5-7.5z" />
+                                </svg>
+                              </span>
+                            )}
+                          </>
+                        )}
+                        <p class="plan__tag">
+                          {KINDS[pub.kind].label} · {jLabel(pub.offset)}
+                        </p>
+                      </div>
+                      {pub.summary && <p class="plan__summary">{pub.summary}</p>}
+                      <dl class="plan__facts">
+                        {pub.channel && (
+                          <div>
+                            <dt>Canal</dt>
+                            <dd>{pub.channel}</dd>
+                          </div>
+                        )}
+                        {pub.goal && (
+                          <div>
+                            <dt>Objectif</dt>
+                            <dd>{pub.goal}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      <p class="plan__actions">
+                        {pub.formatHref && (
+                          <a class="plan__button" href={pub.formatHref}>
+                            Voir le format <span aria-hidden="true">→</span>
+                          </a>
+                        )}
+                        {days.length > 1 && (
+                          <label class="plan__next" for={`${id}-d${next}`}>
+                            {jLabel(nextPub.offset)} · {nextPub.title} <span aria-hidden="true">→</span>
+                          </label>
+                        )}
+                      </p>
+                    </div>
+                  );
+                })}
+              </article>
+            );
+          })
+        }
+        <p class="plan__mention t-legende">Proposition — maquette</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revealIn } from '../../lib/reveal';
+  document.querySelectorAll<HTMLElement>('.plan').forEach((plan) => {
+    revealIn(plan);
+    // « J-7 · … → » : le jour suivant est choisi ; on garde l'aperçu à l'écran (mobile).
+    plan.querySelectorAll<HTMLLabelElement>('.plan__next').forEach((label) => {
+      label.addEventListener('click', () => {
+        const preview = plan.querySelector<HTMLElement>('.plan__preview');
+        requestAnimationFrame(() => {
+          document.getElementById(label.htmlFor)?.focus({ preventScroll: true });
+          if (preview && preview.getBoundingClientRect().top < 0) preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .plan {
+    position: relative;
+    padding-block: clamp(3rem, 3.26vw + 2rem, 4rem) clamp(5rem, 9vw, 8rem);
+  }
+
+  /* Seule section de la page : place pour la nav. */
+  .plan--page {
+    padding-block-start: clamp(7rem, 10vw, 9rem);
+  }
+
+  .plan__intro {
+    max-inline-size: 35.5625rem; /* 569 px */
+    margin-block-start: clamp(1rem, 2vw, 1.875rem);
+  }
+
+  .plan__board {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    margin-block-start: clamp(2.5rem, 3.5vw, 3.25rem);
+    padding: clamp(1rem, 3.3vw, 2rem);
+    border-radius: 32px;
+    background-color: var(--rose-pale);
+    box-shadow: 0 30px 60px -30px rgb(43 9 92 / 0.25);
+  }
+
+  /* ---- Calendrier ---- */
+  .plan__calendar {
+    align-self: center;
+  }
+
+  .plan__month {
+    display: grid;
+    grid-template-columns: 3rem 1fr 3rem;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .plan__month-name {
+    font-family: var(--font-display);
+    font-size: var(--step-bloc);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .plan__arrow {
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgb(43 9 92 / 0.08);
+    font-size: 1.25rem;
+  }
+
+  .plan__arrow:disabled {
+    cursor: not-allowed;
+    color: rgb(43 9 92 / 0.45);
+  }
+
+  .plan__grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.25rem, 0.69vw, 0.625rem);
+    min-inline-size: 0;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .plan__weekday {
+    padding-block-end: 1rem;
+    color: var(--legende-text);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .plan__cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.5rem;
+    aspect-ratio: 1;
+    border-radius: clamp(8px, 1vw, 14px);
+    background-color: rgb(255 255 255 / 0.55);
+    font-family: var(--font-display);
+    font-size: clamp(0.75rem, 0.6rem + 0.4vw, 0.875rem);
+  }
+
+  .plan__cell--empty {
+    background: none;
+  }
+
+  .plan__cell--j {
+    background-color: var(--encre);
+    color: var(--rose-pale);
+  }
+
+  .plan__cell--j small {
+    font-size: 0.625rem;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__cell--pub {
+    background-color: var(--kind);
+    color: var(--kind-text, var(--encre));
+    cursor: pointer;
+    transition:
+      scale 0.45s var(--ease-bounce),
+      box-shadow 0.3s;
+  }
+
+  .plan__cell--pub input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .plan__cell--pub:has(:checked) {
+    box-shadow:
+      0 0 0 3px var(--encre),
+      0 12px 24px -10px rgb(43 9 92 / 0.5);
+    scale: 1.06;
+  }
+
+  .plan__cell--pub:has(:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .plan__cell--pub:not(:has(:checked)):hover {
+      scale: 1.05;
+    }
+  }
+
+  .plan__badge {
+    position: absolute;
+    inset-block-start: -10px;
+    inset-inline-end: -10px;
+    display: grid;
+    place-items: center;
+    inline-size: 26px;
+    block-size: 26px;
+    border: 1.5px solid var(--encre);
+    border-radius: 50%;
+    background-color: var(--blanc);
+    color: var(--encre);
+    font-size: 0.75rem;
+  }
+
+  [data-kind='carrousel'] {
+    --kind: var(--lilas);
+  }
+  [data-kind='post'] {
+    --kind: #e8a9d2;
+  }
+  [data-kind='reel'] {
+    --kind: var(--violet-intense);
+    --kind-text: var(--rose-pale);
+  }
+  [data-kind='story'] {
+    --kind: var(--rose-the);
+  }
+  [data-kind='web'] {
+    --kind: var(--perle);
+  }
+
+  .plan__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 2rem;
+  }
+
+  .plan__chip {
+    padding: 0.4375rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--kind, rgb(255 255 255 / 0.55));
+    color: var(--kind-text, var(--encre));
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  .plan__chip--selection {
+    box-shadow: inset 0 0 0 2px var(--encre);
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__chip--j {
+    background-color: var(--encre);
+    color: var(--rose-pale);
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__span {
+    margin-block-start: 1.5rem;
+    color: var(--legende-text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* ---- Aperçu ---- */
+  .plan__preview {
+    padding: 2rem;
+    border-radius: 24px;
+    background-color: var(--blanc);
+  }
+
+  .plan__day,
+  [data-pub] {
+    display: none;
+  }
+
+  .plan__when {
+    color: var(--violet-intense);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__heading {
+    margin-block-start: 0.625rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .plan__tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin: 1.625rem 0 0;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--creme-50);
+  }
+
+  .plan__tab {
+    position: relative;
+    padding: 0.5625rem 0.875rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .plan__tab input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .plan__tab:has(:checked) {
+    background-color: var(--encre);
+    color: var(--rose-pale);
+  }
+
+  .plan__tab:has(:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .plan__visual {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 341 / 250;
+    margin-block-start: 1.25rem;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--encre);
+    color: var(--rose-pale);
+    container-type: inline-size;
+  }
+
+  .plan__visual > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: saturate(0.75);
+  }
+
+  .plan__visual:has(> img)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(43 9 92 / 0.15), rgb(43 9 92 / 0.65));
+  }
+
+  .plan__visual :global(.gradient-bg) {
+    z-index: -1;
+  }
+
+  .plan__visual-label {
+    position: absolute;
+    inset: 18px 6.5rem auto 20px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__visual-headline {
+    position: absolute;
+    inset: auto 20px 34% 16px;
+    font-family: var(--font-display);
+    font-size: min(104px, 30cqi);
+    line-height: 0.9;
+    overflow-wrap: anywhere;
+  }
+
+  .plan__visual--reel .plan__visual-headline,
+  .plan__visual--story .plan__visual-headline,
+  .plan__visual--carrousel .plan__visual-headline,
+  .plan__visual:has(> img) .plan__visual-headline {
+    font-size: min(48px, 14cqi);
+  }
+
+  .plan__visual-subline {
+    position: absolute;
+    inset: auto 30px 20px 20px;
+    font-size: min(17px, 5cqi);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .plan__tag {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-end: 14px;
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--radius-pill);
+    background-color: rgb(255 255 255 / 0.85);
+    color: var(--encre);
+    font-family: var(--font-display);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    inline-size: 52px;
+    block-size: 52px;
+    margin: -26px 0 0 -26px;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 0.3);
+  }
+
+  .plan__play svg {
+    inline-size: 24px;
+    fill: #fff;
+  }
+
+  /* Page du spectacle : petit navigateur. */
+  .plan__visual--web {
+    background-color: var(--creme-50);
+    color: var(--encre);
+  }
+
+  .plan__browser {
+    position: absolute;
+    inset: 10% 8% -8%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--blanc);
+    box-shadow: 0 16px 30px -10px rgb(43 9 92 / 0.3);
+  }
+
+  .plan__browser-bar {
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px;
+    background-color: var(--creme-50);
+  }
+
+  .plan__browser-bar i {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    background-color: var(--lilas);
+  }
+
+  .plan__browser-page {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+
+  .plan__browser-page small {
+    color: var(--violet-intense);
+    font-family: var(--font-display);
+    font-size: 8px;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__browser-page b {
+    font-family: var(--font-display);
+    font-size: min(34px, 10cqi);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .plan__browser-page em {
+    font-size: 12px;
+  }
+
+  .plan__summary {
+    margin-block-start: 1.375rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .plan__facts {
+    display: grid;
+    gap: 0.625rem;
+    margin-block-start: 1rem;
+  }
+
+  .plan__facts div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .plan__facts dt {
+    color: var(--legende-text);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .plan__facts dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .plan__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-block-start: 1.75rem;
+  }
+
+  .plan__button,
+  .plan__next {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .plan__button {
+    padding: 1.0625rem 1.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--encre);
+    color: var(--rose-pale);
+    transition: background-color var(--duration-fast);
+  }
+
+  .plan__button:hover {
+    background-color: var(--violet-intense);
+  }
+
+  .plan__next {
+    padding-block: 0.75rem;
+    cursor: pointer;
+  }
+
+  .plan__next:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .plan__mention {
+    margin-block-start: 1.25rem;
+  }
+
+  /* Le nouvel aperçu arrive avec un petit rebond. */
+  @media (prefers-reduced-motion: no-preference) {
+    .plan__day,
+    [data-pub] {
+      animation: plan-in 0.55s var(--ease-bounce);
+    }
+    .plan__cell--pub {
+      transition-duration: 0.45s, 0.3s;
+    }
+  }
+
+  @keyframes plan-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan__cell--pub,
+    .plan__tab {
+      transition: none;
+    }
+  }
+
+  /* ---- Desktop : calendrier à gauche, aperçu de 405 px à droite ---- */
+  @media (min-width: 64rem) {
+    .plan__board {
+      grid-template-columns: minmax(0, 620fr) minmax(20rem, 405fr);
+      column-gap: clamp(1.5rem, 2.8vw, 2.5rem);
+      padding: 2rem 2rem 2rem 3rem;
+    }
+
+    .plan__calendar {
+      padding-block: 4.625rem 3rem;
+    }
+  }
+</style>

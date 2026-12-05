@@ -124,6 +124,11 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   - **01 « Je repars avec »** (`capsule` avec œuvre) : carte « Suspended Chorus » (©Andrea Macchia), Reel simulé, fiche.
   - **02 Histoires de danse** (`carrousel`) : 4 visuels en pile (dégradé, rose, crème + pictogramme, lilas) ; glisser, clic ou flèches
     pour passer au suivant. Polices de la maquette (Host Grotesk, Newsreader) remplacées par Apfel / Kalice.
+- [x] **Plan de communication** (Figma 155:309) : page /plan-de-communication, accessible depuis le pied de page de Raconter.
+  7 publications (J-21 → J+1) tirées des documents « Publication » (champ « Jour par rapport à la représentation ») et de la pièce MUE.
+  Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
+  (Reel), J-1 « À la rencontre de Michèle Murray » (story) ; seuls les textes de J-14 viennent de la maquette, les autres reprennent
+  les fiches format.
 - [x] **Pied de page** (Figma 69:468) : nom + page suivante (dans l'ordre du menu), pages intérieures.
 - Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`, `lib/reveal.ts`.
 - **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans (la photo de 12 ans et un nouveau placement sont dans Figma 114:318, pas encore intégrés) ; « Pourquoi dansez-vous ? » × 3 ; chapeau
