@@ -133,6 +133,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
   (Reel), J-1 « À la rencontre de Michèle Murray » (story) ; seuls les textes de J-14 viennent de la maquette, les autres reprennent
   les fiches format.
+- [x] **Ouverture des pages (2026-12-08, demande de Louison)** : hero plein écran, dégradé qui se dissout en blanc, 1re section
+  blanche, 2e section rose pâle ; Danser reçoit « Mon expérience des stages au CCNT » (même texte que sur À propos) ;
+  lien de l'accueil signalé par la couleur au survol ; menu mobile à 5 liens sur une ligne.
 - [x] **v2 du 2026-12-08** (Figma 189:327) :
   - **Fiches format** = cartes blanches (rayon 8, ombre, trou) : se soulèvent au survol, se détachent au clic (`Fiche.astro`).
   - **À propos** (`page-a-propos`) : hero Aube + surtitre, frise « La pratiquante » (copie de celle de Danser), section `texte`

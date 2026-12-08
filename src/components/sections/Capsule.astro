@@ -42,6 +42,9 @@ const CARDS = [
   { color: 'var(--rose-pale)', tilt: -7.71, x: 481, y: 0 },
   { color: 'var(--rose-the)', tilt: 4.13, x: 862, y: 130 },
 ];
+/** Une carte de la couleur du fond disparaîtrait : elle passe en blanc (ou en lilas sur fond blanc). */
+const TONE_COLORS: Record<string, string> = { rose: 'var(--rose-pale)', lilas: 'var(--lilas)', blanc: 'var(--blanc)', creme: 'var(--creme-50)' };
+const cardColor = (color: string) => (color === TONE_COLORS[tone] ? (tone === 'blanc' ? 'var(--lilas)' : 'var(--blanc)') : color);
 /** Une question longue s'affiche en romain, sur une carte plus large. */
 const LONG = 40;
 ---
@@ -73,7 +76,7 @@ const LONG = 40;
             return (
               <li
                 class:list={['capsule__card', long && 'capsule__card--long']}
-                style={`--tilt: ${card.tilt}deg; --x: ${card.x}; --y: ${card.y}; --card: ${card.color}; --delay: ${index * 130}ms`}
+                style={`--tilt: ${card.tilt}deg; --x: ${card.x}; --y: ${card.y}; --card: ${cardColor(card.color)}; --delay: ${index * 130}ms`}
               >
                 <p>{question}</p>
               </li>

@@ -2,8 +2,9 @@
 // Rendu commun d'une page, utilisé par la route publique (pré-rendue)
 // et par la route de prévisualisation (SSR, draft mode).
 //
-// Rythme des fonds (Style Guide v2) : le dégradé du hero (« souffle ») descend sous le début de la première
-// section ; chaque section pose ensuite sa couleur (composant Backdrop), qui mord sur la précédente.
+// Rythme des fonds (demande du 2026-12-08) : le hero occupe tout l'écran, son dégradé (« souffle ») se fond
+// en blanc ; la première section est blanche, la suivante sur un fond de couleur clair (réglés dans Sanity).
+// Chaque section pose sa couleur (Backdrop), qui mord sur la précédente avec un bord granuleux.
 import { stegaClean } from '@sanity/client/stega';
 import type { PAGE_VIEW_QUERY_RESULT } from '../../sanity.types';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -68,9 +69,9 @@ const animate = !draftMode;
       <>
         <div class="page">
           <main id="contenu">
-            <div class="opening">
-              {hasHero && hero ? (
-                <>
+            {
+              hasHero && hero ? (
+                <div class="opening">
                   <div class="souffle" data-variant={background} aria-hidden="true">
                     <div class="souffle__fond">
                       <GradientBackground variant={background} />
@@ -78,14 +79,14 @@ const animate = !draftMode;
                     </div>
                   </div>
                   <HeroInner hero={hero} fallbackTitle={heading} animate={animate} />
-                </>
+                </div>
               ) : first ? null : (
                 <header class="page__header column">
                   <h1 class="t-display">{heading}</h1>
                 </header>
-              )}
-              {first && <SectionView section={first} animate={animate} first={hasHero} pageTitle={!hasHero} />}
-            </div>
+              )
+            }
+            {first && <SectionView section={first} animate={animate} previousTone={hasHero ? 'blanc' : undefined} pageTitle={!hasHero} />}
             {rest.map((section, index) => (
               <SectionView section={section} animate={animate} previousTone={sectionTones(sections[index]!).end} />
             ))}
@@ -106,8 +107,12 @@ const animate = !draftMode;
     overflow-x: clip;
   }
 
+  /* Hero plein écran : titre et chapeau centrés verticalement, sur fond blanc où le dégradé se dissout. */
   .opening {
     position: relative;
+    display: grid;
+    align-content: center;
+    min-block-size: 100svh;
   }
 
   .souffle {
@@ -115,22 +120,16 @@ const animate = !draftMode;
     inset: 0;
     z-index: -3;
     overflow: hidden;
-    background-color: #e3cbcb; /* base des dégradés : aucune coupure si la section est plus longue */
+    background-color: var(--blanc); /* sous le dégradé : il se dissout dans le blanc */
   }
 
-  /* Hauteurs de la maquette : 1092 px (Aube) et 2175 px (Rose, recouvert à mi-hauteur) en 1440. */
+  /* Le dégradé couvre l'écran puis se fond dans le blanc sur le dernier tiers (flou, sans ligne de coupe). */
   .souffle__fond {
     position: absolute;
-    inset-inline: 0;
-    inset-block-start: 0;
-    block-size: max(75.83cqi, 68rem);
-    -webkit-mask: linear-gradient(#000 88%, transparent);
-    mask: linear-gradient(#000 88%, transparent);
-  }
-
-  .souffle[data-variant='rose'] .souffle__fond,
-  .souffle[data-variant='rose-mauve'] .souffle__fond {
-    block-size: max(151cqi, 136rem);
+    inset: 0;
+    background-color: #e3cbcb; /* base des dégradés */
+    -webkit-mask: linear-gradient(#000 55%, rgb(0 0 0 / 0.55) 75%, rgb(0 0 0 / 0.15) 90%, transparent);
+    mask: linear-gradient(#000 55%, rgb(0 0 0 / 0.55) 75%, rgb(0 0 0 / 0.15) 90%, transparent);
   }
 
   .page__header {

@@ -23,9 +23,10 @@ interface Props {
   animate?: boolean;
   /** Première section : commence sur le dégradé du hero. */
   first?: boolean;
+  flush?: boolean;
 }
 
-const { section, animate = true, first = false } = Astro.props;
+const { section, animate = true, first = false, flush = false } = Astro.props;
 const titleId = `frise-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 
@@ -55,7 +56,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 ---
 
 <section class="frise" data-frise aria-labelledby={titleId}>
-  {!first && steps[0] && <Backdrop tone={steps[0].tone} />}
+  {!first && steps[0] && <Backdrop tone={steps[0].tone} flush={flush} />}
 
   <svg class="frise__ribbon" data-ribbon aria-hidden="true" focusable="false">
     <path data-ribbon-path fill="none"></path>

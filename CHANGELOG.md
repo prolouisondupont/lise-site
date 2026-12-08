@@ -5,6 +5,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Ouverture des pages, Danser, lien de l'accueil (2026-12-08)
+- **Heros plein écran** (100svh) sur Danser, Regarder, Raconter et À propos : titre et chapeau centrés, le dégradé se dissout en blanc ;
+  1re section sur blanc, la suivante sur rose pâle (réglages Sanity mis à jour).
+- **Danser** : nouveau texte « Mon expérience des stages au CCNT » sous la capsule (Figma 186:404).
+- Cartes questions : une carte de la couleur du fond passe en blanc (ou lilas sur fond blanc) ; la 3e carte ne se fond plus.
+- Lien dans un texte (accueil → plan de com) : plus de soulignement, la couleur passe au violet au survol, curseur main.
+- Menu mobile : les 5 liens tiennent sur une ligne.
+
 ### v2 après les commentaires de Lise (Figma 189:327, 2026-12-08)
 - **Polices** : Host Grotesk (titres) et Newsreader (texte) remplacent Apfel Grotezk et Kalice en attendant les licences.
   Bascule en deux lignes dans `src/styles/tokens.css` (`--font-display`, `--font-text`) ; titres un peu réduits sur mobile.

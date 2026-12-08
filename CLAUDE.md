@@ -59,9 +59,12 @@ Les anciennes teintes ne servent plus qu'aux halos des dégradés. Vérifier le 
 
 ### Rythme des fonds (composants `GradientBackground` et `Backdrop`)
 Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections s'enchaînent sur des fonds de couleurs différentes : tensions et relâchements, comme en danse.
-- **Souffle** : hero, un dégradé par page — Lavande (accueil), Aube (Danser), Rose (Regarder), Raconter à définir. Il descend sous le début de la première section.
-- **Tension** : rose pâle (ou lilas) · **Relâchement** : blanc · **Pause** : crème + panneau à points (fiches format).
-- Bords granuleux (texture), chaque fond « mord » sur le précédent : jamais de ligne de coupe, jamais deux fonds identiques à la suite.
+- **Souffle** : hero **plein écran (100svh)**, titre et chapeau centrés, un dégradé par page — Lavande (accueil), Aube (Danser,
+  À propos), Rose (Regarder), Rose mauve (Raconter). Le dégradé **se dissout en blanc** sur le dernier tiers (fondu, sans grain).
+- **Ordre des fonds sur toutes les pages à hero (règle du 2026-12-08)** : hero → **1re section blanche** (sans bord) →
+  **2e section sur une couleur claire** (rose pâle par défaut) → ensuite alterner. Les couleurs se règlent dans Sanity (« Fond »).
+- Couleurs : rose pâle, lilas, blanc, crème (+ panneau à points derrière les fiches format).
+- Entre deux sections, bords granuleux : chaque fond « mord » sur le précédent ; jamais de ligne de coupe, jamais deux fonds identiques à la suite.
 - Dégradés : base + 5 halos floutés (σ 55 px non étiré) qui dérivent lentement, grain ; immobiles avec `prefers-reduced-motion`.
 
 ### Éléments récurrents
