@@ -2,6 +2,7 @@ import { defineQuery } from 'groq';
 
 /** Réglages du site + une page, en une seule requête. */
 export const PAGE_VIEW_QUERY = defineQuery(`{
+  "hidden": *[_type == "page" && visible == false].slug.current,
   "settings": *[_type == "settings"][0]{
     siteName,
     nav[]{ _key, label, "slug": page->slug.current },
@@ -12,10 +13,12 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
     _type,
     title,
     "slug": slug.current,
+    visible,
     hero{
       background,
       title,
-      intro[]{ _key, _type, style, children[]{ _key, _type, text, marks } },
+      kicker,
+      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
       lines[]{
         _key,
         text,
@@ -50,7 +53,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "capsule" => {
         title,
-        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
         questions,
         tag,
         work{
@@ -85,12 +88,13 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           }
         },
         tone,
+        toneEnd,
         format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
       },
       _type == "onglets" => {
         title,
         tag,
-        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
         tone,
         angles[]{
           _key,
@@ -122,7 +126,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       _type == "coulisses" => {
         title,
         tag,
-        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
         tone,
         toneEnd,
         regards[]{
@@ -170,7 +174,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "carrousel" => {
         title,
-        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
         tone,
         slides[]{
           _key,
@@ -182,13 +186,21 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           text,
           footer,
           image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }
-        }
+        },
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+      },
+      _type == "texte" => {
+        kicker,
+        title,
+        tone,
+        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+        cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }
       },
       _type == "planDeCom" => {
         title,
-        intro[]{ _key, _type, style, listItem, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
         tone,
-        piece->{ title, date, time },
+        piece->{ title, shortTitle, calendarLabel, venue, note, date, time },
         posts[]->{
           _id,
           kind,

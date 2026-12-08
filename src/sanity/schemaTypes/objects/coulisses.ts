@@ -48,7 +48,7 @@ export const coulisses = defineType({
               name: 'pageTitle',
               title: 'Titre de la page web',
               type: 'string',
-              validation: (rule) => rule.required().max(40),
+              validation: (rule) => rule.required().max(80),
             }),
             defineField({ name: 'image', title: 'Grande photo', ...imageWithAlt, fields: [...imageWithAlt.fields] }),
             defineField({ name: 'image2', title: 'Petite photo', ...imageWithAlt, fields: [...imageWithAlt.fields] }),

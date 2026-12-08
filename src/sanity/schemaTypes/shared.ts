@@ -59,7 +59,16 @@ export const introField = () =>
             { title: 'Gras', value: 'strong' },
             { title: 'Italique', value: 'em' },
           ],
-          annotations: [],
+          annotations: [
+            {
+              name: 'internalLink',
+              title: 'Lien vers une page',
+              type: 'object',
+              fields: [
+                defineField({ name: 'page', title: 'Page', type: 'reference', to: [{ type: 'page' }], validation: (rule) => rule.required() }),
+              ],
+            },
+          ],
         },
       }),
     ],

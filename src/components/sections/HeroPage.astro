@@ -24,9 +24,11 @@ interface Props {
   fallbackTitle?: string | null | undefined;
   preview?: boolean;
   animate?: boolean;
+  /** Bouton en haut à droite (Figma 193:446) ; absent si la page est masquée. */
+  about?: { label: string; href: string } | undefined;
 }
 
-const { hero, fallbackTitle, preview = false, animate = true } = Astro.props;
+const { hero, fallbackTitle, preview = false, animate = true, about } = Astro.props;
 const background = (stegaClean(hero.background) || 'lavande') as GradientVariant;
 
 // « Lise Oudda - Candidature au CCNT » → nom (Apfel, capitales) + intitulé (Kalice).
@@ -53,6 +55,7 @@ const PHOTO_WIDTHS = [454, 681, 908];
 
 <section class:list={['hero', animate && 'is-told tell-wipe']} data-hero aria-labelledby="hero-title">
   <GradientBackground variant={background} />
+  {about && <a class="hero__about told-fade" style="--delay: 200ms" href={about.href}>{about.label}</a>}
 
   <div class="hero__stage told-fade" style="--delay: 350ms" aria-hidden="true" data-hero-stage>
     <div class="hero__photos" data-hero-photos data-rest={restKey}>
@@ -183,6 +186,39 @@ const PHOTO_WIDTHS = [454, 681, 908];
     min-height: 100svh;
     padding: clamp(15rem, 46svh, 26rem) 1.25rem 1.5rem;
     overflow: hidden;
+  }
+
+  /* ---- Bouton À propos : pastille de verre, en haut à droite ---- */
+  .hero__about {
+    position: absolute;
+    inset-block-start: 2rem;
+    inset-inline-end: 2rem;
+    z-index: 3;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgb(43 9 92 / 0.15);
+    border-radius: var(--radius-pill);
+    background-color: rgb(255 255 255 / 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--encre);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-nav);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color var(--duration-fast);
+  }
+
+  .hero__about:hover {
+    background-color: rgb(255 255 255 / 0.8);
+  }
+
+  @media (max-width: 47.99rem) {
+    .hero__about {
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+    }
   }
 
   /* ---- Photo : multiplication à 60 %, sous les textes ---- */

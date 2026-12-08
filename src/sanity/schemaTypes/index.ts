@@ -11,9 +11,10 @@ import { frise } from './objects/frise';
 import { heroPage } from './objects/hero-page';
 import { onglets } from './objects/onglets';
 import { planDeCom } from './objects/plan-de-com';
+import { texte } from './objects/texte';
 import { seo } from './objects/seo';
 
-export const schemaTypes: SchemaTypeDefinition[] = [settings, page, format, post, piece, heroPage, frise, capsule, onglets, coulisses, carrousel, planDeCom, seo];
+export const schemaTypes: SchemaTypeDefinition[] = [settings, page, format, post, piece, heroPage, frise, capsule, onglets, coulisses, carrousel, planDeCom, texte, seo];
 
 /** Types dont les documents sont fixes : ni création, ni suppression, ni duplication. */
 export const FIXED_DOCUMENT_TYPES = new Set(['settings', 'page']);

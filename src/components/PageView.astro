@@ -30,8 +30,9 @@ const isHome = slug === 'accueil';
 const links = buildNav(data, slug, preview);
 // Accueil : pas de nav, les verbes du hero mènent aux pages.
 const nav = isHome ? [] : links;
-// Page suivante : dans l'ordre du menu, en boucle.
-const order = PAGES.map((page) => page.slug);
+// Page suivante : dans l'ordre des pages (routes.ts), en boucle, sans les pages masquées.
+const hidden = new Set((data.hidden ?? []).map((value) => stegaClean(value)));
+const order = PAGES.map((page) => page.slug).filter((value) => value === slug || !hidden.has(value));
 const nextSlug = order[(order.indexOf(slug) + 1) % order.length]!;
 const nextPage = PAGES.find((page) => page.slug === nextSlug)!;
 const next = links.find((link) => link.href === pagePath(nextSlug, { preview })) ?? {
@@ -54,7 +55,13 @@ const animate = !draftMode;
   {
     isHome && hasHero && hero ? (
       <main id="contenu" class="page">
-        <HeroPage hero={hero} fallbackTitle={heading} preview={preview} animate={animate} />
+        <HeroPage
+          hero={hero}
+          fallbackTitle={heading}
+          preview={preview}
+          animate={animate}
+          about={hidden.has('a-propos') ? undefined : { label: 'À propos', href: pagePath('a-propos', { preview }) }}
+        />
         {[first, ...rest].map((section) => section && <SectionView section={section} animate={animate} />)}
       </main>
     ) : (

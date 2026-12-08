@@ -26,9 +26,16 @@
   /* Maquette : #8D6764 (3,9:1 sur rose pâle). Foncé d'un cran pour le contraste AA à 12 px. */
   --legende-text: #7c5653;
 
-  /* ---- Polices ---- */
-  --font-display: 'Apfel Grotezk', 'Helvetica Neue', Arial, sans-serif;
-  --font-text: 'Kalice', Georgia, 'Times New Roman', serif;
+  /* ---- Polices ----
+   * Pour changer de police : modifier seulement --font-display et --font-text.
+   * Couple actif (2026-12-08) : Host Grotesk + Newsreader, en attendant l'achat des licences.
+   * Couple de la DA : var(--font-apfel) + var(--font-kalice). */
+  --font-apfel: 'Apfel Grotezk', 'Helvetica Neue', Arial, sans-serif;
+  --font-kalice: 'Kalice', Georgia, 'Times New Roman', serif;
+  --font-host: 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-newsreader: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-host);
+  --font-text: var(--font-newsreader);
 
   /* Interfaces simulées (Instagram, navigateur) : police du système, comme dans la vraie application. */
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -38,8 +45,8 @@
    * Valeurs desktop du Style Guide v2 (viewport 1440 px), interpolées depuis le mobile
    * (viewport 375 px) : clamp(min, rem + vw, max). rem + vw pour respecter le zoom.
    */
-  --step-display: clamp(4.5rem, 1.683rem + 12.019vw, 12.5rem); /* 72 → 200 px */
-  --step-section: clamp(2.75rem, 1.958rem + 3.38vw, 5rem); /* 44 → 80 px */
+  --step-display: clamp(3.75rem, 1rem + 13.2vw, 12.5rem); /* 60 → 200 px (Host Grotesk, plus large) */
+  --step-section: clamp(2.25rem, 1.2rem + 4.3vw, 5rem); /* 36 → 80 px */
   --step-chiffre: clamp(3.5rem, 3.148rem + 1.502vw, 4.5rem); /* 56 → 72 px */
   --step-unite: clamp(1.5rem, 1.324rem + 0.751vw, 2rem); /* 24 → 32 px */
   --step-bloc: clamp(2rem, 1.648rem + 1.502vw, 3rem); /* 32 → 48 px */

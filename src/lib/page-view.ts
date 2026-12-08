@@ -9,16 +9,17 @@ export async function loadPageView(slug: PageSlug, perspectiveCookie?: string) {
   return loadQuery<PAGE_VIEW_QUERY_RESULT>({ query: PAGE_VIEW_QUERY, params: { slug }, perspectiveCookie });
 }
 
-/** Liens de navigation : réglages Sanity, ou les 4 pages par défaut si le menu est vide. */
+/** Liens de navigation : réglages Sanity (sans les pages masquées), ou les pages par défaut si le menu est vide. */
 export function buildNav(data: PAGE_VIEW_QUERY_RESULT, slug: PageSlug, preview: boolean): NavItem[] {
   const source = data.settings?.nav?.length
     ? data.settings.nav
     : PAGES.filter((page) => page.slug !== 'plan-de-communication').map((page) => ({ _key: page.slug, label: page.title, slug: page.slug }));
+  const hidden = new Set((data.hidden ?? []).map((value) => stegaClean(value)));
 
   return source.flatMap((item) => {
     // Le slug sert dans un href et une comparaison : on retire le stega.
     const itemSlug = stegaClean(item.slug);
-    if (!itemSlug) return [];
+    if (!itemSlug || hidden.has(itemSlug)) return [];
     return [
       {
         key: item._key,

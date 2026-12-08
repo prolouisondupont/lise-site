@@ -1,0 +1,164 @@
+---
+// Texte — Figma 192:546 → 192:552 (À propos) : surtitre violet, titre, texte riche, carte CV inclinée avec
+// aperçu et bouton de téléchargement du PDF (comme les fiches format : la carte se soulève au survol).
+import type { SectionOf } from '../../lib/sections';
+import { sectionTones } from '../../lib/sections';
+import Backdrop from '../Backdrop.astro';
+import TellText from '../TellText.astro';
+import { urlFor } from '../../sanity/lib/image';
+
+interface Props {
+  section: SectionOf<'texte'>;
+  animate?: boolean;
+  first?: boolean;
+  flush?: boolean;
+}
+
+const { section, animate = true, first = false, flush = false } = Astro.props;
+const id = `texte-${section._key}`;
+const told = animate && 'is-told tell-on-scroll';
+const tone = sectionTones(section).start;
+const blocks = Array.isArray(section.body) ? section.body : [];
+const cv = section.cv;
+const pdf = cv?.file?.url;
+---
+
+<section class="texte" {id} aria-labelledby={`${id}-title`}>
+  {!first && <Backdrop tone={tone} flush={flush} />}
+  <div class="column">
+    {section.kicker && <p class:list={['texte__kicker', told]} data-reveal><span class="told-rise">{section.kicker}</span></p>}
+    <h2 id={`${id}-title`} class:list={['texte__title', told]} data-reveal><span class="told-rise">{section.title}</span></h2>
+    {
+      blocks.length > 0 && (
+        <div class:list={['texte__body t-recit t-recit--serre', told]} data-reveal>
+          <TellText blocks={blocks} pace={0.5} />
+        </div>
+      )
+    }
+
+    {
+      cv && (cv.image?.asset || pdf) && (
+        <figure class:list={['texte__cv', told]} data-reveal>
+          <div class="told-card">
+            {cv.title && <figcaption class="texte__cv-title">{cv.title}</figcaption>}
+            {cv.image?.asset && (
+              <img
+                class="texte__cv-image"
+                src={urlFor(cv.image).width(644).url()}
+                width="322"
+                height="417"
+                alt={cv.image.alt ?? 'Aperçu du CV'}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {pdf && (
+              <a class="texte__cv-button" href={`${pdf}?dl=`} download>
+                {cv.buttonLabel || 'Télécharger le CV (PDF)'} <span aria-hidden="true">↓</span>
+              </a>
+            )}
+          </div>
+        </figure>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { revealIn } from '../../lib/reveal';
+  document.querySelectorAll<HTMLElement>('.texte').forEach(revealIn);
+</script>
+
+<style>
+  .texte {
+    position: relative;
+    padding-block: clamp(5rem, 11vw, 10rem) clamp(4rem, 7vw, 6rem);
+  }
+
+  .texte__kicker {
+    color: var(--violet-intense);
+    font-family: var(--font-display);
+    font-size: var(--step-surtitre);
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
+  }
+
+  .texte__title {
+    margin-block-start: 1.5rem;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.5625rem); /* 25 px */
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .texte__body {
+    max-inline-size: 54.3125rem; /* 869 px */
+    margin-block-start: 1.3em;
+  }
+
+  /* ---- Carte CV : blanche, coins 20 px, légèrement inclinée ---- */
+  .texte__cv {
+    inline-size: min(100%, 23.625rem); /* 378 px */
+    margin: clamp(2.5rem, 3.3vw, 3rem) 0 0;
+  }
+
+  .texte__cv > div {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem 1.625rem 1.75rem;
+    border: 1px solid rgb(43 9 92 / 0.1);
+    border-radius: 20px;
+    background-color: var(--blanc);
+    box-shadow: 0 18px 40px -8px rgb(43 9 92 / 0.16);
+    rotate: -1.5deg;
+    transition:
+      rotate 0.7s var(--ease-bounce),
+      translate 0.7s var(--ease-bounce),
+      box-shadow 0.5s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .texte__cv > div:hover {
+      rotate: 1deg;
+      translate: 0 -6px;
+      box-shadow: 0 30px 50px -14px rgb(43 9 92 / 0.24);
+    }
+  }
+
+  .texte__cv-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem); /* 36 px */
+    line-height: 1;
+  }
+
+  .texte__cv-image {
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgb(43 9 92 / 0.08);
+  }
+
+  .texte__cv-button {
+    justify-self: start;
+    padding: 0.875rem 1.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--encre);
+    color: var(--rose-pale);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-surtitre);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color var(--duration-fast);
+  }
+
+  .texte__cv-button:hover {
+    background-color: var(--violet-intense);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .texte__cv > div {
+      transition: none;
+    }
+  }
+</style>

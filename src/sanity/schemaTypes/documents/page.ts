@@ -31,6 +31,15 @@ export const page = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'visible',
+      title: 'Page visible sur le site',
+      description: 'Décocher pour retirer la page (menu, pied de page, bouton de l’Accueil) sans la supprimer.',
+      type: 'boolean',
+      group: 'content',
+      initialValue: true,
+      hidden: ({ document }) => (document?.['slug'] as { current?: string } | undefined)?.current === 'accueil',
+    }),
+    defineField({
       name: 'hero',
       title: 'En-tête (hero)',
       type: 'heroPage',
@@ -49,6 +58,7 @@ export const page = defineType({
         defineArrayMember({ type: 'coulisses' }),
         defineArrayMember({ type: 'carrousel' }),
         defineArrayMember({ type: 'planDeCom' }),
+        defineArrayMember({ type: 'texte' }),
       ],
     }),
     defineField({

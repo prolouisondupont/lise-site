@@ -24,6 +24,7 @@ const { end } = tellTitle(stegaClean(title));
 
 <section class:list={['hero-inner', animate && 'is-told tell-wipe']} aria-labelledby="hero-title">
   <div class="column">
+    {hero.kicker && <p class="hero-inner__kicker told-fade" style="--delay: 0ms">{hero.kicker}</p>}
     <h1 id="hero-title" class="hero-inner__title t-display">
       <TellTitle text={title} animate={animate} />
     </h1>
@@ -41,6 +42,14 @@ const { end } = tellTitle(stegaClean(title));
   /* Maquette : titre à 248 px du haut ; 163 px entre l'accroche et le titre de la première section. */
   .hero-inner {
     padding-block: clamp(8rem, 17.222vw, 15.5rem) clamp(5rem, 11.319vw, 10.1875rem);
+  }
+
+  .hero-inner__kicker {
+    margin-block-end: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--step-surtitre);
+    letter-spacing: var(--tracking-surtitre);
+    text-transform: uppercase;
   }
 
   .hero-inner__title {

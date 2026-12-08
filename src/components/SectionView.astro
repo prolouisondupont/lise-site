@@ -8,6 +8,7 @@ import Coulisses from './sections/Coulisses.astro';
 import Frise from './sections/Frise.astro';
 import Onglets from './sections/Onglets.astro';
 import PlanDeCom from './sections/PlanDeCom.astro';
+import Texte from './sections/Texte.astro';
 
 interface Props {
   section: Section;
@@ -27,6 +28,7 @@ const flush = previousTone === sectionTones(section).start;
 {section._type === 'frise' && <Frise section={section} animate={animate} first={first} />}
 {section._type === 'capsule' && <Capsule section={section} animate={animate} first={first} flush={flush} />}
 {section._type === 'planDeCom' && <PlanDeCom section={section} animate={animate} flush={flush} pageTitle={pageTitle} />}
+{section._type === 'texte' && <Texte section={section} animate={animate} first={first} flush={flush} />}
 {section._type === 'carrousel' && <Carrousel section={section} animate={animate} first={first} flush={flush} />}
 {section._type === 'onglets' && <Onglets section={section} animate={animate} first={first} flush={flush} />}
 {section._type === 'coulisses' && <Coulisses section={section} animate={animate} first={first} flush={flush} />}

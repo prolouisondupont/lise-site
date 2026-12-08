@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-05** · Version 0.1.1 · Étape : les trois pages intérieures suivent les maquettes du 2026-12-05.
+> **Dernière mise à jour : 2026-12-08** · Version 0.2.0 · Étape : v2 après les commentaires de Lise (Figma 189:327) — page À propos, fiches en cartes, polices provisoires.
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -24,9 +24,11 @@
 Site « CV interactif » de Lise, candidate au poste de chargée de communication du CCNT (centre
 chorégraphique national). Le site **montre** ce qu'elle ferait dans le poste : formats de posts,
 Reels, carrousels, pages web, plan de com, mis en situation (faux téléphone Instagram, navigateur…),
-autour d'une pièce fictive « MUE » (Jour J : vendredi 26 février 2027). Site en français.
+autour d'un spectacle mis en avant : le **Jeune ballet du CNSMD de Lyon**, vendredi 26 février 2027 à 20h (date fictive ;
+avant le 2026-12-08 : pièce fictive « MUE »). Site en français.
 
-4 pages : **Accueil**, **Danser**, **Regarder**, **Raconter**, chacune composée de sections (détail dans CLAUDE.md §4).
+Pages : **Accueil**, **Danser**, **Regarder**, **Raconter**, **À propos** (dans la nav, masquable dans Sanity) et
+**Plan de communication** (hors nav, depuis le pied de page de Raconter et le texte de l'accueil). Détail dans CLAUDE.md §4.
 
 ## Stack et versions (vérifiées le 2026-12-01)
 
@@ -87,7 +89,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] Tokens v2 (`src/styles/tokens.css`) : palette (encre, violet, lilas, rose pâle, rose thé, perle, brun rosé, crème, blanc),
       échelle fluide 375 → 1440 px, classes `.t-display`, `.t-section`, `.t-bloc`, `.t-carte`, `.t-surtitre`, `.t-chapeau`,
       `.t-recit`, `.t-legende`, colonne de contenu `.column` (1145 px).
-- [x] Apfel Grotezk Regular (OFL) en woff2, publiée. Mango Grotesque retirée.
+- [x] **Polices provisoires (2026-12-08)** : Host Grotesk (titres) et Newsreader (texte), paquets Fontsource variables.
+      Bascule dans `tokens.css` : `--font-display: var(--font-host)` → `var(--font-apfel)`, `--font-text: var(--font-newsreader)` → `var(--font-kalice)`.
+      Apfel Grotezk (OFL, gratuite, woff2 publiée) reste prête ; Kalice attend sa licence.
 - [x] **Rythme des fonds** : `Backdrop` (rose, lilas, blanc, crème), bord granuleux (masque PNG 47 ko généré par
       `scripts/grain-edge.mjs`), 10 rem de débord sous le fond suivant, montée de 6 rem au scroll (`animation-timeline: view()`, sinon fixe).
       Plans : dégradé (-3) < fonds (-2) < courbe-fil et points (-1) < contenus, dans le contexte de `.page`.
@@ -123,12 +127,24 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] **Raconter** (Figma 112:2795) : hero dégradé « Rose mauve » (Rose décalé de 870 px, comme la maquette).
   - **01 « Je repars avec »** (`capsule` avec œuvre) : carte « Suspended Chorus » (©Andrea Macchia), Reel simulé, fiche.
   - **02 Histoires de danse** (`carrousel`) : 4 visuels en pile (dégradé, rose, crème + pictogramme, lilas) ; glisser, clic ou flèches
-    pour passer au suivant. Polices de la maquette (Host Grotesk, Newsreader) remplacées par Apfel / Kalice.
+    pour passer au suivant. (Depuis le 2026-12-08, tout le site est en Host Grotesk / Newsreader.)
 - [x] **Plan de communication** (Figma 155:309) : page /plan-de-communication, accessible depuis le pied de page de Raconter.
   7 publications (J-21 → J+1) tirées des documents « Publication » (champ « Jour par rapport à la représentation ») et de la pièce MUE.
   Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
   (Reel), J-1 « À la rencontre de Michèle Murray » (story) ; seuls les textes de J-14 viennent de la maquette, les autres reprennent
   les fiches format.
+- [x] **v2 du 2026-12-08** (Figma 189:327) :
+  - **Fiches format** = cartes blanches (rayon 8, ombre, trou) : se soulèvent au survol, se détachent au clic (`Fiche.astro`).
+  - **À propos** (`page-a-propos`) : hero Aube + surtitre, frise « La pratiquante » (copie de celle de Danser), section `texte`
+    « Mes stages au CCNT » (italiques et gras de la maquette) + carte CV. **CV non déposé** : l'aperçu de la maquette contient les
+    coordonnées de Lise ; la carte s'affiche dès que l'image ou le PDF est ajouté dans Sanity.
+  - **Danser** : frise retirée ; capsule sous le hero, fond rose puis crème (champ « Fond du bas »), fiche à gauche, nouveau Reel
+    (légende reprise de « Je repars avec » dans la maquette, à remplacer).
+  - **Regarder** : 3 angles (publications de démo inchangées) ; coulisses avec la photo du ballet ; fiches élargies (débordent à droite).
+  - **Raconter** : capsule sans œuvre (Reel au centre, fiche à droite) ; carrousel : fiche à gauche, pile 280 × 350 à droite.
+  - **Plan** : bandeau, case « BALLET », légende « Jour J · Jeune ballet · 20h », J-14 « élan » sur la photo (titre en grand).
+  - **Accueil** : bouton « À propos » (pastille de verre) ; lien interne vers le plan dans le texte.
+  - Sanity : `page.visible` (page masquée = absente de la nav, du pied de page et du build) ; annotation « Lien vers une page ».
 - [x] **Pied de page** (Figma 69:468) : nom + page suivante (dans l'ordre du menu), pages intérieures.
 - Récit partagé : `TellTitle`, `TellText`, `styles/storytelling.css`, `lib/storytelling.ts`, `lib/reveal.ts`.
 - **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans (la photo de 12 ans et un nouveau placement sont dans Figma 114:318, pas encore intégrés) ; « Pourquoi dansez-vous ? » × 3 ; chapeau
@@ -144,10 +160,11 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 
 - **Lise pas encore invitée** dans le projet Sanity (rôle Editor).
 - Variables Vercel définies pour Production uniquement (les déploiements de branche n'ont pas la prévisualisation).
-- **Polices Kalice** : licence web pas encore achetée (prévu). En attendant, le site utilise Kalice via
-  `local('Kalice Trial')` : elle s'affiche sur les ordinateurs où la version d'essai est installée
-  (celui de Louison), Georgia ailleurs. Aucun fichier Trial n'est publié (licence d'essai : interdit sur
-  un site). Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2`, `Kalice-Medium.woff2` et `Kalice-Bold.woff2` dans `public/fonts/kalice/`.
+- **Polices Kalice** : licence web pas encore achetée (prévu). Le site utilise Host Grotesk + Newsreader en attendant.
+  Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2`, `Kalice-Medium.woff2` et `Kalice-Bold.woff2` dans
+  `public/fonts/kalice/`, puis basculer `--font-display` / `--font-text` dans `tokens.css`. Aucun fichier Trial n'est publié.
+- **CV** : image d'aperçu et PDF à déposer par Lise dans Sanity (page À propos → section « Mes stages au CCNT » → CV).
+- **Versions du site** : le type `version` n'existe pas encore ; « Page visible » est pour l'instant un réglage global.
 
 ## Prochaines étapes
 
@@ -170,7 +187,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 ```
 astro.config.mjs                Config Astro (adapter Vercel, Sanity, variables d'environnement)
 sanity.config.ts                Config du Studio (structure, Aperçu en direct, français)
-src/lib/routes.ts               Les 4 pages (source unique)
+src/lib/routes.ts               Les pages (source unique) : accueil, danser, regarder, raconter, plan, à propos
 src/sanity/schemaTypes/         Schémas Sanity
 src/sanity/lib/                 Chargement des données (published / brouillons), requêtes GROQ
 src/pages/[...slug].astro       Pages publiques (pré-rendues)
@@ -178,7 +195,7 @@ src/pages/preview/[...slug].astro  Prévisualisation (SSR)
 src/pages/api/                  draft-mode (enable/disable), visit
 src/layouts/BaseLayout.astro    Gabarit HTML commun
 src/components/                 Nav, PageView, SectionView, Backdrop, GradientBackground, FilmGrain, Fiche, DotPanel, PageFooter…
-src/components/sections/        Composants de section (HeroPage, HeroInner, Frise, Capsule, Onglets)
+src/components/sections/        Sections (HeroPage, HeroInner, Frise, Capsule, Onglets, Coulisses, Carrousel, PlanDeCom, Texte)
 src/styles/                     tokens, polices, reset, styles de base
 supabase/migrations/            SQL
 ```

@@ -1,4 +1,4 @@
-// Source unique des 5 pages fixes du site (4 dans la nav + le plan de communication) : identifiants Sanity, slugs et chemins.
+// Source unique des 6 pages fixes du site (le plan de communication est hors de la nav) : identifiants Sanity, slugs et chemins.
 // Utilisé à la fois par le Studio (structure, Presentation) et par le front (routes, nav).
 
 export const PAGES = [
@@ -8,6 +8,7 @@ export const PAGES = [
   { slug: 'raconter', id: 'page-raconter', title: 'Raconter' },
   // Hors de la nav : on y arrive par le pied de page de Raconter.
   { slug: 'plan-de-communication', id: 'page-plan', title: 'Plan de communication' },
+  { slug: 'a-propos', id: 'page-a-propos', title: 'À propos' },
 ] as const;
 
 export type PageSlug = (typeof PAGES)[number]['slug'];

@@ -5,6 +5,23 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### v2 après les commentaires de Lise (Figma 189:327, 2026-12-08)
+- **Polices** : Host Grotesk (titres) et Newsreader (texte) remplacent Apfel Grotezk et Kalice en attendant les licences.
+  Bascule en deux lignes dans `src/styles/tokens.css` (`--font-display`, `--font-text`) ; titres un peu réduits sur mobile.
+- **Fiches format** : carte blanche arrondie avec ombre et petit trou ; elle se soulève au survol et se détache au clic.
+- **Nouvelle page À propos** (/a-propos) : hero Aube, frise « La pratiquante » (déplacée de Danser), section « Mes stages au CCNT »
+  (nouveau type `texte`) avec une carte CV (aperçu + bouton PDF, affichée dès que Lise dépose l'image ou le PDF dans Sanity).
+- **Accueil** : bouton « À propos » en haut à droite ; le passage en gras du texte mène au plan de communication.
+- **Danser** : la frise part sur À propos ; « La scène aux amateur.rice.s » remonte sous le hero (rose, puis crème sous le Reel),
+  fiche à gauche, nouveau Reel.
+- **Regarder** : nouveau chapeau, 3 angles ; Coulisses « Vues de l'extérieur / de l'intérieur » avec le Jeune ballet du CNSMD de Lyon ; fiches élargies.
+- **Raconter** : « Je repars avec » sans carte d'œuvre (Reel + fiche) ; « Histoires de danse » : fiche à gauche, pile à 70 % à droite.
+- **Plan de com** : le spectacle mis en avant devient le Jeune ballet du CNSMD de Lyon (26 février 2027, 20h, date fictive) ;
+  bandeau « Spectacle mis en avant », case « BALLET », pastille « Jour J · Jeune ballet · 20h », mot de J-14 « élan » sur la photo du ballet.
+- **Sanity** : document « Spectacle mis en avant » (titre, titre court, mot du calendrier, lieu, mention, date, heure) dont les dates
+  de publication découlent ; interrupteur « Page visible » par page (À propos) ; lien interne dans les textes ; surtitre de hero ;
+  fond de fin pour les capsules ; fiche sur les carrousels.
+
 ### Retouches (2026-12-05)
 - Mentions « Proposition — maquette » retirées partout (téléphone, Reels, carrousels, navigateur, plan de com).
 - Listes à puces : les puces apparaissent avec le premier mot de leur ligne au lieu d'être visibles dès le chargement.

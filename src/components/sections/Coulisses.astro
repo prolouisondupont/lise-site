@@ -297,7 +297,8 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
 
   @media (min-width: 75rem) {
     .coulisses__body {
-      grid-template-columns: minmax(0, 733fr) minmax(0, 338fr);
+      grid-template-columns: minmax(0, 733fr) minmax(0, 472fr);
+      margin-inline-end: calc(-1 * min(8.75rem, var(--page-inset) - 1.5rem)); /* la fiche déborde à droite (maquette) */
       column-gap: clamp(2.5rem, 5.2vw, 4.6875rem); /* 75 px */
       align-items: start;
     }

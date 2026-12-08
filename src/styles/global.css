@@ -1,3 +1,7 @@
+/* Polices libres (OFL) servies avec le site : Host Grotesk, Newsreader (graisses et italiques variables). */
+@import '@fontsource-variable/host-grotesk';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 @import './fonts.css';
 @import './reset.css';
 @import './tokens.css';
@@ -95,6 +99,23 @@ a {
   .t-recit p {
     text-wrap: wrap;
   }
+}
+
+/* Ligne blanche voulue dans un texte (paragraphe vide dans Sanity). */
+.told-space {
+  block-size: 1lh;
+}
+
+/* Lien dans un texte (passage en gras de l'Accueil…) : souligné au survol et au clavier. */
+.told-link {
+  text-decoration: none;
+}
+
+.told-link:hover,
+.told-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 /* Paragraphes qui s'enchaînent sans espace, gras et puces (présentations de section). */

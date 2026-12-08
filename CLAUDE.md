@@ -6,7 +6,8 @@ Contexte projet pour Claude Code. À placer à la racine du dépôt.
 
 Site « CV interactif » de Lise, qui candidate au poste de **chargée de communication du CCNT** (centre chorégraphique national). Le site doit **démontrer** ce qu'elle ferait dans le poste : ses idées de formats (posts, carrousels, Reels, stories, pages web) sont présentées **mises en situation** (faux téléphone Instagram, miniatures vidéo, page spectacle dans un navigateur, plan de com en calendrier).
 
-- Pièce **fictive** servant de fil rouge : **« MUE »**, représentation le **vendredi 26 février 2027**.
+- Spectacle **mis en avant** servant de fil rouge (document Sanity `piece`) : **Jeune ballet du CNSMD de Lyon**, au CCNT,
+  **vendredi 26 février 2027 à 20h** (date fictive). Jusqu'au 2026-12-08 : pièce fictive « MUE ».
 - Contenus simulés (compte Instagram, posts, vues) : **pas de mention « Proposition — maquette »** (retirée à la demande de Louison le 2026-12-05) ; les sections portent l’étiquette « Proposition de contenu » quand c’est utile.
 - Langue du site : français (`<html lang="fr">`).
 
@@ -22,12 +23,14 @@ Site « CV interactif » de Lise, qui candidate au poste de **chargée de commun
 
 Avant d'utiliser une API Astro, Sanity, Vercel ou Supabase, **vérifier la documentation actuelle** (les MCP Sanity et Vercel sont disponibles) plutôt que de se fier à sa mémoire.
 
-## 3. Design — source de vérité : Figma (DA v2, 2026-12-02)
+## 3. Design — source de vérité : Figma (DA v2 du 2026-12-02, maquettes v2 du 2026-12-08)
 
 Fichier : https://www.figma.com/design/RDPIuKVZb1aeO2bza9b2Ke/Lise---Site
 
-- Page **Structure** : wireframes low-fi (référence de structure) et maquettes mid-fi validées :
-  - Accueil : node `69:1012` · Danser : `69:454` · Regarder : `108:2070` · Raconter : `112:2795` · Plan de communication : `155:309` (page à part, hors nav) · Danser à jour : `114:318`
+- Page **Structure** : **référence actuelle = section `189:327`** « v2 — après commentaires de Lise (08/12) » :
+  - Accueil `189:328` · Danser `192:386` · Regarder `189:579` (+ `189:686`) · Raconter `189:787` · À propos `192:455` ·
+    Plan de communication `189:337` (hors nav) · carte fiche format `190:390`.
+  - Anciennes maquettes (archives) : Accueil `69:1012` · Danser `69:454` / `114:318` · Regarder `108:2070` · Raconter `112:2795` · Plan `155:309`.
 - Page **Style Guide v2** : typographie (`77:36`), couleurs (`78:57`), rythme des fonds et matières (`80:60`),
   variables Figma (collection « Couleurs »). Le style guide v1 est archivé (`77:35`).
 
@@ -36,13 +39,19 @@ Utiliser le MCP Figma (`get_design_context`, `get_screenshot`) sur le node de la
 Esprit : contemporain, proche des centres chorégraphiques nationaux et des théâtres d'aujourd'hui.
 
 ### Typographie
-- **Apfel Grotezk Regular uniquement** (Collletttivo, licence OFL, woff2 dans `public/fonts/apfel-grotezk/`), en **bas de casse** : titres, chiffres ; capitales espacées pour la navigation (+6 %) et les surtitres (+5 %).
-- **Kalice** (Regular, Italic, Medium, Bold) : accroches, récits, questions, texte courant, fiches format.
-- Mango Grotesque n'est plus utilisée. Ne jamais remplacer Apfel / Kalice par une autre police ; si un fichier manque, laisser un TODO visible. Les fichiers Kalice d'essai ne sont jamais publiés.
+Deux rôles, chacun porté par une variable de `src/styles/tokens.css` : **`--font-display`** (titres, chiffres, nav, surtitres)
+et **`--font-text`** (accroches, récits, questions, texte courant, fiches). Ne jamais écrire un nom de police ailleurs.
+- **Actuellement (2026-12-08, provisoire)** : **Host Grotesk** (display) et **Newsreader** (texte), paquets Fontsource variables
+  (`@fontsource-variable/host-grotesk`, `@fontsource-variable/newsreader`, axes opsz + italique), importés dans `global.css`.
+- **Cible après achat des licences** : **Apfel Grotezk** Regular (Collletttivo, OFL, woff2 déjà dans `public/fonts/apfel-grotezk/`)
+  et **Kalice** (Regular, Italic, Medium, Bold, woff2 à déposer dans `public/fonts/kalice/`). Bascule :
+  `--font-display: var(--font-apfel)` et `--font-text: var(--font-kalice)`. Les fichiers Kalice d'essai ne sont jamais publiés.
+- Titres en **bas de casse** ; capitales espacées pour la navigation (+6 %) et les surtitres (+5 %). Seule exception : le titre
+  « FICHE FORMAT » des cartes (capitales, gras).
 - La hiérarchie vient de la taille et du contraste sans / serif, **jamais du gras** (sauf intitulés de fiche format). Une seule couleur de texte : l'encre `#2B095C`.
 - Échelle desktop (fluide avec `clamp()`), interlignage 100 % sauf mention :
-  - Apfel : display page 200 · display accueil 180 (un verbe par ligne) · titre de section 80 · chiffre 72 + unité 32 capitales · titre de bloc 48 · titre de carte 32 · nav 22 · surtitre 12
-  - Kalice : signature 48 · chapeau 40/120 % · repère 44/120 % · question 32 italique · texte courant 18/130 % · fiche format 18/150 % Medium + Bold, −1,9 %, encre à 80 % · légende 12 Medium
+  - Display : display page 200 · display accueil 180 (un verbe par ligne) · titre de section 80 · chiffre 72 + unité 32 capitales · titre de bloc 48 · titre de carte 32 · nav 22 · surtitre 12
+  - Texte : signature 48 · chapeau 40/120 % · repère 44/120 % · question 32 italique · texte courant 18/130 % · fiche format 18/150 % Medium + Bold, −1,9 %, encre à 80 % · légende 12 Medium
 
 ### Couleurs (tokens)
 `--encre #2B095C` · `--violet-intense #470098` · `--lilas #CAADFF` · `--rose-pale #FFDCD9` · `--rose-the #D8C5CC` · `--perle #D4D4D4` · `--brun-rose #8D6764` · `--creme-50 #F5EEEA` · `--blanc` · `--surligneur #FFF1B8`.
@@ -56,27 +65,37 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
 - Dégradés : base + 5 halos floutés (σ 55 px non étiré) qui dérivent lentement, grain ; immobiles avec `prefers-reduced-motion`.
 
 ### Éléments récurrents
-Nav centrée, page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px · cartes questions 454 × 144 inclinées · carte d'angle rose pâle (photo rayon 6) · panneau à points (9 px, 40 %) · grain.
-Pas de nav sur l'Accueil (les verbes sont les liens).
+Nav centrée (Accueil, Danser, Regarder, Raconter, À propos), page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px ·
+cartes questions inclinées · panneau à points (9 px, 40 %) · grain ·
+**fiche format = carte blanche** (rayon 8, ombre, petit trou en haut) qui se soulève au survol et se détache au clic.
+Pas de nav sur l'Accueil (les verbes sont les liens) ; bouton « À propos » en pastille de verre en haut à droite.
 
 ## 4. Structure du site
 
-4 pages, chacune composée de sections :
-- **Accueil** : hero « DANSER / REGARDER / RACONTER » + texte de démarche.
-- **Danser** (Pratiquer & partager) : 01 La pratiquante (frise 12 / 22 / 26 ans) · respiration · 02 La scène aux amateur.rice.s (Reel + questions + fiche format).
-- **Regarder** (Découvrir & observer) : 01 Les clés d'un spectacle (onglets des 4 angles + post + carrousel) · respiration · 02 Coulisses en scène (Reel + page spectacle dans un navigateur).
-- **Raconter** (Transmettre & prolonger) : 01 « Je repars avec » (Reel + mots-clés) · 02 Histoires de danse (carrousel) · respiration · Exemple de plan de communication (calendrier février 2027, clic sur une publication → modale avec aperçu du post).
+Pages, chacune composée de sections (liste dans `src/lib/routes.ts`) :
+- **Accueil** : hero « DANSER / REGARDER / RACONTER » + texte de démarche (le passage en gras mène au plan de communication) + bouton « À propos ».
+- **Danser** (la place de la pratique amateur) : La scène aux amateur.rice.s (texte, questions, fiche + Reel ; fond rose puis crème).
+- **Regarder** : Les clés d'un spectacle (3 angles + téléphone + fiche) · Coulisses en scène (vues de l'extérieur / de l'intérieur :
+  page spectacle dans un navigateur + carrousel + fiche).
+- **Raconter** : « Je repars avec » (Reel + fiche) · Histoires de danse (fiche + pile de visuels à 70 %).
+- **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels ») · La pratiquante (frise 12 / 22 / 26 ans)
+  · Mes stages au CCNT (texte + carte CV avec bouton PDF). Peut être masquée (« Page visible » dans Sanity).
+- **Plan de communication** (hors nav) : bandeau « Spectacle mis en avant », calendrier de février 2027, aperçu de la publication choisie.
 
 Chaque page se termine par « Page suivante » + contact. Les bandeaux « Respiration » = fond dégradé + citation, révélés par une arche au scroll.
 
 ## 5. Modèle de contenu Sanity (cible)
 
 - `settings` (singleton) : nom, nav, coordonnées, CV PDF, SEO par défaut.
-- `page` (4 documents fixes : accueil, danser, regarder, raconter) : hero + tableau de **sections** (page builder).
-- Types de sections : `heroPage`, `frise`, `capsule` (Reel + texte + fiche), `onglets` (angles éditoriaux), `carrousel`, `coulisses`, `respiration`, `planDeCom`, `texte`.
+- `page` (documents fixes : accueil, danser, regarder, raconter, plan-de-communication, a-propos) : hero (surtitre, titre, chapeau, dégradé)
+  + tableau de **sections** (page builder) + **« Page visible »** (une page masquée sort de la nav, du pied de page et du build).
+- Types de sections : `heroPage`, `frise`, `capsule` (texte + questions + Reel + fiche ; fond de début et de fin), `onglets` (angles éditoriaux),
+  `carrousel` (pile + fiche), `coulisses`, `planDeCom`, `texte` (surtitre, titre, texte riche, carte CV). Prévu : `respiration`.
+- Textes riches : gras, italique, puces, **lien vers une page** (annotation `internalLink`).
 - `format` : fiche format (concept, objectif, publication, réalisation, déclinaison).
 - `post` : une publication simulée — type (post | carrousel | reel | story | web), visuels / vidéo, légende, hashtags, position relative au Jour J (ex. -21), format lié. **Une seule source** pour les maquettes de téléphone, le calendrier et la modale.
-- `piece` : nom (« MUE »), date du Jour J, visuels.
+- `piece` (« Spectacle mis en avant ») : titre, titre court (légende), mot du calendrier (case du Jour J), lieu, mention (« date fictive »),
+  date et heure. **Les dates des publications en découlent** (Jour J + décalage du post).
 - `version` : version du site adaptée à une offre — slug, titre interne, offre ciblée (notes), `isDefault`, `noindex`, sections masquées par page, textes surchargés (démarche, accroches).
 
 Routage des versions : `/` = version par défaut ; `/[version]/`, `/[version]/danser`, etc. pour les autres (non indexées).
@@ -93,7 +112,8 @@ Un seul effet fort par section. Prévus :
 - Carrousels : pile de cartes / glisser comme sur mobile.
 - Reels : miniature → lecture agrandie au clic.
 - Souvenir de stage : effet sticker au clic.
-- Plan de com : calendrier → modale accessible (focus piégé, Échap, retour du focus).
+- Plan de com : calendrier → aperçu à côté (boutons radio, clavier, sans JS).
+- Fiches format : la carte se soulève au survol et se détache au clic.
 - Entre les pages : transition « cartes empilées » via View Transitions.
 
 Toujours : `prefers-reduced-motion` respecté, contenu lisible sans JS, navigation au clavier.

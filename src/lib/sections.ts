@@ -25,7 +25,7 @@ export function sectionTones(section: Section): { start: Tone; end: Tone } {
     }
     case 'capsule': {
       const tone = clean(section.tone, 'creme');
-      return { start: tone, end: tone };
+      return { start: tone, end: clean(section.toneEnd, tone) };
     }
     case 'onglets': {
       const tone = clean(section.tone, 'blanc');
@@ -33,6 +33,10 @@ export function sectionTones(section: Section): { start: Tone; end: Tone } {
     }
     case 'carrousel': {
       const tone = clean(section.tone, 'blanc');
+      return { start: tone, end: tone };
+    }
+    case 'texte': {
+      const tone = clean(section.tone, 'creme');
       return { start: tone, end: tone };
     }
     case 'planDeCom': {

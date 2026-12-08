@@ -1,11 +1,13 @@
 ---
-// Carrousel « Histoires de danse » — Figma 125:708 → 125:739 : texte à gauche, pile de visuels à droite,
-// panneau à points derrière. Effet : la pile se fait glisser carte par carte (Deck).
+// Carrousel « Histoires de danse » — Figma 189:787 (v2) : texte pleine largeur, puis fiche format à gauche
+// et pile de visuels réduite (70 %) à droite, panneau à points derrière.
+// Effet : la pile se fait glisser carte par carte (Deck).
 import type { SectionOf } from '../../lib/sections';
 import { sectionTones } from '../../lib/sections';
 import Backdrop from '../Backdrop.astro';
 import Deck from '../Deck.astro';
 import DotPanel from '../DotPanel.astro';
+import Fiche from '../Fiche.astro';
 import TellText from '../TellText.astro';
 import TellTitle from '../TellTitle.astro';
 
@@ -31,14 +33,15 @@ const slides = section.slides ?? [];
     <h2 id={titleId} class:list={['t-section carrousel__title', told]} data-reveal>
       <TellTitle text={section.title ?? ''} animate={animate} start={0} />
     </h2>
+    {
+      blocks.length > 0 && (
+        <div class:list={['carrousel__intro t-recit t-recit--serre', told]} data-reveal>
+          <TellText blocks={blocks} pace={0.6} />
+        </div>
+      )
+    }
     <div class="carrousel__body">
-      {
-        blocks.length > 0 && (
-          <div class:list={['carrousel__intro t-recit t-recit--serre', told]} data-reveal>
-            <TellText blocks={blocks} pace={0.6} />
-          </div>
-        )
-      }
+      {section.format && <Fiche format={section.format} animate={animate} />}
       {
         slides.length > 0 && (
           <div class:list={['carrousel__deck', told]} data-reveal>
@@ -67,25 +70,50 @@ const slides = section.slides ?? [];
     inset: -1.25rem calc(-0.6 * var(--page-inset)) -2rem;
   }
 
+  .carrousel__intro {
+    max-inline-size: 75.5rem;
+    margin-block-start: clamp(1.5rem, 3.7vw, 3.6875rem);
+  }
+
   .carrousel__body {
     display: grid;
+    justify-items: center;
     gap: 3rem;
-    margin-block-start: clamp(1.5rem, 3.7vw, 3.6875rem);
+    margin-block-start: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .carrousel__body :global(.fiche) {
+    justify-self: stretch;
+  }
+
+  /* Pile à 70 % : cartes de 280 × 350. */
+  .carrousel__deck {
+    --deck-w: 17.5rem;
+    --step-x: 1.1375rem;
+    --step-y: 0.9625rem;
   }
 
   @media (min-width: 64rem) {
     .carrousel__body {
-      grid-template-columns: minmax(0, 532fr) minmax(0, 613fr);
+      grid-template-columns: minmax(0, 468fr) minmax(0, 677fr);
       column-gap: clamp(2rem, 4.5vw, 4rem);
       align-items: start;
     }
 
+    .carrousel__body :global(.fiche) {
+      justify-self: start;
+      inline-size: min(100%, 25.5rem); /* 408 px */
+      margin-inline-start: 3.75rem;
+    }
+
     .carrousel__deck {
-      margin-block-start: -0.25rem;
+      justify-self: start;
+      margin-block-start: 2rem;
+      margin-inline-start: 7.5rem;
     }
 
     .carrousel__inner :global(.carrousel__panel) {
-      inset: -27.5rem -5.5rem -2rem -4rem;
+      inset: -1.25rem -5.5rem -2rem -4rem;
     }
   }
 </style>

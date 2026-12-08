@@ -8,11 +8,15 @@ import { PAGES, type PageSlug } from '../lib/routes';
 
 export const prerender = true;
 
-export const getStaticPaths = (() =>
-  PAGES.map((page) => ({
+// Pages masquées dans Sanity (« Page visible » décoché) : pas générées.
+export const getStaticPaths = (async () => {
+  const { data } = await loadPageView('accueil');
+  const hidden = new Set(data.hidden ?? []);
+  return PAGES.filter((page) => !hidden.has(page.slug)).map((page) => ({
     params: { slug: page.slug === 'accueil' ? undefined : page.slug },
     props: { slug: page.slug },
-  }))) satisfies GetStaticPaths;
+  }));
+}) satisfies GetStaticPaths;
 
 const { slug } = Astro.props as { slug: PageSlug };
 const { data } = await loadPageView(slug);

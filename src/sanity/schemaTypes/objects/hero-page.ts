@@ -36,9 +36,16 @@ export const heroPage = defineType({
       validation: (rule) => rule.required().max(60).warning('Au-delà de 60 caractères, le titre devient très long.'),
     }),
     defineField({
+      name: 'kicker',
+      title: 'Surtitre',
+      description: 'Petite ligne au-dessus du titre (pages intérieures) : « Lise Oudda · chargée de communication… ».',
+      type: 'string',
+      hidden: ({ document }) => isHome(document),
+    }),
+    defineField({
       name: 'intro',
       title: 'Texte d’introduction',
-      description: 'Quelques lignes sous le titre. Gras et italique possibles ; Entrée pour un nouveau paragraphe.',
+      description: 'Quelques lignes sous le titre. Gras, italique et liens possibles ; Entrée pour un nouveau paragraphe.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -50,7 +57,16 @@ export const heroPage = defineType({
               { title: 'Gras', value: 'strong' },
               { title: 'Italique', value: 'em' },
             ],
-            annotations: [],
+            annotations: [
+              {
+                name: 'internalLink',
+                title: 'Lien vers une page',
+                type: 'object',
+                fields: [
+                  defineField({ name: 'page', title: 'Page', type: 'reference', to: [{ type: 'page' }], validation: (rule) => rule.required() }),
+                ],
+              },
+            ],
           },
         }),
       ],

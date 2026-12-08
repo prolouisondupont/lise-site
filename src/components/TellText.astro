@@ -1,6 +1,8 @@
 ---
 // Paragraphes et listes à puces racontés mot à mot (rythme suivant la ponctuation).
-// Les puces sont dessinées (::before) pour apparaître avec le premier mot de leur ligne, pas avant.
+// - Les puces sont dessinées (::before) pour apparaître avec le premier mot de leur ligne, pas avant.
+// - Un lien (annotation Sanity) couvre tous ses mots : un seul <a>, pas un par mot.
+// - Un paragraphe vide garde sa place (ligne blanche voulue dans le texte).
 import { tellText, type Fragment, type TellBlock, type Word } from '../lib/storytelling';
 
 interface Props {
@@ -11,45 +13,68 @@ interface Props {
 }
 
 const { blocks, start = 0, pace = 1 } = Astro.props;
-// Les blocs vides ne donnent pas de paragraphe.
-const filled = blocks.filter((block) => block.children?.some((span) => span.text?.trim()));
+const isFilled = (block: TellBlock) => Boolean(block.children?.some((span) => span.text?.trim()));
+const filled = blocks.filter(isFilled);
 const { paragraphs } = tellText(filled, start, pace);
 const fragmentTag = (fragment: Fragment) => (fragment.strong ? 'strong' : fragment.em ? 'em' : 'span');
 
-/** Puces qui se suivent = une seule liste. */
-const groups: { list: boolean; items: (Word | null)[][] }[] = [];
-paragraphs.forEach((words, index) => {
-  const list = Boolean(filled[index]?.listItem);
+/** Puces qui se suivent = une seule liste ; les blocs vides deviennent des espaces. */
+type Group = { kind: 'p' | 'ul' | 'space'; items: (Word | null)[][] };
+const groups: Group[] = [];
+let index = 0;
+blocks.forEach((block, i) => {
+  if (!isFilled(block)) {
+    // Espace seulement entre deux paragraphes.
+    if (i > 0 && i < blocks.length - 1 && groups.at(-1)?.kind !== 'space') groups.push({ kind: 'space', items: [] });
+    return;
+  }
+  const words = paragraphs[index++] ?? [];
   const last = groups.at(-1);
-  if (list && last?.list) last.items.push(words);
-  else groups.push({ list, items: [words] });
+  if (block.listItem && last?.kind === 'ul') last.items.push(words);
+  else groups.push({ kind: block.listItem ? 'ul' : 'p', items: [words] });
 });
+
+/** Mots consécutifs qui partagent un lien → un seul segment. */
+const runs = (words: (Word | null)[]) => {
+  const out: { href?: string | undefined; words: (Word | null)[] }[] = [];
+  for (const word of words) {
+    const href = word?.fragments[0]?.href;
+    const last = out.at(-1);
+    if (last && last.href === href) last.words.push(word);
+    else out.push({ href, words: [word] });
+  }
+  return out;
+};
 ---
 
 {
-  groups.map(({ list, items }) => {
-    const Item = list ? 'li' : 'p';
+  groups.map(({ kind, items }) => {
+    if (kind === 'space') return <p class="told-space" aria-hidden="true" />;
+    const Item = kind === 'ul' ? 'li' : 'p';
     const content = items.map((words) => (
       <Item
-        class={list ? 'told-bullet' : undefined}
-        style={list ? `--delay: ${words.find((word) => word !== null)?.delay ?? 0}ms` : undefined}
+        class={kind === 'ul' ? 'told-bullet' : undefined}
+        style={kind === 'ul' ? `--delay: ${words.find((word) => word !== null)?.delay ?? 0}ms` : undefined}
       >
-        {words.map((word) =>
-          word === null ? (
-            <br />
-          ) : (
-            <>
-              <span class="told-word" style={`--delay: ${word.delay}ms`}>
-                {word.fragments.map((fragment) => {
-                  const Tag = fragmentTag(fragment);
-                  return <Tag>{fragment.text}</Tag>;
-                })}
-              </span>{' '}
-            </>
-          ),
-        )}
+        {runs(words).map((run) => {
+          const inner = run.words.map((word) =>
+            word === null ? (
+              <br />
+            ) : (
+              <>
+                <span class="told-word" style={`--delay: ${word.delay}ms`}>
+                  {word.fragments.map((fragment) => {
+                    const Tag = fragmentTag(fragment);
+                    return <Tag>{fragment.text}</Tag>;
+                  })}
+                </span>{' '}
+              </>
+            ),
+          );
+          return run.href ? <a class="told-link" href={run.href}>{inner}</a> : inner;
+        })}
       </Item>
     ));
-    return list ? <ul role="list">{content}</ul> : content;
+    return kind === 'ul' ? <ul role="list">{content}</ul> : content;
   })
 }

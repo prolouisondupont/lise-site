@@ -27,7 +27,7 @@ export const structure: StructureResolver = (S) =>
               ),
             ),
         ),
-      S.documentTypeListItem('piece').title('Pièce (MUE)'),
+      S.documentTypeListItem('piece').title('Spectacle mis en avant'),
       S.documentTypeListItem('post').title('Publications').icon(ImagesIcon),
       S.documentTypeListItem('format').title('Fiches format').icon(ClipboardIcon),
       S.divider(),

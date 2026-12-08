@@ -28,7 +28,8 @@ interface Props {
 const { section, animate = true, first = false, flush = false } = Astro.props;
 const titleId = `capsule-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
-const tone = sectionTones(section).start;
+const { start: tone, end: toneEnd } = sectionTones(section);
+const shift = toneEnd !== tone;
 const blocks = Array.isArray(section.intro) ? section.intro : [];
 const questions = (section.questions ?? []).filter(Boolean);
 const work = section.work?.image?.asset ? section.work : null;
@@ -45,8 +46,8 @@ const CARDS = [
 const LONG = 40;
 ---
 
-<section class:list={['capsule', work ? 'capsule--work' : 'capsule--questions', first && 'capsule--first']} data-capsule aria-labelledby={titleId}>
-  {!first && <Backdrop tone={tone} flush={flush} />}
+<section class:list={['capsule', work ? 'capsule--work' : questions.length ? 'capsule--questions' : 'capsule--plain', first && 'capsule--first', shift && 'capsule--shift']} data-capsule aria-labelledby={titleId}>
+  {(!first || shift) && <Backdrop tone={tone} flush={flush && !first} />}
 
   <div class="column">
     <SectionHeading
@@ -54,8 +55,7 @@ const LONG = 40;
       title={section.title ?? ''}
       tag={section.tag}
       animate={animate}
-      class={questions.length ? 'capsule__heading--narrow' : undefined}
-    />
+          />
     {
       blocks.length > 0 && (
         <div class:list={['capsule__intro t-recit t-recit--serre', told]} data-reveal>
@@ -85,9 +85,9 @@ const LONG = 40;
 
     <div class="capsule__body">
       {
-        first && (
+        (first || shift) && (
           <div class="capsule__fold">
-            <Backdrop tone={tone} />
+            <Backdrop tone={shift ? toneEnd : tone} />
           </div>
         )
       }
@@ -132,11 +132,6 @@ const LONG = 40;
 
   .capsule--first {
     padding-block-start: 0;
-  }
-
-  /* Deux lignes, comme la maquette. */
-  .capsule :global(.capsule__heading--narrow .section-heading__title) {
-    max-inline-size: 5.6em;
   }
 
   .capsule__intro {
@@ -276,11 +271,16 @@ const LONG = 40;
     font-size: var(--step-body);
   }
 
-  /* Première section : la couleur arrive au milieu du téléphone (maquette). */
+  /* Première section : la couleur arrive au milieu du téléphone (maquette).
+     Avec une couleur de fin (Danser) : la section s'ouvre en rose, le corps passe en crème. */
   .capsule__fold {
     position: absolute;
     inset-block: 17.5rem calc(-1 * clamp(4rem, 7vw, 6rem));
     inset-inline: 0;
+  }
+
+  .capsule--shift .capsule__fold {
+    inset-block-start: 3.5rem;
   }
 
   @media (min-width: 64rem) {
@@ -292,13 +292,47 @@ const LONG = 40;
     }
 
     .capsule--questions .capsule__body :global(.fiche) {
-      margin-block-start: 12rem;
-      padding-inline-start: 4.8125rem; /* 77 px */
+      grid-area: 1 / 1;
+      justify-self: start;
+      inline-size: min(100%, 32.75rem); /* 524 px */
+      margin-block-start: 9.25rem;
+      margin-inline-start: 2.5rem;
     }
 
     .capsule--questions .capsule__reel {
+      grid-area: 1 / 2;
       justify-items: start;
       padding-inline-start: 11.125rem;
+    }
+
+    /* Le corps déborde à droite : le pli reste centré sur la page. */
+    .capsule--questions .capsule__fold {
+      inset-inline-end: 4.0625rem;
+    }
+
+    .capsule--plain .capsule__fold {
+      inset-inline-end: 2.6875rem;
+    }
+
+    .capsule--plain .capsule__body {
+      grid-template-columns: minmax(0, 1fr) 20rem minmax(0, 25.5rem);
+      align-items: start;
+      column-gap: 2.5rem;
+      margin-block-start: 4rem;
+      margin-inline-end: -2.6875rem;
+    }
+
+    .capsule--plain .capsule__reel {
+      grid-column: 2;
+    }
+
+    .capsule--plain .capsule__body :global(.fiche) {
+      grid-column: 3;
+      margin-block-start: 6.5rem;
+    }
+
+    .capsule--plain .capsule__body :global(.capsule__panel) {
+      inset: 16rem calc(-0.6 * var(--page-inset)) -2rem;
     }
 
     .capsule--questions .capsule__body :global(.capsule__panel) {

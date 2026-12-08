@@ -329,9 +329,9 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
   /* ---- Trois colonnes : positions de la maquette ---- */
   @media (min-width: 75rem) {
     .onglets__body {
-      grid-template-columns: minmax(0, 337fr) minmax(18.5rem, 365fr) minmax(0, 338fr);
-      column-gap: clamp(2.5rem, 4.583vw, 4.125rem); /* 66 px */
-      margin-inline-end: -1.6875rem;
+      grid-template-columns: minmax(0, 337fr) minmax(18.5rem, 365fr) minmax(0, 498fr);
+      column-gap: clamp(2rem, 2.8vw, 2.5rem);
+      margin-inline-end: calc(-1 * min(7.5rem, var(--page-inset) - 1.5rem)); /* la fiche déborde à droite (maquette) */
       align-items: start;
     }
 
@@ -350,7 +350,7 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
 
     .onglets__body :global(.fiche) {
       grid-column: auto;
-      margin-block-start: 9.5625rem; /* 153 px */
+      margin-block-start: 6.8125rem; /* 109 px */
     }
 
     .onglets__body :global(.onglets__panel) {
