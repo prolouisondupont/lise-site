@@ -65,7 +65,7 @@ export const settings = defineType({
           },
         }),
       ],
-      validation: (rule) => rule.max(4),
+      validation: (rule) => rule.max(5),
     }),
     defineField({
       name: 'contact',
