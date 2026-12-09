@@ -73,6 +73,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           _id,
           _type,
           kind,
+          "video": video.asset->url,
           label,
           headline,
           subline,

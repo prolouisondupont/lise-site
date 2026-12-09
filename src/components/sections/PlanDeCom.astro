@@ -369,8 +369,12 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
   }
 
   /* ---- Calendrier ---- */
+  /* Calendrier sur un fond très clair (rose pâle adouci), coins de 8 px comme les fiches. */
   .plan__calendar {
     align-self: start;
+    padding: clamp(1.25rem, 2.8vw, 2.5rem);
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--rose-pale) 55%, var(--blanc));
   }
 
   .plan__month {
@@ -900,8 +904,5 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
       align-items: start;
     }
 
-    .plan__calendar {
-      padding-block-start: 1.5rem; /* le mois s'aligne sur la date de l'aperçu */
-    }
   }
 </style>

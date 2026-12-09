@@ -125,7 +125,7 @@ Un seul effet fort par section. Prévus :
 - Respirations : arche qui s'ouvre au scroll.
 - Angles éditoriaux : onglets avec rebond (bouncy tabs).
 - Carrousels : pile de cartes / glisser comme sur mobile.
-- Reels : miniature → lecture agrandie au clic.
+- Reels : vidéo courte muette en boucle dans le téléphone (champ « Vidéo »), lancée quand il est visible ; photo fixe avec prefers-reduced-motion.
 - Souvenir de stage : effet sticker au clic.
 - Plan de com : calendrier → aperçu à côté (boutons radio, clavier, sans JS).
 - Fiches format : la carte se soulève au survol et se détache au clic.

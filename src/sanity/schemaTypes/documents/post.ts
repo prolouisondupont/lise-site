@@ -50,6 +50,15 @@ export const post = defineType({
       validation: (rule) => rule.max(10),
     }),
     defineField({
+      name: 'video',
+      title: 'Vidéo (Reel)',
+      description:
+        'MP4 court, sans le son, qui tourne en boucle dans le téléphone (quelques secondes, 640 px de large, moins de 2 Mo). Le premier visuel sert d’image d’attente.',
+      type: 'file',
+      group: 'visuel',
+      options: { accept: 'video/mp4' },
+    }),
+    defineField({
       name: 'label',
       title: 'Étiquette',
       description: 'Bandeau rouge sur le premier visuel : « À la rencontre de ». Pour un Reel : la phrase en sous-titre.',
