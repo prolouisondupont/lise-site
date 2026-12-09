@@ -230,6 +230,13 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
             asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
             hotspot,
             crop
+          },
+          planImage{
+            _key,
+            alt,
+            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },
+            hotspot,
+            crop
           }
         }
       }

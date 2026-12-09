@@ -5,6 +5,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Retouches (2026-12-09, retours de Lise 16h24)
+- Plan de com : plus de lien « Ensuite… » le dernier jour (27 février) ; texte du 5 février développé (premier carrousel « Histoires de danse ») ; photo de Michèle Murray recadrée plus haut (tête moins coupée) ; le 19 février montre la répétition des danseur·euse·s ; nouvelle image de Lise pour le 27.
+- Nouveau champ « Image dans le plan de communication » sur les publications : remplace le premier visuel dans le calendrier seulement (le carrousel de Regarder garde le sien).
+- « À voir, à entendre » : titre « Danse noire » (Figma 149:972).
+
 ### Retouches (2026-12-09, commentaires de Lise)
 - Plan de com, d'après les commentaires Figma : le 12 février devient « À la rencontre de Michèle Murray », le 23 « À voir, à entendre », le 25 « Avant de venir » (ce sont les publications de Regarder, une seule source) ; le 27, le Reel « Je repars avec un geste » montre une image de la vidéo de Lise. Le 5 (le plié) et le 19 (Coulisses) ne changent pas. « 1 mot pour entrer dans l'œuvre » (élan + page web) et « 1 élément à observer » sortent du calendrier. Intro : « Sept publications ».
 - Plan de com : le titre du visuel n'est en très grand que pour un seul mot court ; les noms longs restent dans la carte.

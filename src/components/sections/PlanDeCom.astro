@@ -202,6 +202,8 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
             const head = pubs[0]!;
             const next = nextDay(day);
             const nextPub = byDay.get(next)![0]!;
+            // Le dernier jour (J+1) ne renvoie pas au premier.
+            const isLast = day === days.at(-1);
             return (
               <article class="plan__day" data-day={day} aria-label={`${jLabel(head.offset)} : ${head.title}`}>
                 <p class="plan__when">{head.when}</p>
@@ -218,7 +220,7 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
                   </fieldset>
                 )}
                 {pubs.map((pub, i) => {
-                  const image = pub.visuals?.[0];
+                  const image = pub.planImage?.asset ? pub.planImage : pub.visuals?.[0];
                   return (
                     <div class="plan__pub" data-pub={pubs.length > 1 ? i : undefined}>
                       <div class:list={['plan__visual', `plan__visual--${pub.kind}`, !image?.asset && 'plan__visual--type']}>
@@ -288,7 +290,7 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
                             Voir le format <span aria-hidden="true">→</span>
                           </a>
                         )}
-                        {days.length > 1 && (
+                        {days.length > 1 && !isLast && (
                           <label class="plan__next" for={`${id}-d${next}`}>
                             Ensuite, {jLabel(nextPub.offset)} : {nextPub.title} <span aria-hidden="true">→</span>
                           </label>

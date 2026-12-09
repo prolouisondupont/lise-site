@@ -120,6 +120,23 @@ export const post = defineType({
       validation: (rule) => rule.integer(),
     }),
     defineField({
+      name: 'planImage',
+      title: 'Image dans le plan de communication',
+      description:
+        'Facultatif : remplace le premier visuel dans l’aperçu du calendrier seulement (le téléphone garde ses visuels). Cadrage paysage.',
+      type: 'image',
+      group: 'plan',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Description de l’image',
+          description: 'Lue par les lecteurs d’écran.',
+          type: 'string',
+        }),
+      ],
+    }),
+    defineField({
       name: 'time',
       title: 'Heure de publication',
       description: '« 18h »',

@@ -136,6 +136,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   23 À voir, à entendre · 25 Avant de venir · 26 Jour J (story infos pratiques) · 27 Je repars avec un geste (image de la vidéo de Lise).
   Les angles de Regarder servent directement au calendrier (champs « Jour » et « Titre » renseignés sur ces publications).
   Mention sous la fiche (champ `note` des fiches format) ; carte de l'œuvre arrondie ; photo « À voir, à entendre » (149:972).
+  Puis (16h24) : pas de « Ensuite » le dernier jour, texte du 5 développé, champ `planImage` (image propre au calendrier,
+  utilisée le 19), recadrage de Michèle Murray, autre image de Lise le 27, titre « Danse noire ».
 - [x] **Retouches (2026-12-09, suite)** : points limités à la zone fiche, hero ≈ 2/3 d'écran, toutes les pages dans le pied de page, jour du plan réinitialisé au chargement.
 - [x] **Grille et espacements (2026-12-09)** : tokens de rythme vertical appliqués à toutes les sections, pied de page complet
   (contact, CV, « Continuer la lecture »), titres h2 identiques, étiquettes « Proposition de contenu » supprimées, alignement optique
