@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- Reel de Danser : légende de la maquette 192:386 (« *La scène aux amateur.rice.s* #2 : Pratiquante de danses depuis plus de 15 ans… »). Bandeaux rouges des Reels sur une seule ligne.
 - **Vidéo dans les Reels** (nouveau champ « Vidéo » des publications) : muette, en boucle, lancée quand le téléphone est visible, photo d'attente, fixe avec prefers-reduced-motion. Danser : 5 s sans sous-titres ; Raconter : les 7 premières secondes (questions incrustées).
 - Plan de com : fond rose très pâle derrière le calendrier.
 - **Polices : Apfel Grotezk (titres, Regular + Fett) et Kalice (texte) partout**, sauf les maquettes de téléphone. Host Grotesk retirée ; Newsreader ne sert plus que de remplaçante de Kalice tant que sa licence n'est pas achetée. Échelle des titres et alignement optique des heros recalés pour Apfel.

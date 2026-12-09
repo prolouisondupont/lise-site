@@ -147,13 +147,14 @@ const RATIO = 320 / 659;
 
   .reel__subtitle {
     position: absolute;
-    inset: 81px 20px auto 20px;
+    inset: 81px 12px auto 20px;
     inline-size: fit-content;
-    padding: 9px 12px;
+    padding: 9px 8px; /* maquette : le bandeau tient sur une ligne */
     border-radius: 8px;
     background-color: rgb(216 57 47 / 0.8);
     font-family: var(--font-text);
     font-size: clamp(17px, 6.9cqi, 22px);
+    white-space: nowrap; /* une seule ligne, comme la maquette */
     font-style: italic;
     line-height: 1.1;
   }
