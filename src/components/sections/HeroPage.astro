@@ -14,7 +14,7 @@ import TellText from '../TellText.astro';
 import TellTitle from '../TellTitle.astro';
 import GradientBackground, { type GradientVariant } from '../GradientBackground.astro';
 import { isPageSlug, pagePath } from '../../lib/routes';
-import { tellText, tellTitle, verbDelay } from '../../lib/storytelling';
+import { tellTitle, verbDelay } from '../../lib/storytelling';
 import { srcSetFor, urlFor } from '../../sanity/lib/image';
 
 type Hero = NonNullable<NonNullable<PAGE_VIEW_QUERY_RESULT['page']>['hero']>;
@@ -37,7 +37,6 @@ const toldName = tellTitle(stegaClean(name));
 const roleStart = toldName.end + 200;
 const toldRole = tellTitle(stegaClean(role), roleStart);
 const intro = hero.intro ?? [];
-const toldText = tellText(intro, toldRole.end);
 
 const lines = (hero.lines ?? [])
   .filter((line) => line.text)
@@ -108,7 +107,7 @@ const PHOTO_WIDTHS = [454, 681, 908];
         {lines.map((line, index) => {
           const Tag = line.href ? 'a' : 'span';
           return (
-            <li class="hero__verb-item told-sweep" style={`--delay: ${verbDelay(toldText.end, index)}ms`}>
+            <li class="hero__verb-item told-sweep" style={`--delay: ${verbDelay(index)}ms`}>
               <Tag
                 class="hero__verb"
                 href={line.href}

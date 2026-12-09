@@ -12,7 +12,6 @@ const RHYTHM = {
   comma: 90,
   period: 260,
   /** Négatif : les verbes entrent pendant les derniers mots du texte. */
-  textToVerbs: -250,
   verb: 160,
 } as const;
 
@@ -117,6 +116,7 @@ export function tellText(
   return { paragraphs, end: Math.round(delay) };
 }
 
-export function verbDelay(start: number, index: number): number {
-  return start + RHYTHM.textToVerbs + index * RHYTHM.verb;
+/** Verbes de l'accueil : ils arrivent dès le chargement, l'un après l'autre, sans attendre le texte (2026-12-09). */
+export function verbDelay(index: number): number {
+  return index * RHYTHM.verb;
 }
