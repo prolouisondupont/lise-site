@@ -5,6 +5,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Retouches (2026-12-09, commentaires de Lise)
+- Plan de com, d'après les commentaires Figma : le 12 février devient « À la rencontre de Michèle Murray », le 23 « À voir, à entendre », le 25 « Avant de venir » (ce sont les publications de Regarder, une seule source) ; le 27, le Reel « Je repars avec un geste » montre une image de la vidéo de Lise. Le 5 (le plié) et le 19 (Coulisses) ne changent pas. « 1 mot pour entrer dans l'œuvre » (élan + page web) et « 1 élément à observer » sortent du calendrier. Intro : « Sept publications ».
+- Plan de com : le titre du visuel n'est en très grand que pour un seul mot court ; les noms longs restent dans la carte.
+- Regarder, « À voir, à entendre » : photo du danseur sur un banc (Figma 149:972), crédit ©Delphine Perrin.
+- Danser : mention « *Autorisation droit à l'image requise » sous la fiche format, en Kalice italique (nouveau champ « Mention sous la fiche » des fiches format). La mention reste posée quand la carte se soulève.
+- Raconter : coins arrondis (8 px) sur la carte « Suspended Chorus ».
+
 ### Retouches (2026-12-09, suite)
 - Plan de com : story du Jour J (26 février, infos pratiques) cliquable dans le calendrier, intro « Huit publications » ; plus de surlignage dans la phrase du spectacle.
 - Regarder, Coulisses : nouvelles petites photos de la page web (répétition ©Jackie Kopcsak à l'extérieur, partition chorégraphique légendée à l'intérieur) ; champ « Légende ou crédit » sur la petite photo.

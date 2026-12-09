@@ -92,7 +92,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
         },
         tone,
         toneEnd,
-        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison, note }
       },
       _type == "onglets" => {
         title,
@@ -124,7 +124,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
             }
           }
         },
-        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison, note }
       },
       _type == "coulisses" => {
         title,
@@ -174,7 +174,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
             }
           }
         },
-        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison, note }
       },
       _type == "carrousel" => {
         title,
@@ -191,7 +191,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           footer,
           image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }
         },
-        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }
+        format->{ _id, _type, concept, objectif, publication, realisation, declinaison, note }
       },
       _type == "texte" => {
         kicker,

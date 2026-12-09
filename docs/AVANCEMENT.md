@@ -132,6 +132,10 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
   (Reel), J-1 « À la rencontre de Michèle Murray » (story) ; seuls les textes de J-14 viennent de la maquette, les autres reprennent
   les fiches format.
+- [x] **Commentaires de Lise sur le plan (2026-12-09)** : 5 plié · 12 À la rencontre de (Michèle Murray) · 19 Coulisses ·
+  23 À voir, à entendre · 25 Avant de venir · 26 Jour J (story infos pratiques) · 27 Je repars avec un geste (image de la vidéo de Lise).
+  Les angles de Regarder servent directement au calendrier (champs « Jour » et « Titre » renseignés sur ces publications).
+  Mention sous la fiche (champ `note` des fiches format) ; carte de l'œuvre arrondie ; photo « À voir, à entendre » (149:972).
 - [x] **Retouches (2026-12-09, suite)** : points limités à la zone fiche, hero ≈ 2/3 d'écran, toutes les pages dans le pied de page, jour du plan réinitialisé au chargement.
 - [x] **Grille et espacements (2026-12-09)** : tokens de rythme vertical appliqués à toutes les sections, pied de page complet
   (contact, CV, « Continuer la lecture »), titres h2 identiques, étiquettes « Proposition de contenu » supprimées, alignement optique

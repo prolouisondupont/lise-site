@@ -107,7 +107,7 @@ Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture
 - Types de sections : `heroPage`, `frise`, `capsule` (texte + questions + Reel + fiche ; fond de début et de fin), `onglets` (angles éditoriaux),
   `carrousel` (pile + fiche), `coulisses`, `planDeCom`, `texte` (surtitre, titre, texte riche, carte CV). Prévu : `respiration`.
 - Textes riches : gras, italique, puces, **lien vers une page** (annotation `internalLink`).
-- `format` : fiche format (concept, objectif, publication, réalisation, déclinaison).
+- `format` : fiche format (concept, objectif, publication, réalisation, déclinaison, mention sous la fiche en italique).
 - `post` : une publication simulée — type (post | carrousel | reel | story | web), visuels / vidéo, légende, hashtags, position relative au Jour J (ex. -21), format lié. **Une seule source** pour les maquettes de téléphone, le calendrier et la modale.
 - `piece` (« Spectacle mis en avant ») : titre, titre court (légende), mot du calendrier (case du Jour J), lieu, mention (« date fictive »),
   date et heure. **Les dates des publications en découlent** (Jour J + décalage du post).

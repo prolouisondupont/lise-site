@@ -21,21 +21,25 @@ const rows = [
 ].filter((row) => row.text);
 ---
 
-<aside class:list={['fiche', animate && 'is-told tell-on-scroll']} data-reveal data-fiche>
-  <h3 class="fiche__title told-rise">Fiche format</h3>
-  <dl class="fiche__rows">
-    {
-      rows.map((row, index) => (
-        <div class="fiche__row told-rise" style={`--delay: ${150 + index * 110}ms; --row: ${index}`}>
-          <dt>
-            <span class="fiche__label">{row.label}</span>
-            {' : '}
-          </dt>
-          <dd>{row.text}</dd>
-        </div>
-      ))
-    }
-  </dl>
+<aside class:list={['fiche', animate && 'is-told tell-on-scroll']} data-reveal>
+  <div class="fiche__card" data-fiche>
+    <h3 class="fiche__title told-rise">Fiche format</h3>
+    <dl class="fiche__rows">
+      {
+        rows.map((row, index) => (
+          <div class="fiche__row told-rise" style={`--delay: ${150 + index * 110}ms; --row: ${index}`}>
+            <dt>
+              <span class="fiche__label">{row.label}</span>
+              {' : '}
+            </dt>
+            <dd>{row.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  {/* Mention hors de la carte : elle reste posée quand la carte se soulève (maquette Danser). */}
+  {format.note && <p class="fiche__note told-rise" style={`--delay: ${150 + rows.length * 110}ms`}>{format.note}</p>}
 </aside>
 
 <script>
@@ -51,6 +55,10 @@ const rows = [
 <style>
   .fiche {
     position: relative;
+  }
+
+  .fiche__card {
+    position: relative;
     padding: clamp(1.75rem, 2.6vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem); /* plus de place réservée au trou */
     border: 1px solid rgb(43 9 92 / 0.1);
     border-radius: 8px;
@@ -64,15 +72,25 @@ const rows = [
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .fiche:hover {
+    .fiche__card:hover {
       transform: translateY(-6px) rotate(-1.5deg);
       box-shadow: 0 30px 50px -14px rgb(43 9 92 / 0.24);
     }
   }
 
-  .fiche.is-lifted {
+  .fiche__card.is-lifted {
     transform: translate(0.5rem, -0.875rem) rotate(3.5deg);
     box-shadow: 0 36px 60px -16px rgb(43 9 92 / 0.28);
+  }
+
+  /* « *Autorisation droit à l'image requise » : Kalice italique, sous la carte, calée sur son bord gauche. */
+  .fiche__note {
+    margin: 1.25rem 0 0;
+    color: var(--fiche-text);
+    font-family: var(--font-text);
+    font-size: 0.875rem;
+    font-style: italic;
+    line-height: 1.3;
   }
 
   .fiche__title {
@@ -128,11 +146,11 @@ const rows = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fiche,
+    .fiche__card,
     .fiche__label {
       transition: none;
     }
-    .fiche.is-lifted {
+    .fiche__card.is-lifted {
       transform: none;
     }
   }

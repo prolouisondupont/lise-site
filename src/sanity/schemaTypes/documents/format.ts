@@ -20,6 +20,12 @@ export const format = defineType({
     defineField({ name: 'publication', title: 'Publication', type: 'text', rows: 2 }),
     defineField({ name: 'realisation', title: 'Réalisation', type: 'text', rows: 3 }),
     defineField({ name: 'declinaison', title: 'Déclinaison', type: 'text', rows: 3 }),
+    defineField({
+      name: 'note',
+      title: 'Mention sous la fiche',
+      description: 'Petite note en italique sous la carte, par exemple : *Autorisation droit à l’image requise.',
+      type: 'string',
+    }),
   ],
   preview: { select: { title: 'title', subtitle: 'concept' } },
 });

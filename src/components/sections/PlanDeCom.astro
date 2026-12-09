@@ -250,7 +250,9 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
                         {pub.kind !== 'web' && (
                           <>
                             {pub.label && <p class="plan__visual-label">{pub.label}</p>}
-                            {pub.headline && <p class="plan__visual-headline">{pub.headline}</p>}
+                            {pub.headline && (
+                              <p class:list={['plan__visual-headline', /^\S{1,8}$/.test(pub.headline) && 'plan__visual-headline--mot']}>{pub.headline}</p>
+                            )}
                             {pub.subline && <p class="plan__visual-subline">{pub.subline}</p>}
                             {pub.kind === 'reel' && (
                               <span class="plan__play" aria-hidden="true">
@@ -689,16 +691,14 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
     position: absolute;
     inset: auto 20px 34% 16px;
     font-family: var(--font-display);
-    font-size: min(104px, 30cqi);
+    font-size: min(48px, 14cqi);
     line-height: 0.9;
     overflow-wrap: anywhere;
   }
 
-  .plan__visual--reel .plan__visual-headline,
-  .plan__visual--story .plan__visual-headline,
-  .plan__visual--carrousel .plan__visual-headline,
-  .plan__visual:not(.plan__visual--post):has(> img) .plan__visual-headline {
-    font-size: min(48px, 14cqi);
+  /* Un seul mot court sur un post (« élan ») : en très grand, comme la maquette. */
+  .plan__visual--post .plan__visual-headline--mot {
+    font-size: min(104px, 30cqi);
   }
 
   .plan__visual-subline {
