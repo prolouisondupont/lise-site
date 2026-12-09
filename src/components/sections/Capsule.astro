@@ -2,7 +2,7 @@
 // Capsule — deux mises en page selon le contenu :
 // - avec questions (Danser, Figma 114:330 → 125:1049) : petites cartes questions en ligne, puis panneau à points
 //   avec la fiche format à gauche et le Reel à droite ;
-// - avec une œuvre (Raconter « Je repars avec », Figma 112:2832 → 125:1089) : carte de l'œuvre, Reel, fiche.
+// - avec une œuvre (Raconter « Je repars avec », Figma 189:787) : carte de l'œuvre, Reel, fiche.
 //
 // Effet : les cartes questions tombent une à une avec un léger rebond et se redressent au survol ;
 // la carte de l'œuvre et le Reel glissent depuis le bas. Immobile avec prefers-reduced-motion.
@@ -99,9 +99,8 @@ const LONG = 40;
         work && (
           <figure class:list={['capsule__work', told]} data-reveal>
             <div class="told-photo">
-              <PostVisual image={{ _key: 'work', alt: work.image?.alt ?? null, asset: work.image?.asset ?? null, hotspot: work.image?.hotspot ?? null, crop: work.image?.crop ?? null }} headline={work.title} subline={work.subtitle} tint="rgb(202 173 255 / 0.6)" />
+              <PostVisual image={{ _key: 'work', alt: work.image?.alt ?? null, asset: work.image?.asset ?? null, hotspot: work.image?.hotspot ?? null, crop: work.image?.crop ?? null }} headline={work.title} subline={work.subtitle} credit={work.credit} tint="rgb(202 173 255 / 0.6)" />
             </div>
-            {work.credit && <figcaption class="capsule__credit">{work.credit}</figcaption>}
           </figure>
         )
       }
@@ -255,11 +254,6 @@ const LONG = 40;
     margin: 0;
   }
 
-  .capsule__credit {
-    margin-block-start: 0.625rem;
-    font-size: var(--step-body);
-  }
-
   /* Première section : la couleur arrive au milieu du téléphone (maquette).
      Avec une couleur de fin (Danser) : la section s'ouvre en rose, le corps passe en crème. */
   .capsule__fold {
@@ -318,25 +312,22 @@ const LONG = 40;
       margin-block-start: 6.5rem;
     }
 
+    /* Maquette 189:787 : œuvre 279 px (décalée de 32 px), Reel 320 px, fiche 408 px qui déborde de 36 px à droite. */
     .capsule--work .capsule__body {
-      grid-template-columns: minmax(0, 313fr) minmax(18rem, 395fr) minmax(0, 337fr);
+      grid-template-columns: minmax(0, 1fr) 20rem minmax(0, 25.5rem);
       align-items: start;
       justify-items: start;
-      column-gap: clamp(1.5rem, 3.4vw, 3rem);
-      margin-block-start: clamp(3rem, 4.93vw, 4.4375rem);
+      column-gap: clamp(1.5rem, 2.85vw, 2.5625rem);
+      margin-inline-end: -2.25rem;
     }
 
     .capsule--work .capsule__work {
-      margin-block-start: 8.625rem; /* 138 px */
-      margin-inline-start: 2.125rem; /* 34 px */
+      margin-block-start: 8.5rem; /* 137 px sous le haut du Reel */
+      margin-inline-start: 2rem;
     }
 
     .capsule--work .capsule__body :global(.fiche) {
-      margin-block-start: 7.25rem;
-    }
-
-    .capsule--work .capsule__body :global(.capsule__panel) {
-      display: none;
+      margin-block-start: 7.5rem; /* 120 px */
     }
   }
 </style>

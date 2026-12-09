@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- Raconter, « Je repars avec » : la carte de l'œuvre (Suspended Chorus, ©Andrea Macchia) revient à gauche du Reel (Figma 189:787), crédit dans la photo.
 - Coulisses : panneau à points derrière la bascule et tout ce qui suit (page web, carrousel, fiche).
 - Rythme vertical resserré : --section-space ≈ 64 px (au lieu de 80), bord granuleux 104 px (au lieu de 136).
 - Fiches format : petit trou retiré.

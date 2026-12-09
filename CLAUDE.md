@@ -92,7 +92,7 @@ Pages, chacune composée de sections (liste dans `src/lib/routes.ts`) :
 - **Danser** (la place de la pratique amateur) : La scène aux amateur.rice.s (texte, 4 questions en rangée, fiche + Reel) · Les stages pratiqués au CCNT (texte).
 - **Regarder** : Les clés d'un spectacle (3 angles + téléphone + fiche) · Coulisses en scène (vues de l'extérieur / de l'intérieur :
   page spectacle dans un navigateur + carrousel + fiche).
-- **Raconter** : « Je repars avec » (Reel + fiche) · Histoires de danse (fiche + pile de visuels à 70 %).
+- **Raconter** : « Je repars avec » (carte de l'œuvre « Suspended Chorus » + Reel + fiche) · Histoires de danse (fiche + pile de visuels à 70 %).
 - **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels ») · La pratiquante (frise 12 / 22 / 26 ans)
   · Les stages pratiqués au CCNT (texte + carte CV avec bouton PDF). Peut être masquée (« Page visible » dans Sanity).
 - **Plan de communication** (hors nav) : bandeau « Spectacle mis en avant », calendrier de février 2027, aperçu de la publication choisie.
