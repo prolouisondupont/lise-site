@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- À propos : le surtitre du hero ne touche plus l'accent du « À ».
+- Reel « Je repars avec » : légende de la maquette (« *Je repars avec* » en italique, retour à la ligne, texte justifié, « Lise repart »). Légendes : *mots* en italique.
 - Tirets cadratins « — » retirés de tous les textes (Sanity et site) ; titre d'onglet « Page · Lise Oudda · Candidature CCNT ».
 - Cartes calées sur les bords de la grille sur toutes les pages (fiches, Reels, pile, œuvre) ; titre des fiches à 40 px.
 - Pied de page : « Continuer la lecture » retiré.

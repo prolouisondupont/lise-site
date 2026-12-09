@@ -47,8 +47,9 @@ const bearing = /[AÀÂÄVWXY]/.test(first) ? 0.025 : /[OÔCGQSÉ]/.test(first) 
     padding-block: clamp(6rem, 9vw, 7.5rem) clamp(3rem, 5vw, 4.5rem);
   }
 
+  /* Assez d'air pour l'accent d'une capitale (« À propos ») : il ne touche jamais le surtitre. */
   .hero-inner__kicker {
-    margin-block-end: 0.75rem;
+    margin-block-end: calc(var(--step-display) * 0.2);
     font-family: var(--font-display);
     font-size: var(--step-surtitre);
     letter-spacing: var(--tracking-surtitre);

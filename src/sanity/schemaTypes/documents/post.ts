@@ -79,7 +79,14 @@ export const post = defineType({
       group: 'visuel',
     }),
     defineField({ name: 'captionTitle', title: 'Première ligne de la légende', type: 'string', group: 'legende' }),
-    defineField({ name: 'caption', title: 'Légende', type: 'text', rows: 5, group: 'legende' }),
+    defineField({
+      name: 'caption',
+      title: 'Légende',
+      description: 'Retours à la ligne conservés. Entourer des mots d’astérisques pour l’italique : *Je repars avec*.',
+      type: 'text',
+      rows: 5,
+      group: 'legende',
+    }),
     defineField({
       name: 'hashtags',
       title: 'Hashtags',

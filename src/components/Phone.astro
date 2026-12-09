@@ -4,6 +4,7 @@
 // le fil jusqu'à celle qui est choisie.
 import PostVisual from './PostVisual.astro';
 import type { PostData } from '../lib/sections';
+import { captionParts } from '../lib/caption';
 
 interface Props {
   posts: PostData[];
@@ -41,7 +42,7 @@ const { posts } = Astro.props;
               <div class="phone__caption">
                 {typeof post.likes === 'number' && <p class="phone__likes">{post.likes} J’aime</p>}
                 {post.captionTitle && <p class="phone__caption-title">{post.captionTitle}</p>}
-                {post.caption && <p class="phone__caption-text">{post.caption}</p>}
+                {post.caption && <p class="phone__caption-text">{captionParts(post.caption).map((part) => (part.em ? <em>{part.text}</em> : part.text))}</p>}
                 {post.hashtags?.length ? <p class="phone__tags">{post.hashtags.map((tag) => `#${tag}`).join(' ')}</p> : null}
               </div>
             </article>

@@ -1,9 +1,10 @@
 ---
 // Reel Instagram du CCNT (simulé) — Figma 125:1029 / 112:3070 : 320 × 659, coins 42, photo voilée de lilas,
 // phrase en sous-titre rouge, bouton lecture, compte et légende en bas.
-// Pas de vidéo pour l'instant : le bouton lecture est un décor (non cliquable).
+// Le bouton lecture est un décor (non cliquable).
 import type { PostData } from '../lib/sections';
 import { urlFor } from '../sanity/lib/image';
+import { captionParts } from '../lib/caption';
 
 interface Props {
   post: PostData;
@@ -47,7 +48,7 @@ const RATIO = 320 / 659;
         <img src="/maquettes/ccnt-avatar.png" width="26" height="26" alt="" loading="lazy" />
         ccntours
       </p>
-      {post.caption && <p>{post.caption}</p>}
+      {post.caption && <p class="reel__text">{captionParts(post.caption).map((part) => (part.em ? <em>{part.text}</em> : part.text))}</p>}
       {post.hashtags?.length ? <p>{post.hashtags.map((tag) => `#${tag}`).join(' ')}</p> : null}
     </div>
   </div>
@@ -160,11 +161,17 @@ const RATIO = 320 / 659;
 
   .reel__caption {
     position: absolute;
-    inset: auto 60px 26px 15px;
+    inset: auto 24px 26px 15px;
     display: grid;
     gap: 9px;
     font-size: 11.7px;
     line-height: 1.2;
+  }
+
+  /* Maquette 189:787 : légende justifiée, retours à la ligne conservés. */
+  .reel__text {
+    white-space: pre-line;
+    text-align: justify;
   }
 
   .reel__account {
