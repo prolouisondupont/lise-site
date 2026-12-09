@@ -79,6 +79,7 @@ a {
 .t-chapeau {
   font-size: var(--step-chapeau);
   line-height: var(--leading-chapeau);
+  letter-spacing: -0.011em; /* maquette : −0,44 px à 40 px */
 }
 
 /* Récits : justifiés comme la maquette dès 768 px ; à gauche sur mobile (colonnes trop étroites). */
@@ -107,9 +108,10 @@ a {
 }
 
 /* Lien dans un texte (passage en gras de l'Accueil…) : souligné au survol et au clavier. */
-/* Lien dans un texte : en gras, sans soulignement ; la couleur s'éclaircit au survol (demande du 2026-12-08). */
+/* Lien dans un texte : violet, sans soulignement ; violet plus clair au survol + infobulle (2026-12-09). */
 .told-link {
-  color: inherit;
+  position: relative;
+  color: var(--violet-intense);
   text-decoration: none;
   cursor: pointer;
   transition: color 0.25s var(--ease-out);
@@ -117,7 +119,48 @@ a {
 
 .told-link:hover,
 .told-link:focus-visible {
-  color: var(--violet-intense);
+  color: #8a4fe6;
+}
+
+.told-link[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-block-end: calc(100% + 0.5rem);
+  inset-inline-start: 0;
+  z-index: 5;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--encre);
+  color: var(--rose-pale);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: var(--tracking-surtitre);
+  white-space: nowrap;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 0 0.25rem;
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--ease-out),
+    translate 0.2s var(--ease-out);
+}
+
+.told-link[data-tip]:hover::after,
+.told-link[data-tip]:focus-visible::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---- Rythme vertical commun : un fond à bord granuleux commence sous son grain ---- */
+section:has(> .backdrop:not(.backdrop--flush)) {
+  --edge: var(--grain-edge);
+}
+
+section > .backdrop:not(.backdrop--flush) {
+  inset-block-start: var(--grain-edge);
 }
 
 /* Paragraphes qui s'enchaînent sans espace, gras et puces (présentations de section). */

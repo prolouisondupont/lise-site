@@ -1,53 +1,162 @@
 ---
-// Pied de page des pages intérieures — Figma 69:468 : nom à gauche, page suivante à droite.
-import Backdrop from './Backdrop.astro';
+// Pied de page des pages intérieures : nom, coordonnées et CV à gauche ; « Continuer la lecture » vers la page
+// suivante à droite. Il prend la couleur de la dernière section (le fond va jusqu'au bas de la page).
+import Backdrop, { type Tone } from './Backdrop.astro';
 import type { NavItem } from './Nav.astro';
 
 interface Props {
   next: NavItem;
+  tone?: Tone;
+  email?: string | null | undefined;
+  phone?: string | null | undefined;
+  cv?: string | null | undefined;
 }
 
-const { next } = Astro.props;
+const { next, tone = 'creme', email, phone, cv } = Astro.props;
+// 06 84 60 62 36 → +33684606236
+const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
 ---
 
 <footer class="page-footer">
-  <Backdrop tone="creme" />
-  <div class="column page-footer__row">
-    <p>Lise Oudda · Candidature CCNT</p>
-    <a class="page-footer__next" href={next.href}>
-      <span class="visually-hidden">Page suivante : </span>{next.label}
-    </a>
+  <Backdrop tone={tone} flush />
+  <div class="column page-footer__grid">
+    <div class="page-footer__who">
+      <p class="page-footer__name">Lise Oudda · Candidature CCNT</p>
+      {
+        (email || phone) && (
+          <ul class="page-footer__contact" role="list">
+            {phone && tel && (
+              <li>
+                <a href={`tel:${tel}`}>{phone}</a>
+              </li>
+            )}
+            {email && (
+              <li>
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
+            )}
+          </ul>
+        )
+      }
+      {
+        cv && (
+          <a class="page-footer__cv" href={`${cv}?dl=`} download>
+            Télécharger le CV (PDF) <span aria-hidden="true">↓</span>
+          </a>
+        )
+      }
+    </div>
+
+    <p class="page-footer__next">
+      <span class="page-footer__lead">Continuer la lecture :</span>
+      <a href={next.href}>
+        <span class="visually-hidden">page suivante, </span>{next.label}{' '}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </div>
 </footer>
 
 <style>
   .page-footer {
     position: relative;
-    padding-block: clamp(6rem, 12vw, 11rem) 1.25rem;
-    font-family: var(--font-display);
-    font-size: var(--step-nav);
-    line-height: 1;
-    letter-spacing: var(--tracking-nav);
-    text-transform: uppercase;
+    padding-block: var(--section-space) 2rem;
   }
 
-  /* Dernier fond de la page : ne déborde pas. */
+  /* Même couleur que la dernière section, jusqu'en bas : ni bord, ni débord. */
   .page-footer :global(.backdrop) {
     inset-block-end: 0;
     animation: none;
   }
 
-  .page-footer__row {
+  .page-footer__grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid rgb(43 9 92 / 0.15);
+  }
+
+  .page-footer__who {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .page-footer__name,
+  .page-footer__lead,
+  .page-footer__next a,
+  .page-footer__cv {
+    font-family: var(--font-display);
+    line-height: 1;
+    letter-spacing: var(--tracking-nav);
+    text-transform: uppercase;
+  }
+
+  .page-footer__name {
+    font-size: var(--step-nav);
+  }
+
+  .page-footer__contact {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem 2rem;
+    gap: 0.25rem 1.5rem;
+    font-size: var(--step-body);
+  }
+
+  .page-footer__contact a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .page-footer__contact a:not(:hover, :focus-visible) {
+    text-decoration-color: transparent;
+  }
+
+  .page-footer__cv {
+    margin-block-start: 0.5rem;
+    padding: 0.875rem 1.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--encre);
+    color: var(--rose-pale);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    transition: background-color var(--duration-fast);
+  }
+
+  .page-footer__cv:hover {
+    background-color: var(--violet-intense);
   }
 
   .page-footer__next {
-    padding-block: 0.5rem;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .page-footer__lead {
+    color: var(--legende-text);
+    font-size: var(--step-surtitre);
+    letter-spacing: var(--tracking-surtitre);
+  }
+
+  .page-footer__next a {
+    font-size: var(--step-carte);
+    text-decoration: none;
+  }
+
+  .page-footer__next a:hover {
+    color: var(--violet-intense);
+  }
+
+  @media (min-width: 48rem) {
+    .page-footer__grid {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+
+    .page-footer__next {
+      justify-items: end;
+      text-align: end;
+    }
   }
 </style>

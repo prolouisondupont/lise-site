@@ -48,6 +48,8 @@ const hasHero = Boolean(hero?.title || hero?.lines?.some((line) => line.text));
 const background = (stegaClean(hero?.background) || 'aube') as GradientVariant;
 const sections = data.page?.sections ?? [];
 const [first, ...rest] = sections;
+const lastTone = sections.length ? sectionTones(sections.at(-1)!).end : 'creme';
+const contact = data.settings?.contact;
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
 const animate = !draftMode;
 ---
@@ -61,7 +63,6 @@ const animate = !draftMode;
           fallbackTitle={heading}
           preview={preview}
           animate={animate}
-          about={hidden.has('a-propos') ? undefined : { label: 'À propos', href: pagePath('a-propos', { preview }) }}
         />
         {[first, ...rest].map((section) => section && <SectionView section={section} animate={animate} />)}
       </main>
@@ -91,7 +92,7 @@ const animate = !draftMode;
               <SectionView section={section} animate={animate} previousTone={sectionTones(sections[index]!).end} />
             ))}
           </main>
-          {next && <PageFooter next={next} />}
+          {next && <PageFooter next={next} tone={lastTone} email={contact?.email} phone={contact?.phone} cv={data.settings?.cv} />}
         </div>
       </>
     )

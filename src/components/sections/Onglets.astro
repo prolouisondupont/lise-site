@@ -36,7 +36,7 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
   {!first && <Backdrop tone={tone} flush={flush} />}
 
   <div class="column">
-    <SectionHeading id={titleId} title={section.title ?? ''} tag={section.tag} animate={animate} />
+    <SectionHeading id={titleId} title={section.title ?? ''} animate={animate} />
     {
       blocks.length > 0 && (
         <div class:list={['onglets__intro t-recit t-recit--serre t-recit--20', told]} data-reveal>
@@ -113,9 +113,9 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
 
 <style>
   .onglets {
-    --end: clamp(5rem, 13vw, 8rem);
+    --end: var(--section-space);
     position: relative;
-    padding-block: clamp(3.5rem, 5.417vw, 4.875rem) var(--end);
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   .onglets--first {
@@ -123,13 +123,12 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
   }
 
   .onglets__intro {
-    max-inline-size: 62.5rem; /* 1000 px */
-    margin-block-start: clamp(1.5rem, 2.222vw, 2rem);
+    margin-block-start: var(--space-heading);
   }
 
   .onglets__zone {
     position: relative;
-    margin-block-start: clamp(4rem, 6vw, 6rem);
+    margin-block-start: var(--space-block);
   }
 
   /* Le blanc succède au dégradé sous la présentation, fondu dans le grain. */

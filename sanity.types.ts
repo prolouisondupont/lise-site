@@ -138,6 +138,7 @@ export type Texte = {
     listItem?: "bullet";
     markDefs?: Array<{
       page?: PageReference;
+      tooltip?: string;
       _type: "internalLink";
       _key: string;
     }>;
@@ -177,6 +178,7 @@ export type PlanDeCom = {
     listItem?: "bullet";
     markDefs?: Array<{
       page?: PageReference;
+      tooltip?: string;
       _type: "internalLink";
       _key: string;
     }>;
@@ -214,6 +216,7 @@ export type Carrousel = {
     listItem?: "bullet";
     markDefs?: Array<{
       page?: PageReference;
+      tooltip?: string;
       _type: "internalLink";
       _key: string;
     }>;
@@ -240,7 +243,6 @@ export type Carrousel = {
 export type Coulisses = {
   _type: "coulisses";
   title?: string;
-  tag?: string;
   intro?: Array<{
     children?: Array<{
       marks?: Array<string>;
@@ -252,6 +254,7 @@ export type Coulisses = {
     listItem?: "bullet";
     markDefs?: Array<{
       page?: PageReference;
+      tooltip?: string;
       _type: "internalLink";
       _key: string;
     }>;
@@ -280,7 +283,6 @@ export type Coulisses = {
 export type Onglets = {
   _type: "onglets";
   title?: string;
-  tag?: string;
   intro?: Array<{
     children?: Array<{
       marks?: Array<string>;
@@ -292,6 +294,7 @@ export type Onglets = {
     listItem?: "bullet";
     markDefs?: Array<{
       page?: PageReference;
+      tooltip?: string;
       _type: "internalLink";
       _key: string;
     }>;
@@ -313,7 +316,6 @@ export type Onglets = {
 export type Capsule = {
   _type: "capsule";
   title?: string;
-  tag?: string;
   intro?: Array<{
     children?: Array<{
       marks?: Array<string>;
@@ -325,6 +327,7 @@ export type Capsule = {
     listItem?: "bullet";
     markDefs?: Array<{
       page?: PageReference;
+      tooltip?: string;
       _type: "internalLink";
       _key: string;
     }>;
@@ -725,11 +728,16 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: PAGE_VIEW_QUERY
-// Query: {  "hidden": *[_type == "page" && visible == false].slug.current,  "settings": *[_type == "settings"][0]{    siteName,    nav[]{ _key, label, "slug": page->slug.current },    seo{ title, description, "image": image.asset->url }  },  "page": *[_type == "page" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    visible,    hero{      background,      title,      kicker,      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },      lines[]{        _key,        text,        color,        "linkSlug": link->slug.current,        image{          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },          hotspot,          crop        }      }    },    sections[]{      _key,      _type,      _type == "frise" => {        title,        steps[]{          _key,          age,          subtitle,          tone,          text,          photos[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        }      },      _type == "capsule" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },        questions,        tag,        work{          title,          subtitle,          credit,          image{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        },        "reel": reel->{          _id,          _type,          kind,          label,          headline,          subline,          credit,          captionTitle,          caption,          hashtags,          likes,          visuals[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        },        tone,        toneEnd,        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "onglets" => {        title,        tag,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },        tone,        angles[]{          _key,          title,          kind,          post->{            _id,            _type,            kind,            label,            headline,            subline,            credit,            captionTitle,            caption,            hashtags,            likes,            visuals[]{              _key,              alt,              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },              hotspot,              crop            }          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "coulisses" => {        title,        tag,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },        tone,        toneEnd,        regards[]{          _key,          label,          url,          kicker,          pageTitle,          note,          text,          image{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          image2{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          post->{            _id,            _type,            kind,            label,            headline,            subline,            credit,            captionTitle,            caption,            hashtags,            likes,            visuals[]{              _key,              alt,              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },              hotspot,              crop            }          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "carrousel" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },        tone,        slides[]{          _key,          tone,          kicker,          title,          titleSize,          accent,          text,          footer,          image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "texte" => {        kicker,        title,        tone,        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },        cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }      },      _type == "planDeCom" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },        tone,        piece->{ title, shortTitle, calendarLabel, venue, note, date, time },        posts[]->{          _id,          kind,          label,          headline,          subline,          credit,          caption,          dayOffset,          time,          heading,          summary,          channel,          goal,          "format": format->{ concept, objectif, publication },          "target": *[_type == "page" && references(^.format._ref)][0]{            "slug": slug.current,            "section": sections[format._ref == ^.^.format._ref][0]{ _key, _type, title }          },          visuals[0...1]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        }      }    },    seo{ title, description, "image": image.asset->url }  }}
+// Query: {  "hidden": *[_type == "page" && visible == false].slug.current,  "settings": *[_type == "settings"][0]{    siteName,    contact{ email, phone },    "cv": cv.asset->url,    nav[]{ _key, label, "slug": page->slug.current },    seo{ title, description, "image": image.asset->url }  },  "page": *[_type == "page" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    visible,    hero{      background,      title,      kicker,      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },      lines[]{        _key,        text,        color,        "linkSlug": link->slug.current,        image{          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },          hotspot,          crop        }      }    },    sections[]{      _key,      _type,      _type == "frise" => {        title,        steps[]{          _key,          age,          subtitle,          tone,          text,          photos[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        }      },      _type == "capsule" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },        questions,        work{          title,          subtitle,          credit,          image{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        },        "reel": reel->{          _id,          _type,          kind,          label,          headline,          subline,          credit,          captionTitle,          caption,          hashtags,          likes,          visuals[]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        },        tone,        toneEnd,        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "onglets" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },        tone,        angles[]{          _key,          title,          kind,          post->{            _id,            _type,            kind,            label,            headline,            subline,            credit,            captionTitle,            caption,            hashtags,            likes,            visuals[]{              _key,              alt,              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },              hotspot,              crop            }          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "coulisses" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },        tone,        toneEnd,        regards[]{          _key,          label,          url,          kicker,          pageTitle,          note,          text,          image{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          image2{            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          },          post->{            _id,            _type,            kind,            label,            headline,            subline,            credit,            captionTitle,            caption,            hashtags,            likes,            visuals[]{              _key,              alt,              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },              hotspot,              crop            }          }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "carrousel" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },        tone,        slides[]{          _key,          tone,          kicker,          title,          titleSize,          accent,          text,          footer,          image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }        },        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }      },      _type == "texte" => {        kicker,        title,        tone,        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },        cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }      },      _type == "planDeCom" => {        title,        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },        tone,        piece->{ title, shortTitle, calendarLabel, venue, note, date, time },        posts[]->{          _id,          kind,          label,          headline,          subline,          credit,          caption,          dayOffset,          time,          heading,          summary,          channel,          goal,          "format": format->{ concept, objectif, publication },          "target": *[_type == "page" && references(^.format._ref)][0]{            "slug": slug.current,            "section": sections[format._ref == ^.^.format._ref][0]{ _key, _type, title }          },          visuals[0...1]{            _key,            alt,            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },            hotspot,            crop          }        }      }    },    seo{ title, description, "image": image.asset->url }  }}
 export type PAGE_VIEW_QUERY_RESULT = {
   hidden: Array<string | null>;
   settings: {
     siteName: string | null;
+    contact: {
+      email: string | null;
+      phone: string | null;
+    } | null;
+    cv: string | null;
     nav: Array<{
       _key: string;
       label: string | null;
@@ -759,6 +767,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
           _key: string;
           _type: "internalLink";
           href: string | "/" | null;
+          tooltip: null;
+          pageTitle: string | null;
         }> | null;
         children: Array<{
           _key: string;
@@ -804,6 +814,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
               _key: string;
               _type: "internalLink";
               href: string | "/" | null;
+              tooltip: string | null;
+              pageTitle: string | null;
             }> | null;
             children: Array<{
               _key: string;
@@ -813,7 +825,6 @@ export type PAGE_VIEW_QUERY_RESULT = {
             }> | null;
           }> | null;
           questions: Array<string> | null;
-          tag: string | null;
           work: {
             title: string | null;
             subtitle: string | null;
@@ -892,6 +903,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
               _key: string;
               _type: "internalLink";
               href: string | "/" | null;
+              tooltip: string | null;
+              pageTitle: string | null;
             }> | null;
             children: Array<{
               _key: string;
@@ -939,7 +952,6 @@ export type PAGE_VIEW_QUERY_RESULT = {
           _key: string;
           _type: "coulisses";
           title: string | null;
-          tag: string | null;
           intro: Array<{
             _key: string;
             _type: "block";
@@ -949,6 +961,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
               _key: string;
               _type: "internalLink";
               href: string | "/" | null;
+              tooltip: string | null;
+              pageTitle: string | null;
             }> | null;
             children: Array<{
               _key: string;
@@ -1077,7 +1091,6 @@ export type PAGE_VIEW_QUERY_RESULT = {
           _key: string;
           _type: "onglets";
           title: string | null;
-          tag: string | null;
           intro: Array<{
             _key: string;
             _type: "block";
@@ -1087,6 +1100,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
               _key: string;
               _type: "internalLink";
               href: string | "/" | null;
+              tooltip: string | null;
+              pageTitle: string | null;
             }> | null;
             children: Array<{
               _key: string;
@@ -1155,6 +1170,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
               _key: string;
               _type: "internalLink";
               href: string | "/" | null;
+              tooltip: string | null;
+              pageTitle: string | null;
             }> | null;
             children: Array<{
               _key: string;
@@ -1267,6 +1284,8 @@ export type PAGE_VIEW_QUERY_RESULT = {
               _key: string;
               _type: "internalLink";
               href: string | "/" | null;
+              tooltip: string | null;
+              pageTitle: string | null;
             }> | null;
             children: Array<{
               _key: string;
@@ -1305,7 +1324,7 @@ export type PAGE_VIEW_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '{\n  "hidden": *[_type == "page" && visible == false].slug.current,\n  "settings": *[_type == "settings"][0]{\n    siteName,\n    nav[]{ _key, label, "slug": page->slug.current },\n    seo{ title, description, "image": image.asset->url }\n  },\n  "page": *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    visible,\n    hero{\n      background,\n      title,\n      kicker,\n      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n      lines[]{\n        _key,\n        text,\n        color,\n        "linkSlug": link->slug.current,\n        image{\n          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n          hotspot,\n          crop\n        }\n      }\n    },\n    sections[]{\n      _key,\n      _type,\n      _type == "frise" => {\n        title,\n        steps[]{\n          _key,\n          age,\n          subtitle,\n          tone,\n          text,\n          photos[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        }\n      },\n      _type == "capsule" => {\n        title,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n        questions,\n        tag,\n        work{\n          title,\n          subtitle,\n          credit,\n          image{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        },\n        "reel": reel->{\n          _id,\n          _type,\n          kind,\n          label,\n          headline,\n          subline,\n          credit,\n          captionTitle,\n          caption,\n          hashtags,\n          likes,\n          visuals[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        },\n        tone,\n        toneEnd,\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "onglets" => {\n        title,\n        tag,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n        tone,\n        angles[]{\n          _key,\n          title,\n          kind,\n          post->{\n            _id,\n            _type,\n            kind,\n            label,\n            headline,\n            subline,\n            credit,\n            captionTitle,\n            caption,\n            hashtags,\n            likes,\n            visuals[]{\n              _key,\n              alt,\n              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n              hotspot,\n              crop\n            }\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "coulisses" => {\n        title,\n        tag,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n        tone,\n        toneEnd,\n        regards[]{\n          _key,\n          label,\n          url,\n          kicker,\n          pageTitle,\n          note,\n          text,\n          image{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          image2{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          post->{\n            _id,\n            _type,\n            kind,\n            label,\n            headline,\n            subline,\n            credit,\n            captionTitle,\n            caption,\n            hashtags,\n            likes,\n            visuals[]{\n              _key,\n              alt,\n              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n              hotspot,\n              crop\n            }\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "carrousel" => {\n        title,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n        tone,\n        slides[]{\n          _key,\n          tone,\n          kicker,\n          title,\n          titleSize,\n          accent,\n          text,\n          footer,\n          image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "texte" => {\n        kicker,\n        title,\n        tone,\n        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n        cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }\n      },\n      _type == "planDeCom" => {\n        title,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },\n        tone,\n        piece->{ title, shortTitle, calendarLabel, venue, note, date, time },\n        posts[]->{\n          _id,\n          kind,\n          label,\n          headline,\n          subline,\n          credit,\n          caption,\n          dayOffset,\n          time,\n          heading,\n          summary,\n          channel,\n          goal,\n          "format": format->{ concept, objectif, publication },\n          "target": *[_type == "page" && references(^.format._ref)][0]{\n            "slug": slug.current,\n            "section": sections[format._ref == ^.^.format._ref][0]{ _key, _type, title }\n          },\n          visuals[0...1]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        }\n      }\n    },\n    seo{ title, description, "image": image.asset->url }\n  }\n}': PAGE_VIEW_QUERY_RESULT;
+    '{\n  "hidden": *[_type == "page" && visible == false].slug.current,\n  "settings": *[_type == "settings"][0]{\n    siteName,\n    contact{ email, phone },\n    "cv": cv.asset->url,\n    nav[]{ _key, label, "slug": page->slug.current },\n    seo{ title, description, "image": image.asset->url }\n  },\n  "page": *[_type == "page" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    visible,\n    hero{\n      background,\n      title,\n      kicker,\n      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n      lines[]{\n        _key,\n        text,\n        color,\n        "linkSlug": link->slug.current,\n        image{\n          asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n          hotspot,\n          crop\n        }\n      }\n    },\n    sections[]{\n      _key,\n      _type,\n      _type == "frise" => {\n        title,\n        steps[]{\n          _key,\n          age,\n          subtitle,\n          tone,\n          text,\n          photos[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        }\n      },\n      _type == "capsule" => {\n        title,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n        questions,\n\n        work{\n          title,\n          subtitle,\n          credit,\n          image{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        },\n        "reel": reel->{\n          _id,\n          _type,\n          kind,\n          label,\n          headline,\n          subline,\n          credit,\n          captionTitle,\n          caption,\n          hashtags,\n          likes,\n          visuals[]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        },\n        tone,\n        toneEnd,\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "onglets" => {\n        title,\n\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n        tone,\n        angles[]{\n          _key,\n          title,\n          kind,\n          post->{\n            _id,\n            _type,\n            kind,\n            label,\n            headline,\n            subline,\n            credit,\n            captionTitle,\n            caption,\n            hashtags,\n            likes,\n            visuals[]{\n              _key,\n              alt,\n              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n              hotspot,\n              crop\n            }\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "coulisses" => {\n        title,\n\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n        tone,\n        toneEnd,\n        regards[]{\n          _key,\n          label,\n          url,\n          kicker,\n          pageTitle,\n          note,\n          text,\n          image{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          image2{\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          },\n          post->{\n            _id,\n            _type,\n            kind,\n            label,\n            headline,\n            subline,\n            credit,\n            captionTitle,\n            caption,\n            hashtags,\n            likes,\n            visuals[]{\n              _key,\n              alt,\n              asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n              hotspot,\n              crop\n            }\n          }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "carrousel" => {\n        title,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n        tone,\n        slides[]{\n          _key,\n          tone,\n          kicker,\n          title,\n          titleSize,\n          accent,\n          text,\n          footer,\n          image{ alt, asset->{ _id, url, metadata{ dimensions{ width, height, aspectRatio } } } }\n        },\n        format->{ _id, _type, concept, objectif, publication, realisation, declinaison }\n      },\n      _type == "texte" => {\n        kicker,\n        title,\n        tone,\n        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n        cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }\n      },\n      _type == "planDeCom" => {\n        title,\n        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },\n        tone,\n        piece->{ title, shortTitle, calendarLabel, venue, note, date, time },\n        posts[]->{\n          _id,\n          kind,\n          label,\n          headline,\n          subline,\n          credit,\n          caption,\n          dayOffset,\n          time,\n          heading,\n          summary,\n          channel,\n          goal,\n          "format": format->{ concept, objectif, publication },\n          "target": *[_type == "page" && references(^.format._ref)][0]{\n            "slug": slug.current,\n            "section": sections[format._ref == ^.^.format._ref][0]{ _key, _type, title }\n          },\n          visuals[0...1]{\n            _key,\n            alt,\n            asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } },\n            hotspot,\n            crop\n          }\n        }\n      }\n    },\n    seo{ title, description, "image": image.asset->url }\n  }\n}': PAGE_VIEW_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

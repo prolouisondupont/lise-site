@@ -34,7 +34,7 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
   {!first && <Backdrop tone={tones.start} flush={flush} />}
 
   <div class="column">
-    <SectionHeading id={titleId} title={section.title ?? ''} tag={section.tag} animate={animate} />
+    <SectionHeading id={titleId} title={section.title ?? ''} animate={animate} />
     {
       blocks.length > 0 && (
         <div class:list={['coulisses__intro t-recit t-recit--serre t-recit--20', told]} data-reveal>
@@ -97,19 +97,18 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
 <style>
   .coulisses {
     position: relative;
-    padding-block: clamp(4rem, 8.6vw, 7.75rem) 2rem;
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   .coulisses__intro {
-    max-inline-size: 75.5rem; /* 1208 px */
-    margin-block-start: clamp(1.5rem, 2.222vw, 2rem);
+    margin-block-start: var(--space-heading);
   }
 
   .coulisses__zone {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-block-start: clamp(3rem, 7.29vw, 6.5625rem);
+    margin-block-start: var(--space-block);
   }
 
   .coulisses__body {
@@ -279,7 +278,7 @@ const regards = (section.regards ?? []).filter((regard) => regard.label);
       inline-size: 100%;
       max-inline-size: 45.8125rem; /* 733 px */
       justify-items: start;
-      padding-block-end: 7.875rem;
+      padding-block-end: 14.6875rem; /* 235 px */
     }
 
     .scene__browser {

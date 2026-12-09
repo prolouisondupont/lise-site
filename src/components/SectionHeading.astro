@@ -1,45 +1,19 @@
 ---
-// Titre de section + étiquette facultative (« Proposition de contenu ») posée au bout de la dernière ligne.
+// Titre de section (h2), identique sur toutes les pages.
 import TellTitle from './TellTitle.astro';
 
 interface Props {
   id: string;
   title: string;
-  tag?: string | null | undefined;
   animate?: boolean;
   class?: string;
 }
 
-const { id, title, tag, animate = true, class: className } = Astro.props;
+const { id, title, animate = true, class: className } = Astro.props;
 ---
 
 <div class:list={['section-heading', animate && 'is-told tell-on-scroll', className]} data-reveal>
   <h2 {id} class="section-heading__title t-section">
     <TellTitle text={title} animate={animate} start={0} />
   </h2>
-  {
-    tag && (
-      <p class="section-heading__tag t-tag told-rise" style="--delay: 650ms">
-        {tag}
-      </p>
-    )
-  }
 </div>
-
-<style>
-  .section-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    align-items: last baseline;
-    gap: 1rem 1.125rem;
-  }
-
-  /* Le bas du cartouche, et non son texte, repose sur la ligne du titre (maquette). */
-  @media (min-width: 48rem) {
-    .section-heading__tag {
-      position: relative;
-      inset-block-end: 0.625rem;
-    }
-  }
-</style>

@@ -36,12 +36,12 @@ blocks.forEach((block, i) => {
 
 /** Mots consécutifs qui partagent un lien → un seul segment. */
 const runs = (words: (Word | null)[]) => {
-  const out: { href?: string | undefined; words: (Word | null)[] }[] = [];
+  const out: { href?: string | undefined; tip?: string | undefined; words: (Word | null)[] }[] = [];
   for (const word of words) {
     const href = word?.fragments[0]?.href;
     const last = out.at(-1);
     if (last && last.href === href) last.words.push(word);
-    else out.push({ href, words: [word] });
+    else out.push({ href, tip: word?.fragments[0]?.tip, words: [word] });
   }
   return out;
 };
@@ -71,7 +71,7 @@ const runs = (words: (Word | null)[]) => {
               </>
             ),
           );
-          return run.href ? <a class="told-link" href={run.href}>{inner}</a> : inner;
+          return run.href ? <a class="told-link" href={run.href} data-tip={run.tip}>{inner}</a> : inner;
         })}
       </Item>
     ));

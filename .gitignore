@@ -38,3 +38,4 @@ schema.json
 public/fonts/**/*.otf
 public/fonts/**/*.ttf
 public/fonts/**/*Trial*
+.tmp-content/

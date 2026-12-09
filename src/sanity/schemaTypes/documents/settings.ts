@@ -25,6 +25,7 @@ export const settings = defineType({
     defineField({
       name: 'cv',
       title: 'CV (PDF)',
+      description: 'Bouton « Télécharger le CV » du pied de page.',
       type: 'file',
       group: 'general',
       options: { accept: 'application/pdf' },

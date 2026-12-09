@@ -8,7 +8,7 @@ Site « CV interactif » de Lise, qui candidate au poste de **chargée de commun
 
 - Spectacle **mis en avant** servant de fil rouge (document Sanity `piece`) : **Jeune ballet du CNSMD de Lyon**, au CCNT,
   **vendredi 26 février 2027 à 20h** (date fictive). Jusqu'au 2026-12-08 : pièce fictive « MUE ».
-- Contenus simulés (compte Instagram, posts, vues) : **pas de mention « Proposition — maquette »** (retirée à la demande de Louison le 2026-12-05) ; les sections portent l’étiquette « Proposition de contenu » quand c’est utile.
+- Contenus simulés (compte Instagram, posts, vues) : **pas de mention « Proposition — maquette »** (retirée le 2026-12-05) ni d’étiquette « Proposition de contenu » (retirée le 2026-12-09, comme sur la maquette).
 - Langue du site : français (`<html lang="fr">`).
 
 ## 2. Stack
@@ -41,8 +41,9 @@ Esprit : contemporain, proche des centres chorégraphiques nationaux et des thé
 ### Typographie
 Deux rôles, chacun porté par une variable de `src/styles/tokens.css` : **`--font-display`** (titres, chiffres, nav, surtitres)
 et **`--font-text`** (accroches, récits, questions, texte courant, fiches). Ne jamais écrire un nom de police ailleurs.
-- **Actuellement (2026-12-08, provisoire)** : **Host Grotesk** (display) et **Newsreader** (texte), paquets Fontsource variables
-  (`@fontsource-variable/host-grotesk`, `@fontsource-variable/newsreader`, axes opsz + italique), importés dans `global.css`.
+- **Actuellement (2026-12-09)** : **Host Grotesk** (display, Fontsource) ; texte : **Kalice** si elle est installée sur l'ordinateur
+  (`local()`, version d'essai chez Louison), sinon **Newsreader** (Fontsource) pour tous les autres visiteurs.
+  `--font-text: 'Kalice', 'Newsreader Variable', Georgia, serif`. Aucun fichier Kalice n'est publié.
 - **Cible après achat des licences** : **Apfel Grotezk** Regular (Collletttivo, OFL, woff2 déjà dans `public/fonts/apfel-grotezk/`)
   et **Kalice** (Regular, Italic, Medium, Bold, woff2 à déposer dans `public/fonts/kalice/`). Bascule :
   `--font-display: var(--font-apfel)` et `--font-text: var(--font-kalice)`. Les fichiers Kalice d'essai ne sont jamais publiés.
@@ -50,7 +51,8 @@ et **`--font-text`** (accroches, récits, questions, texte courant, fiches). Ne 
   « FICHE FORMAT » des cartes (capitales, gras).
 - La hiérarchie vient de la taille et du contraste sans / serif, **jamais du gras** (sauf intitulés de fiche format). Une seule couleur de texte : l'encre `#2B095C`.
 - Échelle desktop (fluide avec `clamp()`), interlignage 100 % sauf mention :
-  - Display : display page 200 · display accueil 180 (un verbe par ligne) · titre de section 80 · chiffre 72 + unité 32 capitales · titre de bloc 48 · titre de carte 32 · nav 22 · surtitre 12
+  - Display : display page 200 · display accueil 180 (un verbe par ligne) · titre de section 80 (**tous les h2 identiques**) · chiffre 72 + unité 32 capitales · titre de bloc 48 · titre de carte 32 · nav 18 · surtitre 12
+  - Titre du hero : aligné optiquement sur la grille (approche de la première lettre compensée) ; le chapeau passe sous les jambages.
   - Texte : signature 48 · chapeau 40/120 % · repère 44/120 % · question 32 italique · texte courant 18/130 % · fiche format 18/150 % Medium + Bold, −1,9 %, encre à 80 % · légende 12 Medium
 
 ### Couleurs (tokens)
@@ -67,25 +69,34 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
 - Entre deux sections, bords granuleux : chaque fond « mord » sur le précédent ; jamais de ligne de coupe, jamais deux fonds identiques à la suite.
 - Dégradés : base + 5 halos floutés (σ 55 px non étiré) qui dérivent lentement, grain ; immobiles avec `prefers-reduced-motion`.
 
+### Grille et rythme vertical (règle du 2026-12-09)
+- Grille de 12 colonnes ; texte et titres sur les colonnes 2 à 11 (`.column`, 1145 px en 1440). **Les paragraphes prennent toute la largeur de la colonne.**
+- Tokens (`tokens.css`) appliqués à **toutes** les sections : `--section-space` (≈ 80 px, haut et bas de chaque section),
+  `--space-heading` (≈ 32 px, titre → texte), `--space-block` (≈ 64 px, texte → contenu et entre blocs).
+- Un fond à bord granuleux commence **sous** son grain : blanc après le contenu, puis grain, puis couleur, puis le titre.
+- Le pied de page prend la couleur de la dernière section (le fond va jusqu'en bas).
+
 ### Éléments récurrents
 Nav centrée (Accueil, Danser, Regarder, Raconter, À propos), page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px ·
 cartes questions inclinées · panneau à points (9 px, 40 %) · grain ·
 **fiche format = carte blanche** (rayon 8, ombre, petit trou en haut) qui se soulève au survol et se détache au clic.
-Pas de nav sur l'Accueil (les verbes sont les liens) ; bouton « À propos » en pastille de verre en haut à droite.
+Pas de nav sur l'Accueil (les verbes sont les liens ; la photo du ballet de Lyon apparaît au survol de « Regarder »).
+Lien dans un texte : violet intense, violet plus clair au survol + infobulle (champ « Infobulle » du lien dans Sanity).
+Pied de page : nom, téléphone, e-mail, bouton « Télécharger le CV (PDF) » (Réglages → CV), « Continuer la lecture : » + page suivante.
 
 ## 4. Structure du site
 
 Pages, chacune composée de sections (liste dans `src/lib/routes.ts`) :
-- **Accueil** : hero « DANSER / REGARDER / RACONTER » + texte de démarche (le passage en gras mène au plan de communication) + bouton « À propos ».
-- **Danser** (la place de la pratique amateur) : La scène aux amateur.rice.s (texte, questions, fiche + Reel ; fond rose puis crème).
+- **Accueil** : hero « DANSER / REGARDER / RACONTER » + texte de démarche (le passage en violet mène au plan de communication).
+- **Danser** (la place de la pratique amateur) : La scène aux amateur.rice.s (texte, 4 questions en rangée, fiche + Reel) · Les stages pratiqués au CCNT (texte).
 - **Regarder** : Les clés d'un spectacle (3 angles + téléphone + fiche) · Coulisses en scène (vues de l'extérieur / de l'intérieur :
   page spectacle dans un navigateur + carrousel + fiche).
 - **Raconter** : « Je repars avec » (Reel + fiche) · Histoires de danse (fiche + pile de visuels à 70 %).
 - **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels ») · La pratiquante (frise 12 / 22 / 26 ans)
-  · Mes stages au CCNT (texte + carte CV avec bouton PDF). Peut être masquée (« Page visible » dans Sanity).
+  · Les stages pratiqués au CCNT (texte + carte CV avec bouton PDF). Peut être masquée (« Page visible » dans Sanity).
 - **Plan de communication** (hors nav) : bandeau « Spectacle mis en avant », calendrier de février 2027, aperçu de la publication choisie.
 
-Chaque page se termine par « Page suivante » + contact. Les bandeaux « Respiration » = fond dégradé + citation, révélés par une arche au scroll.
+Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture : » + page suivante). Les bandeaux « Respiration » = fond dégradé + citation, révélés par une arche au scroll.
 
 ## 5. Modèle de contenu Sanity (cible)
 

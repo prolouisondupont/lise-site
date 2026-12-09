@@ -20,12 +20,15 @@ const { hero, fallbackTitle, animate = true } = Astro.props;
 const title = hero.title || fallbackTitle || '';
 const intro = hero.intro ?? [];
 const { end } = tellTitle(stegaClean(title));
+// Alignement optique sur la grille : approche gauche de la première lettre en Host Grotesk (mesurée le 2026-12-09).
+const first = stegaClean(title).trim().charAt(0).toUpperCase();
+const bearing = /[AÀÂÄVWXY]/.test(first) ? 0.025 : /[OÔCGQSÉ]/.test(first) ? 0.04 : 0.065;
 ---
 
 <section class:list={['hero-inner', animate && 'is-told tell-wipe']} aria-labelledby="hero-title">
   <div class="column">
     {hero.kicker && <p class="hero-inner__kicker told-fade" style="--delay: 0ms">{hero.kicker}</p>}
-    <h1 id="hero-title" class="hero-inner__title t-display">
+    <h1 id="hero-title" class="hero-inner__title t-display" style={`--bearing: ${bearing}em`}>
       <TellTitle text={title} animate={animate} />
     </h1>
     {
@@ -52,14 +55,16 @@ const { end } = tellTitle(stegaClean(title));
     text-transform: uppercase;
   }
 
+  /* Le fût de la première lettre s'aligne sur la grille (et sur le chapeau). */
   .hero-inner__title {
-    /* Le fût du D s'aligne optiquement sur le texte. */
-    margin-inline-start: -0.01em;
+    margin-inline-start: calc(-1 * var(--bearing, 0.065em));
   }
 
   /* Justifié (maquettes du 2026-12-05). */
+  /* Sous les jambages du titre (g, p) : le chapeau ne les touche jamais. */
   .hero-inner__intro {
-    max-inline-size: 52.5rem; /* 841 px */
+    max-inline-size: 57.5rem; /* 920 px : la Kalice installée chasse plus que celle de Figma */
+    margin-block-start: calc(var(--step-display) * 0.2);
   }
 
   @media (min-width: 48rem) {

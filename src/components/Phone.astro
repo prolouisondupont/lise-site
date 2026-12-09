@@ -41,7 +41,7 @@ const { posts } = Astro.props;
               <div class="phone__caption">
                 {typeof post.likes === 'number' && <p class="phone__likes">{post.likes} J’aime</p>}
                 {post.captionTitle && <p class="phone__caption-title">{post.captionTitle}</p>}
-                {post.caption && <p>{post.caption}</p>}
+                {post.caption && <p class="phone__caption-text">{post.caption}</p>}
                 {post.hashtags?.length ? <p class="phone__tags">{post.hashtags.map((tag) => `#${tag}`).join(' ')}</p> : null}
               </div>
             </article>
@@ -144,6 +144,10 @@ const { posts } = Astro.props;
 
   .phone__likes {
     font-weight: 600;
+  }
+
+  .phone__caption-text {
+    white-space: pre-line;
   }
 
   .phone__caption-title {

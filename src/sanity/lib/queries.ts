@@ -5,6 +5,8 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
   "hidden": *[_type == "page" && visible == false].slug.current,
   "settings": *[_type == "settings"][0]{
     siteName,
+    contact{ email, phone },
+    "cv": cv.asset->url,
     nav[]{ _key, label, "slug": page->slug.current },
     seo{ title, description, "image": image.asset->url }
   },
@@ -18,7 +20,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       background,
       title,
       kicker,
-      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+      intro[]{ _key, _type, style, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
       lines[]{
         _key,
         text,
@@ -53,9 +55,9 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "capsule" => {
         title,
-        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
         questions,
-        tag,
+
         work{
           title,
           subtitle,
@@ -93,8 +95,8 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "onglets" => {
         title,
-        tag,
-        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
         tone,
         angles[]{
           _key,
@@ -125,8 +127,8 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "coulisses" => {
         title,
-        tag,
-        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
         tone,
         toneEnd,
         regards[]{
@@ -174,7 +176,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
       },
       _type == "carrousel" => {
         title,
-        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
         tone,
         slides[]{
           _key,
@@ -193,12 +195,12 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
         kicker,
         title,
         tone,
-        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+        body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
         cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }
       },
       _type == "planDeCom" => {
         title,
-        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current) }, children[]{ _key, _type, text, marks } },
+        intro[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
         tone,
         piece->{ title, shortTitle, calendarLabel, venue, note, date, time },
         posts[]->{

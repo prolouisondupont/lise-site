@@ -302,7 +302,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 <style>
   .frise {
     position: relative;
-    padding-block-end: clamp(2.5rem, 4.306vw, 3.875rem); /* 62 px */
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   /* ---- Courbe-fil : rose thé, 10 px ---- */

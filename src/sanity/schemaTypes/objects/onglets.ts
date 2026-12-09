@@ -16,13 +16,6 @@ export const onglets = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: 'tag',
-      title: 'Étiquette',
-      description: 'Petit cartouche violet à côté du titre : « Proposition de contenu ». Vide : rien.',
-      type: 'string',
-      validation: (rule) => rule.max(28),
-    }),
     introField(),
     defineField({
       name: 'angles',

@@ -29,6 +29,8 @@ export interface Fragment {
   em: boolean;
   /** Lien (annotation « internalLink » de Sanity). */
   href?: string | undefined;
+  /** Infobulle du lien (champ « Infobulle », sinon le titre de la page). */
+  tip?: string | undefined;
 }
 export interface Word {
   fragments: Fragment[];
@@ -37,7 +39,7 @@ export interface Word {
 
 export interface TellBlock {
   listItem?: string | null;
-  markDefs?: Array<{ _key: string; _type?: string; href?: string | null }> | null;
+  markDefs?: Array<{ _key: string; _type?: string; href?: string | null; tooltip?: string | null; pageTitle?: string | null }> | null;
   children?: Array<{ text?: string | null; marks?: string[] | null }> | null;
 }
 
@@ -74,7 +76,9 @@ function splitWords(blocks: TellBlock[]): (Fragment[] | null)[][] {
       for (const span of block.children ?? []) {
         const strong = span.marks?.includes('strong') ?? false;
         const em = span.marks?.includes('em') ?? false;
-        const href = block.markDefs?.find((def) => span.marks?.includes(def._key))?.href ?? undefined;
+        const def = block.markDefs?.find((mark) => span.marks?.includes(mark._key));
+        const href = def?.href ?? undefined;
+        const tip = def?.tooltip || (def?.pageTitle ? `Voir la page « ${def.pageTitle} » →` : undefined);
         // Espaces ordinaires seulement : l'espace insécable (« mot : ») ne coupe pas le mot.
         for (const piece of keepPunctuation(span.text ?? '').split(/(\n|[ \t]+)/)) {
           if (piece === '') continue;
@@ -83,7 +87,7 @@ function splitWords(blocks: TellBlock[]): (Fragment[] | null)[][] {
             current = [];
             if (piece === '\n') words.push(null);
           } else {
-            current.push({ text: piece, strong, em, href });
+            current.push({ text: piece, strong, em, href, tip });
           }
         }
       }

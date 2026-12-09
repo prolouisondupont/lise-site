@@ -39,7 +39,7 @@ const reel = section.reel;
 const CARDS = [
   { color: 'var(--lilas)', tilt: -3.25, x: 10, y: 48 },
   { color: 'var(--perle)', tilt: 4.36, x: 294, y: 131 },
-  { color: 'var(--rose-pale)', tilt: -7.71, x: 481, y: 0 },
+  { color: 'var(--rose-pale)', tilt: -3.5, x: 481, y: 0 },
   { color: 'var(--rose-the)', tilt: 4.13, x: 862, y: 130 },
 ];
 /** Une carte de la couleur du fond disparaîtrait : elle passe en blanc (ou en lilas sur fond blanc). */
@@ -56,7 +56,6 @@ const LONG = 40;
     <SectionHeading
       id={titleId}
       title={section.title ?? ''}
-      tag={section.tag}
       animate={animate}
           />
     {
@@ -130,7 +129,7 @@ const LONG = 40;
 <style>
   .capsule {
     position: relative;
-    padding-block: clamp(3.5rem, 5.417vw, 4.875rem) clamp(4rem, 7vw, 6rem);
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   .capsule--first {
@@ -138,22 +137,16 @@ const LONG = 40;
   }
 
   .capsule__intro {
-    max-inline-size: 75.5rem; /* 1208 px */
-    margin-block-start: clamp(1.5rem, 2.5vw, 2.25rem);
-  }
-
-  @media (min-width: 75rem) {
-    .capsule__intro {
-      margin-inline-end: -3.9375rem;
-    }
+    margin-block-start: var(--space-heading);
   }
 
   /* ---- Cartes questions : 272 × 86, en ligne et inclinées ---- */
+  /* Cartes questions : une rangée sur toute la largeur de la grille. */
   .capsule__cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.25rem;
-    margin-block-start: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem;
+    margin-block-start: var(--space-block);
   }
 
   .capsule__card {
@@ -221,22 +214,14 @@ const LONG = 40;
 
   @media (min-width: 64rem) {
     .capsule__cards {
-      --u: calc(min(100cqi - 2 * var(--page-inset), var(--content)) / 1145);
-      position: relative;
-      display: block;
-      block-size: calc(217 * var(--u));
-      margin-block-start: calc(68 * var(--u));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
     }
 
-    .capsule__card {
-      position: absolute;
-      inset-block-start: calc(var(--y) * var(--u));
-      inset-inline-start: calc(var(--x) * var(--u));
-      inline-size: calc(272 * var(--u));
-    }
-
+    .capsule__card,
     .capsule__card--long {
-      inline-size: calc(393 * var(--u));
+      inline-size: auto;
+      min-block-size: 6.5rem;
     }
   }
 
@@ -245,8 +230,8 @@ const LONG = 40;
     position: relative;
     display: grid;
     justify-items: center;
-    gap: 3rem;
-    margin-block-start: 3rem;
+    gap: var(--space-block);
+    margin-block-start: var(--space-block);
   }
 
   .capsule__body :global(.fiche) {
@@ -290,7 +275,6 @@ const LONG = 40;
     .capsule--questions .capsule__body {
       grid-template-columns: minmax(0, 531fr) minmax(0, 614fr);
       align-items: start;
-      margin-block-start: 2rem;
       margin-inline-end: -4.0625rem;
     }
 
@@ -321,7 +305,6 @@ const LONG = 40;
       grid-template-columns: minmax(0, 1fr) 20rem minmax(0, 25.5rem);
       align-items: start;
       column-gap: 2.5rem;
-      margin-block-start: 4rem;
       margin-inline-end: -2.6875rem;
     }
 

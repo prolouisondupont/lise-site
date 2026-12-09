@@ -63,7 +63,7 @@ const slides = section.slides ?? [];
 <style>
   .carrousel {
     position: relative;
-    padding-block: clamp(4rem, 8vw, 7rem) clamp(4rem, 6vw, 5rem);
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   .carrousel__inner :global(.carrousel__panel) {
@@ -71,15 +71,14 @@ const slides = section.slides ?? [];
   }
 
   .carrousel__intro {
-    max-inline-size: 75.5rem;
-    margin-block-start: clamp(1.5rem, 3.7vw, 3.6875rem);
+    margin-block-start: var(--space-heading);
   }
 
   .carrousel__body {
     display: grid;
     justify-items: center;
     gap: 3rem;
-    margin-block-start: clamp(2.5rem, 4vw, 3.5rem);
+    margin-block-start: var(--space-block);
   }
 
   .carrousel__body :global(.fiche) {

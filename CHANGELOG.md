@@ -5,6 +5,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Grille, espacements, pied de page (2026-12-09)
+- **Rythme vertical commun** à toutes les sections (`--section-space` ≈ 80 px, `--space-heading` ≈ 32 px, `--space-block` ≈ 64 px) ;
+  un fond granuleux commence sous son grain (espace blanc après le contenu, puis la couleur).
+- **Pied de page** : téléphone, e-mail, bouton « Télécharger le CV (PDF) » (dès que le PDF est dans Réglages), « Continuer la lecture : » ;
+  il prend la couleur de la dernière section.
+- **Heros** : titre aligné optiquement sur la grille, chapeau sous les jambages (le « g » de Regarder ne le touche plus).
+- **Titres de section** identiques partout (Danser et À propos : « Les stages pratiqués au CCNT »).
+- **Étiquette « Proposition de contenu » supprimée** (contenu, composants et schémas).
+- Danser : les 4 questions en une rangée sur toute la largeur. Paragraphes sur toute la largeur de la colonne.
+- Accueil : bouton « À propos » retiré ; photo du ballet de Lyon au survol de « Regarder » ; lien violet, violet clair au survol,
+  infobulle « Découvrir le plan de communication → » (nouveau champ « Infobulle » sur les liens).
+- Regarder : visuels « À voir, à entendre » et « Avant de venir » (Figma 202:390) ; la carte des coulisses descend pour laisser voir la page web.
+- Texte courant en Kalice quand elle est installée, sinon Newsreader. Menu un peu plus petit (18 px).
+
 ### Ouverture des pages, Danser, lien de l'accueil (2026-12-08)
 - **Heros plein écran** (100svh) sur Danser, Regarder, Raconter et À propos : titre et chapeau centrés, le dégradé se dissout en blanc ;
   1re section sur blanc, la suivante sur rose pâle (réglages Sanity mis à jour).

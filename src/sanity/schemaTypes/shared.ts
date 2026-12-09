@@ -66,6 +66,13 @@ export const introField = () =>
               type: 'object',
               fields: [
                 defineField({ name: 'page', title: 'Page', type: 'reference', to: [{ type: 'page' }], validation: (rule) => rule.required() }),
+                defineField({
+                  name: 'tooltip',
+                  title: 'Infobulle',
+                  description: 'Apparaît au survol du lien, ex. « Découvrir le plan de communication → ». Vide : « Voir la page … ».',
+                  type: 'string',
+                  validation: (rule) => rule.max(60),
+                }),
               ],
             },
           ],

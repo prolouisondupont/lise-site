@@ -4,6 +4,7 @@
 import type { SectionOf } from '../../lib/sections';
 import { sectionTones } from '../../lib/sections';
 import Backdrop from '../Backdrop.astro';
+import SectionHeading from '../SectionHeading.astro';
 import TellText from '../TellText.astro';
 import { urlFor } from '../../sanity/lib/image';
 
@@ -27,7 +28,7 @@ const pdf = cv?.file?.url;
   {!first && <Backdrop tone={tone} flush={flush} />}
   <div class="column">
     {section.kicker && <p class:list={['texte__kicker', told]} data-reveal><span class="told-rise">{section.kicker}</span></p>}
-    <h2 id={`${id}-title`} class:list={['texte__title', told]} data-reveal><span class="told-rise">{section.title}</span></h2>
+    <SectionHeading id={`${id}-title`} title={section.title ?? ''} animate={animate} />
     {
       blocks.length > 0 && (
         <div class:list={['texte__body t-recit t-recit--serre', told]} data-reveal>
@@ -72,7 +73,7 @@ const pdf = cv?.file?.url;
 <style>
   .texte {
     position: relative;
-    padding-block: clamp(5rem, 11vw, 10rem) clamp(4rem, 7vw, 6rem);
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   .texte__kicker {
@@ -83,22 +84,18 @@ const pdf = cv?.file?.url;
     text-transform: uppercase;
   }
 
-  .texte__title {
-    margin-block-start: 1.5rem;
-    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.5625rem); /* 25 px */
-    font-weight: 700;
-    line-height: 1.2;
+  .texte__kicker {
+    margin-block-end: var(--space-heading);
   }
 
   .texte__body {
-    max-inline-size: 54.3125rem; /* 869 px */
-    margin-block-start: 1.3em;
+    margin-block-start: var(--space-heading);
   }
 
   /* ---- Carte CV : blanche, coins 20 px, légèrement inclinée ---- */
   .texte__cv {
     inline-size: min(100%, 23.625rem); /* 378 px */
-    margin: clamp(2.5rem, 3.3vw, 3rem) 0 0;
+    margin: var(--space-block) 0 0;
   }
 
   .texte__cv > div {

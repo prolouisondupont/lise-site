@@ -312,7 +312,7 @@ const banner = pieceTitle
 <style>
   .plan {
     position: relative;
-    padding-block: clamp(3rem, 3.26vw + 2rem, 4rem) clamp(5rem, 9vw, 8rem);
+    padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
   /* Seule section de la page : place pour la nav. */
@@ -321,8 +321,7 @@ const banner = pieceTitle
   }
 
   .plan__intro {
-    max-inline-size: 35.5625rem; /* 569 px */
-    margin-block-start: clamp(1rem, 2vw, 1.875rem);
+    margin-block-start: var(--space-heading);
   }
 
   .plan__banner {
@@ -347,7 +346,7 @@ const banner = pieceTitle
     position: relative;
     display: grid;
     gap: 2rem;
-    margin-block-start: clamp(2.5rem, 3.5vw, 3.25rem);
+    margin-block-start: var(--space-block);
     padding: clamp(1rem, 3.3vw, 2rem);
     border-radius: 32px;
     background-color: var(--rose-pale);
