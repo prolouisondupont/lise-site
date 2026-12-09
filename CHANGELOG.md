@@ -6,7 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, retours de Lise 16h24)
-- Plan de com : plus de lien « Ensuite… » le dernier jour (27 février) ; texte du 5 février développé (premier carrousel « Histoires de danse ») ; photo de Michèle Murray recadrée plus haut (tête moins coupée) ; le 19 février montre la répétition des danseur·euse·s ; nouvelle image de Lise pour le 27.
+- Plan de com : texte de l'aperçu justifié et sans « pretty » : sur écran étroit (≈ 1024 px), la première ligne va jusqu'au bord droit au lieu de s'arrêter tôt (texte du 5 février inchangé, « Aborder la danse sous différentes facettes. »).
+- Plan de com : plus de lien « Ensuite… » le dernier jour (27 février) ; photo de Michèle Murray recadrée plus haut (tête moins coupée) ; le 19 février montre la répétition des danseur·euse·s ; nouvelle image de Lise pour le 27.
 - Nouveau champ « Image dans le plan de communication » sur les publications : remplace le premier visuel dans le calendrier seulement (le carrousel de Regarder garde le sien).
 - « À voir, à entendre » : titre « Danse noire » (Figma 149:972).
 

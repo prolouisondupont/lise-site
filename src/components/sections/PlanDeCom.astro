@@ -797,10 +797,13 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
     font-size: 12px;
   }
 
+  /* Le texte va jusqu'au bord droit (demande de Lise) : pas de « pretty » qui raccourcit la première ligne, justifié comme les fiches. */
   .plan__summary {
     margin-block-start: 1.375rem;
     font-size: 1rem;
     line-height: 1.4;
+    text-align: justify;
+    text-wrap: wrap;
   }
 
   .plan__facts {
