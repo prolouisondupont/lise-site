@@ -10,7 +10,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 - Panneaux à points limités à la zone fiche + maquettes de leur section.
 - Hero moins haut (≈ deux tiers d'écran) et moins de blanc avant la première section.
 - Pied de page : toutes les pages, dont le plan de communication.
-- Plan de com : le 12 février (J-14) est toujours ouvert à l'arrivée (le navigateur restaurait le dernier jour cliqué).
+- Plan de com : le 5 février (J-21, première publication du calendrier) est toujours ouvert à l'arrivée, même si le navigateur avait gardé le dernier jour cliqué ; jour sélectionné entouré de blanc puis de violet (visible sur les cases foncées).
 
 ### Grille, espacements, pied de page (2026-12-09)
 - **Rythme vertical commun** à toutes les sections (`--section-space` ≈ 80 px, `--space-heading` ≈ 32 px, `--space-block` ≈ 64 px) ;
