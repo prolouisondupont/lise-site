@@ -37,7 +37,7 @@ const { page } = Astro.props;
             )
           }
         </div>
-        <div class="browser__photo browser__photo--small">
+        <figure class="browser__photo browser__photo--small">
           {
             page.image2?.asset && (
               <img
@@ -50,7 +50,8 @@ const { page } = Astro.props;
               />
             )
           }
-        </div>
+          {page.image2?.caption && <figcaption class="browser__caption">{page.image2.caption}</figcaption>}
+        </figure>
         {page.note && <p class="browser__note">{page.note}</p>}
         {page.text && <p class="browser__text">{page.text}</p>}
       </div>
@@ -149,6 +150,24 @@ const { page } = Astro.props;
     overflow: hidden;
     border-radius: calc(4.9 * var(--b));
     background-color: var(--rose-the);
+  }
+
+  .browser__photo--small {
+    margin: 0;
+  }
+
+  /* Légende ou crédit, posé en bas de la petite photo (maquette 189:686). */
+  .browser__caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: calc(3 * var(--b)) calc(5 * var(--b));
+    background-color: rgb(255 255 255 / 0.85);
+    color: var(--encre);
+    font-family: var(--font-text);
+    font-size: max(6px, calc(6.5 * var(--b)));
+    font-style: italic;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .browser__photo img {

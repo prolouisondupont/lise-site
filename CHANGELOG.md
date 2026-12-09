@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- Plan de com : story du Jour J (26 février, infos pratiques) cliquable dans le calendrier, intro « Huit publications » ; plus de surlignage dans la phrase du spectacle.
+- Regarder, Coulisses : nouvelles petites photos de la page web (répétition ©Jackie Kopcsak à l'extérieur, partition chorégraphique légendée à l'intérieur) ; champ « Légende ou crédit » sur la petite photo.
 - Reel de Danser : légende de la maquette 192:386 (« *La scène aux amateur.rice.s* #2 : Pratiquante de danses depuis plus de 15 ans… »). Bandeaux rouges des Reels sur une seule ligne.
 - **Vidéo dans les Reels** (nouveau champ « Vidéo » des publications) : muette, en boucle, lancée quand le téléphone est visible, photo d'attente, fixe avec prefers-reduced-motion. Danser : 5 s sans sous-titres ; Raconter : les 7 premières secondes (questions incrustées).
 - Plan de com : fond rose très pâle derrière le calendrier.

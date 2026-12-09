@@ -44,7 +44,15 @@ export const coulisses = defineType({
               validation: (rule) => rule.required().max(80),
             }),
             defineField({ name: 'image', title: 'Grande photo', ...imageWithAlt, fields: [...imageWithAlt.fields] }),
-            defineField({ name: 'image2', title: 'Petite photo', ...imageWithAlt, fields: [...imageWithAlt.fields] }),
+            defineField({
+              name: 'image2',
+              title: 'Petite photo',
+              ...imageWithAlt,
+              fields: [
+                ...imageWithAlt.fields,
+                defineField({ name: 'caption', title: 'Légende ou crédit (facultatif)', description: 'Ex. « ©Jackie Kopcsak ».', type: 'string' }),
+              ],
+            }),
             defineField({ name: 'note', title: 'Note (encart rose)', type: 'string' }),
             defineField({ name: 'text', title: 'Texte de la page web', type: 'text', rows: 3 }),
             postField('Carrousel Instagram', 'Posé sur la page web. Plusieurs visuels : il se fait glisser.'),

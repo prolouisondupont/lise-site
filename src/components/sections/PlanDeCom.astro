@@ -164,7 +164,7 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
                 );
               const kind = pubs[0]!.kind;
               return (
-                <label class="plan__cell plan__cell--pub" data-kind={kind}>
+                <label class:list={['plan__cell plan__cell--pub', isJ && 'plan__cell--j']} data-kind={kind}>
                   <input
                     type="radio"
                     autocomplete="off"
@@ -175,6 +175,7 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
                     aria-label={`${day} ${fmt(firstOfMonth, { month: 'long' })}, ${jLabel(pubs[0]!.offset)} : ${pubs.map((pub) => KINDS[pub.kind].label.toLowerCase()).join(' et ')}`}
                   />
                   <span aria-hidden="true">{day}</span>
+                  {isJ && <small aria-hidden="true">{pieceCell}</small>}
                   {pubs.length > 1 && <span class="plan__badge" aria-hidden="true">{pubs.length}</span>}
                 </label>
               );
@@ -353,7 +354,6 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
 
   .plan__banner strong {
     font-weight: 700;
-    background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 100% 1em no-repeat;
   }
 
   /* Calendrier et aperçu posés sur le panneau à points, comme les zones « fiche + maquettes » des autres pages. */
@@ -444,7 +444,8 @@ const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
     background: none;
   }
 
-  .plan__cell--j {
+  .plan__cell--j,
+  .plan__cell--pub.plan__cell--j {
     background-color: var(--encre);
     color: var(--rose-pale);
   }
