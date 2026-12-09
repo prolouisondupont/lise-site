@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- Fiches format : petit trou retiré.
 - Accueil : les verbes Danser / Regarder / Raconter arrivent dès le chargement (160 ms d'écart), sans attendre le texte.
 - Panneaux à points limités à la zone fiche + maquettes de leur section.
 - Hero moins haut (≈ deux tiers d'écran) et moins de blanc avant la première section.

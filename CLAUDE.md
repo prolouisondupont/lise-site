@@ -80,7 +80,7 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
 ### Éléments récurrents
 Nav centrée (Accueil, Danser, Regarder, Raconter, À propos), page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px ·
 cartes questions inclinées · panneau à points (9 px, 40 %) · grain ·
-**fiche format = carte blanche** (rayon 8, ombre, petit trou en haut) qui se soulève au survol et se détache au clic.
+**fiche format = carte blanche** (rayon 8, ombre, sans trou) qui se soulève au survol et se détache au clic.
 Pas de nav sur l'Accueil (les verbes sont les liens ; la photo du ballet de Lyon apparaît au survol de « Raconter »).
 Lien dans un texte : violet intense, violet plus clair au survol + infobulle (champ « Infobulle » du lien dans Sanity).
 Pied de page : nom, téléphone, e-mail, bouton « Télécharger le CV (PDF) » (Réglages → CV), liste de toutes les pages (dont le plan de communication), « Continuer la lecture : » + page suivante.
