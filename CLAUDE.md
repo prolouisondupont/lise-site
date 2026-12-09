@@ -41,12 +41,12 @@ Esprit : contemporain, proche des centres chorégraphiques nationaux et des thé
 ### Typographie
 Deux rôles, chacun porté par une variable de `src/styles/tokens.css` : **`--font-display`** (titres, chiffres, nav, surtitres)
 et **`--font-text`** (accroches, récits, questions, texte courant, fiches). Ne jamais écrire un nom de police ailleurs.
-- **Actuellement (2026-12-09)** : **Host Grotesk** (display, Fontsource) ; texte : **Kalice** si elle est installée sur l'ordinateur
-  (`local()`, version d'essai chez Louison), sinon **Newsreader** (Fontsource) pour tous les autres visiteurs.
-  `--font-text: 'Kalice', 'Newsreader Variable', Georgia, serif`. Aucun fichier Kalice n'est publié.
-- **Cible après achat des licences** : **Apfel Grotezk** Regular (Collletttivo, OFL, woff2 déjà dans `public/fonts/apfel-grotezk/`)
-  et **Kalice** (Regular, Italic, Medium, Bold, woff2 à déposer dans `public/fonts/kalice/`). Bascule :
-  `--font-display: var(--font-apfel)` et `--font-text: var(--font-kalice)`. Les fichiers Kalice d'essai ne sont jamais publiés.
+- **Uniquement Apfel Grotezk + Kalice sur tout le site (décision du 2026-12-09)**, sauf dans les maquettes de téléphone
+  (Instagram : police du système, `--font-ui`).
+  - **Apfel Grotezk** (Collletttivo, OFL) : Regular + Fett (gras, titre « FICHE FORMAT »), woff2 servis depuis `public/fonts/apfel-grotezk/`.
+  - **Kalice** : licence web pas encore achetée, aucun fichier publié ; affichée quand elle est installée (`local()`), sinon
+    **Newsreader** (OFL, Fontsource) la remplace. Après achat : woff2 dans `public/fonts/kalice/` (cf. `fonts.css`).
+  - Host Grotesk n'est plus utilisée (paquet retiré).
 - Titres en **bas de casse** ; capitales espacées pour la navigation (+6 %) et les surtitres (+5 %). Seule exception : le titre
   « FICHE FORMAT » des cartes (capitales, gras).
 - La hiérarchie vient de la taille et du contraste sans / serif, **jamais du gras** (sauf intitulés de fiche format). Une seule couleur de texte : l'encre `#2B095C`.

@@ -20,9 +20,9 @@ const { hero, fallbackTitle, animate = true } = Astro.props;
 const title = hero.title || fallbackTitle || '';
 const intro = hero.intro ?? [];
 const { end } = tellTitle(stegaClean(title));
-// Alignement optique sur la grille : approche gauche de la première lettre en Host Grotesk (mesurée le 2026-12-09).
+// Alignement optique sur la grille : approche gauche de la première lettre en Apfel Grotezk (mesurée le 2026-12-09).
 const first = stegaClean(title).trim().charAt(0).toUpperCase();
-const bearing = /[AÀÂÄVWXY]/.test(first) ? 0.025 : /[OÔCGQSÉ]/.test(first) ? 0.04 : 0.065;
+const bearing = /[AÀÂÄVWXY]/.test(first) ? 0 : /[OÔCGQS]/.test(first) ? 0.03 : 0.06;
 ---
 
 <section class:list={['hero-inner', animate && 'is-told tell-wipe']} aria-labelledby="hero-title">
@@ -58,7 +58,7 @@ const bearing = /[AÀÂÄVWXY]/.test(first) ? 0.025 : /[OÔCGQSÉ]/.test(first) 
 
   /* Le fût de la première lettre s'aligne sur la grille (et sur le chapeau). */
   .hero-inner__title {
-    margin-inline-start: calc(-1 * var(--bearing, 0.065em));
+    margin-inline-start: calc(-1 * var(--bearing, 0.06em));
   }
 
   /* Justifié (maquettes du 2026-12-05). */

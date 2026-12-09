@@ -3,11 +3,19 @@
  * Ne jamais remplacer Apfel Grotezk / Kalice par une autre police (cf. CLAUDE.md).
  */
 
-/* Apfel Grotezk (Collletttivo, licence OFL) — Regular uniquement : titres, chiffres, navigation, surtitres. */
+/* Apfel Grotezk (Collletttivo, licence OFL) : titres, chiffres, navigation, surtitres. Fett (gras) : « FICHE FORMAT ». */
 @font-face {
   font-family: 'Apfel Grotezk';
   src: url('/fonts/apfel-grotezk/ApfelGrotezk-Regular.woff2') format('woff2');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apfel Grotezk';
+  src: url('/fonts/apfel-grotezk/ApfelGrotezk-Fett.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }

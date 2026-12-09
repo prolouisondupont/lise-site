@@ -39,3 +39,7 @@ public/fonts/**/*.otf
 public/fonts/**/*.ttf
 public/fonts/**/*Trial*
 .tmp-content/
+
+# Vidéos source déposées à la racine (jamais publiées telles quelles)
+/*.mp4
+/*.mov

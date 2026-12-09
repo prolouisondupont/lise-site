@@ -89,9 +89,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] Tokens v2 (`src/styles/tokens.css`) : palette (encre, violet, lilas, rose pâle, rose thé, perle, brun rosé, crème, blanc),
       échelle fluide 375 → 1440 px, classes `.t-display`, `.t-section`, `.t-bloc`, `.t-carte`, `.t-surtitre`, `.t-chapeau`,
       `.t-recit`, `.t-legende`, colonne de contenu `.column` (1145 px).
-- [x] **Polices provisoires (2026-12-08)** : Host Grotesk (titres) et Newsreader (texte), paquets Fontsource variables.
-      Bascule dans `tokens.css` : `--font-display: var(--font-host)` → `var(--font-apfel)`, `--font-text: var(--font-newsreader)` → `var(--font-kalice)`.
-      Apfel Grotezk (OFL, gratuite, woff2 publiée) reste prête ; Kalice attend sa licence.
+- [x] **Polices (2026-12-09)** : Apfel Grotezk (Regular + Fett, OFL, servie) pour les titres ; Kalice pour le texte (installée chez Louison,
+      sinon Newsreader en remplacement tant que la licence n'est pas achetée). Host Grotesk retirée.
 - [x] **Rythme des fonds** : `Backdrop` (rose, lilas, blanc, crème), bord granuleux (masque PNG 47 ko généré par
       `scripts/grain-edge.mjs`), 10 rem de débord sous le fond suivant, montée de 6 rem au scroll (`animation-timeline: view()`, sinon fixe).
       Plans : dégradé (-3) < fonds (-2) < courbe-fil et points (-1) < contenus, dans le contexte de `.page`.
@@ -127,7 +126,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] **Raconter** (Figma 112:2795) : hero dégradé « Rose mauve » (Rose décalé de 870 px, comme la maquette).
   - **01 « Je repars avec »** (`capsule` avec œuvre) : carte « Suspended Chorus » (©Andrea Macchia), Reel simulé, fiche.
   - **02 Histoires de danse** (`carrousel`) : 4 visuels en pile (dégradé, rose, crème + pictogramme, lilas) ; glisser, clic ou flèches
-    pour passer au suivant. (Depuis le 2026-12-08, tout le site est en Host Grotesk / Newsreader.)
+    pour passer au suivant.
 - [x] **Plan de communication** (Figma 155:309) : page /plan-de-communication, accessible depuis le pied de page de Raconter.
   7 publications (J-21 → J+1) tirées des documents « Publication » (champ « Jour par rapport à la représentation ») et de la pièce MUE.
   Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
@@ -167,9 +166,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 
 - **Lise pas encore invitée** dans le projet Sanity (rôle Editor).
 - Variables Vercel définies pour Production uniquement (les déploiements de branche n'ont pas la prévisualisation).
-- **Polices Kalice** : licence web pas encore achetée (prévu). Le site utilise Host Grotesk + Newsreader en attendant.
+- **Polices Kalice** : licence web pas encore achetée (prévu). Les visiteurs sans Kalice installée voient Newsreader.
   Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2`, `Kalice-Medium.woff2` et `Kalice-Bold.woff2` dans
-  `public/fonts/kalice/`, puis basculer `--font-display` / `--font-text` dans `tokens.css`. Aucun fichier Trial n'est publié.
+  `public/fonts/kalice/` (rien d'autre à changer). Aucun fichier Trial n'est publié.
 - **CV** : image d'aperçu et PDF à déposer par Lise dans Sanity (page À propos → section « Mes stages au CCNT » → CV).
 - **Versions du site** : le type `version` n'existe pas encore ; « Page visible » est pour l'instant un réglage global.
 

@@ -1,5 +1,4 @@
-/* Polices libres (OFL) servies avec le site : Host Grotesk, Newsreader (graisses et italiques variables). */
-@import '@fontsource-variable/host-grotesk';
+/* Newsreader (OFL) : remplaçante de Kalice tant que sa licence web n'est pas achetée. Apfel Grotezk : fonts.css. */
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
 @import './fonts.css';

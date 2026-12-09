@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- **Polices : Apfel Grotezk (titres, Regular + Fett) et Kalice (texte) partout**, sauf les maquettes de téléphone. Host Grotesk retirée ; Newsreader ne sert plus que de remplaçante de Kalice tant que sa licence n'est pas achetée. Échelle des titres et alignement optique des heros recalés pour Apfel.
 - À propos : le surtitre du hero ne touche plus l'accent du « À ».
 - Reel « Je repars avec » : légende de la maquette (« *Je repars avec* » en italique, retour à la ligne, texte justifié, « Lise repart »). Légendes : *mots* en italique.
 - Tirets cadratins « — » retirés de tous les textes (Sanity et site) ; titre d'onglet « Page · Lise Oudda · Candidature CCNT ».

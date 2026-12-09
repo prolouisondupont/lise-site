@@ -38,6 +38,7 @@ const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.sit
     {description && <meta property="og:description" content={description} />}
     {image && <meta property="og:image" content={`${image}?w=1200&h=630&fit=crop`} />}
 
+    <link rel="preload" href="/fonts/apfel-grotezk/ApfelGrotezk-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
