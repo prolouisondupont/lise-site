@@ -65,7 +65,6 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
     }
 
     <p class="page-footer__next">
-      <span class="page-footer__lead">Continuer la lecture :</span>
       <a href={next.href}>
         <span class="visually-hidden">page suivante, </span>{next.label}{' '}
         <span aria-hidden="true">→</span>
@@ -100,7 +99,6 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
   }
 
   .page-footer__name,
-  .page-footer__lead,
   .page-footer__next a,
   .page-footer__cv {
     font-family: var(--font-display);
@@ -150,12 +148,6 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
     align-content: start;
   }
 
-  .page-footer__lead {
-    color: var(--legende-text);
-    font-size: var(--step-surtitre);
-    letter-spacing: var(--tracking-surtitre);
-  }
-
   .page-footer__next a {
     font-size: var(--step-carte);
     text-decoration: none;
@@ -188,6 +180,12 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
+  }
+
+  @media (min-width: 64rem) {
+    .page-footer__name {
+      white-space: nowrap;
+    }
   }
 
   @media (min-width: 48rem) {

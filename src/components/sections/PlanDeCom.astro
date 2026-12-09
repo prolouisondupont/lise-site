@@ -8,6 +8,7 @@ import type { SectionOf } from '../../lib/sections';
 import { sectionTones } from '../../lib/sections';
 import { pagePath } from '../../lib/routes';
 import Backdrop from '../Backdrop.astro';
+import DotPanel from '../DotPanel.astro';
 import GradientBackground from '../GradientBackground.astro';
 import TellText from '../TellText.astro';
 import TellTitle from '../TellTitle.astro';
@@ -62,9 +63,8 @@ const posts = (section.posts ?? [])
       kind,
       day: date.getUTCDate(),
       month: date.getUTCMonth(),
-      when: [jLabel(offset), capital(fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), post.time]
-        .filter(Boolean)
-        .join(' · '),
+      // « J-21, vendredi 5 février 2027 à 18h »
+      when: `${jLabel(offset)}, ${fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${post.time ? ` à ${post.time}` : ''}`,
       title: post.heading || post.headline || KINDS[kind].label,
       summary: post.summary || post.format?.concept,
       channel: post.channel || post.format?.publication,
@@ -106,11 +106,9 @@ const piece = section.piece;
 const pieceTitle = piece?.title ?? '';
 const pieceShort = piece?.shortTitle || pieceTitle;
 const pieceCell = piece?.calendarLabel || pieceShort;
-// Bandeau : « Spectacle mis en avant · Jeune ballet du CNSMD de Lyon · CCNT · vendredi 26 février 2027, 20h (date fictive) »
-const pieceWhen = [fmt(dayJ, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), piece?.time].filter(Boolean).join(', ');
-const banner = pieceTitle
-  ? ['Spectacle mis en avant', pieceTitle, piece?.venue, pieceWhen + (piece?.note ? ` (${piece.note})` : '')].filter(Boolean).join(' · ')
-  : '';
+// Bandeau : « Spectacle mis en avant : Jeune ballet du CNSMD de Lyon, au CCNT, le vendredi 26 février 2027 à 20h (date fictive). »
+const pieceWhen = `le ${fmt(dayJ, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${piece?.time ? ` à ${piece.time}` : ''}`;
+const pieceWhere = piece?.venue ? `au ${piece.venue}` : '';
 ---
 
 <section class:list={["plan", pageTitle && "plan--page"]} {id} aria-labelledby={`${id}-title`}>
@@ -128,9 +126,20 @@ const banner = pieceTitle
         </div>
       )
     }
-    {banner && <p class:list={['plan__banner', told]} data-reveal>{banner}</p>}
+    {
+      pieceTitle && (
+        <p class:list={['plan__banner', told]} data-reveal>
+          <span class="told-rise">
+            Spectacle mis en avant : <strong>{pieceTitle}</strong>
+            {[pieceWhere, pieceWhen].filter(Boolean).map((part) => `, ${part}`).join('')}
+            {piece?.note && <em> ({piece.note})</em>}.
+          </span>
+        </p>
+      )
+    }
 
     <div class:list={['plan__board', told]} data-reveal>
+      <DotPanel class="plan__panel" />
       <div class="plan__calendar told-card">
         <div class="plan__month">
           <button class="plan__arrow" type="button" disabled aria-label="Mois précédent (aucune publication)">←</button>
@@ -163,7 +172,7 @@ const banner = pieceTitle
                     id={`${id}-d${day}`}
                     value={day}
                     checked={day === selected}
-                    aria-label={`${day} ${fmt(firstOfMonth, { month: 'long' })}, ${pubs[0]!.when.split(' · ')[0]} : ${pubs.map((pub) => KINDS[pub.kind].label.toLowerCase()).join(' et ')}`}
+                    aria-label={`${day} ${fmt(firstOfMonth, { month: 'long' })}, ${jLabel(pubs[0]!.offset)} : ${pubs.map((pub) => KINDS[pub.kind].label.toLowerCase()).join(' et ')}`}
                   />
                   <span aria-hidden="true">{day}</span>
                   {pubs.length > 1 && <span class="plan__badge" aria-hidden="true">{pubs.length}</span>}
@@ -178,7 +187,7 @@ const banner = pieceTitle
           <li class="plan__chip plan__chip--selection">Sélection</li>
           {pieceTitle && (
             <li class="plan__chip plan__chip--j">
-              {['Jour J', pieceShort, piece?.time].filter(Boolean).join(' · ')}
+              {`Jour J : ${[pieceShort, piece?.time].filter(Boolean).join(', ')}`}
             </li>
           )}
         </ul>
@@ -193,7 +202,7 @@ const banner = pieceTitle
             const next = nextDay(day);
             const nextPub = byDay.get(next)![0]!;
             return (
-              <article class="plan__day" data-day={day} aria-label={`${head.when.split(' · ')[0]} : ${head.title}`}>
+              <article class="plan__day" data-day={day} aria-label={`${jLabel(head.offset)} : ${head.title}`}>
                 <p class="plan__when">{head.when}</p>
                 <DayHeading class="plan__heading">{head.title}</DayHeading>
                 {pubs.length > 1 && (
@@ -278,7 +287,7 @@ const banner = pieceTitle
                         )}
                         {days.length > 1 && (
                           <label class="plan__next" for={`${id}-d${next}`}>
-                            {jLabel(nextPub.offset)} · {nextPub.title} <span aria-hidden="true">→</span>
+                            Ensuite, {jLabel(nextPub.offset)} : {nextPub.title} <span aria-hidden="true">→</span>
                           </label>
                         )}
                       </p>
@@ -335,38 +344,33 @@ const banner = pieceTitle
     margin-block-start: var(--space-heading);
   }
 
+  /* Le spectacle mis en avant : une phrase, comme le reste du site. */
   .plan__banner {
-    inline-size: fit-content;
-    margin-block-start: 0.75rem;
-    padding: 0.5rem 1.125rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--encre);
-    color: var(--rose-pale);
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    line-height: 1.3;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
+    margin-block-start: 0.5rem;
+    font-size: var(--step-body);
+    line-height: var(--leading-body);
   }
 
-  .plan__banner + .plan__board {
-    margin-block-start: 0.75rem;
+  .plan__banner strong {
+    font-weight: 700;
+    background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 100% 1em no-repeat;
   }
 
+  /* Calendrier et aperçu posés sur le panneau à points, comme les zones « fiche + maquettes » des autres pages. */
   .plan__board {
     position: relative;
     display: grid;
     gap: 2rem;
     margin-block-start: var(--space-block);
-    padding: clamp(1rem, 3.3vw, 2rem);
-    border-radius: 32px;
-    background-color: var(--rose-pale);
-    box-shadow: 0 30px 60px -30px rgb(43 9 92 / 0.25);
+  }
+
+  .plan__board :global(.plan__panel) {
+    inset: -2rem calc(-0.6 * var(--page-inset));
   }
 
   /* ---- Calendrier ---- */
   .plan__calendar {
-    align-self: center;
+    align-self: start;
   }
 
   .plan__month {
@@ -426,7 +430,8 @@ const banner = pieceTitle
     gap: 0.5rem;
     aspect-ratio: 1;
     border-radius: clamp(8px, 1vw, 14px);
-    background-color: rgb(255 255 255 / 0.55);
+    background-color: var(--blanc);
+    box-shadow: inset 0 0 0 1px rgb(43 9 92 / 0.06);
     font-family: var(--font-display);
     font-size: clamp(0.75rem, 0.6rem + 0.4vw, 0.875rem);
   }
@@ -442,9 +447,9 @@ const banner = pieceTitle
 
   .plan__cell--j small {
     max-inline-size: 100%;
-    font-size: min(0.625rem, 2.1vw);
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
+    font-family: var(--font-text);
+    font-size: min(0.8125rem, 2.6vw);
+    font-style: italic;
   }
 
   .plan__cell--pub {
@@ -539,29 +544,28 @@ const banner = pieceTitle
     box-shadow:
       inset 0 0 0 2px var(--violet-intense),
       inset 0 0 0 4px var(--blanc);
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
   }
 
   .plan__chip--j {
     background-color: var(--encre);
     color: var(--rose-pale);
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
   }
 
   .plan__span {
     margin-block-start: 1.5rem;
     color: var(--legende-text);
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-size: var(--step-body);
+    font-style: italic;
   }
 
   /* ---- Aperçu ---- */
+  /* Aperçu : carte blanche, comme les fiches format. */
   .plan__preview {
-    padding: 2rem;
-    border-radius: 24px;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    border: 1px solid rgb(43 9 92 / 0.1);
+    border-radius: 8px;
     background-color: var(--blanc);
+    box-shadow: 0 18px 40px -8px rgb(43 9 92 / 0.16);
   }
 
   .plan__day,
@@ -570,11 +574,9 @@ const banner = pieceTitle
   }
 
   .plan__when {
-    color: var(--violet-intense);
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
+    color: var(--legende-text);
+    font-size: var(--step-body);
+    font-style: italic;
   }
 
   .plan__heading {
@@ -600,10 +602,8 @@ const banner = pieceTitle
     padding: 0.5625rem 0.875rem;
     border-radius: var(--radius-pill);
     font-family: var(--font-display);
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     line-height: 1;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
     cursor: pointer;
     transition:
       background-color 0.3s,
@@ -677,9 +677,7 @@ const banner = pieceTitle
     position: absolute;
     inset: 18px 6.5rem auto 20px;
     font-family: var(--font-display);
-    font-size: 10px;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
+    font-size: 12px;
   }
 
   .plan__visual-headline {
@@ -715,10 +713,8 @@ const banner = pieceTitle
     background-color: rgb(255 255 255 / 0.85);
     color: var(--encre);
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
   }
 
   .plan__play {
@@ -813,18 +809,16 @@ const banner = pieceTitle
     align-items: baseline;
   }
 
+  /* Intitulés surlignés, comme dans les fiches format. */
   .plan__facts dt {
-    color: var(--legende-text);
-    font-family: var(--font-display);
-    font-size: 0.6875rem;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
+    justify-self: start;
+    font-weight: 700;
+    background: linear-gradient(var(--surligneur), var(--surligneur)) 0 60% / 100% 1em no-repeat;
   }
 
   .plan__facts dd {
     margin: 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: var(--step-body);
   }
 
   .plan__actions {
@@ -837,12 +831,18 @@ const banner = pieceTitle
 
   .plan__button,
   .plan__next {
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    line-height: 1;
-    letter-spacing: var(--tracking-surtitre);
-    text-transform: uppercase;
+    line-height: 1.2;
     text-decoration: none;
+  }
+
+  .plan__button {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+  }
+
+  .plan__next {
+    font-size: var(--step-body);
+    font-style: italic;
   }
 
   .plan__button {
@@ -896,12 +896,12 @@ const banner = pieceTitle
   @media (min-width: 64rem) {
     .plan__board {
       grid-template-columns: minmax(0, 620fr) minmax(20rem, 405fr);
-      column-gap: clamp(1.5rem, 2.8vw, 2.5rem);
-      padding: 2rem 2rem 2rem 3rem;
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
     }
 
     .plan__calendar {
-      padding-block: 4.625rem 3rem;
+      padding-block-start: 1.5rem; /* le mois s'aligne sur la date de l'aperçu */
     }
   }
 </style>

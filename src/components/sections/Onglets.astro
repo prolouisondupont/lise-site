@@ -331,7 +331,6 @@ const posts = angles.flatMap((angle) => (angle.post ? [angle.post] : []));
     .onglets__body {
       grid-template-columns: minmax(0, 337fr) minmax(18.5rem, 365fr) minmax(0, 498fr);
       column-gap: clamp(2rem, 2.8vw, 2.5rem);
-      margin-inline-end: calc(-1 * min(7.5rem, var(--page-inset) - 1.5rem)); /* la fiche déborde à droite (maquette) */
       align-items: start;
     }
 

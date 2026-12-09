@@ -9,7 +9,7 @@ Site « CV interactif » de Lise, qui candidate au poste de **chargée de commun
 - Spectacle **mis en avant** servant de fil rouge (document Sanity `piece`) : **Jeune ballet du CNSMD de Lyon**, au CCNT,
   **vendredi 26 février 2027 à 20h** (date fictive). Jusqu'au 2026-12-08 : pièce fictive « MUE ».
 - Contenus simulés (compte Instagram, posts, vues) : **pas de mention « Proposition — maquette »** (retirée le 2026-12-05) ni d’étiquette « Proposition de contenu » (retirée le 2026-12-09, comme sur la maquette).
-- Langue du site : français (`<html lang="fr">`).
+- Langue du site : français (`<html lang="fr">`). **Jamais de tiret cadratin « — » dans les textes du site** (deux-points, virgule ou parenthèses à la place).
 
 ## 2. Stack
 
@@ -70,7 +70,7 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
 - Dégradés : base + 5 halos floutés (σ 55 px non étiré) qui dérivent lentement, grain ; immobiles avec `prefers-reduced-motion`.
 
 ### Grille et rythme vertical (règle du 2026-12-09)
-- Grille de 12 colonnes ; texte et titres sur les colonnes 2 à 11 (`.column`, 1145 px en 1440). **Les paragraphes prennent toute la largeur de la colonne.**
+- Grille de 12 colonnes ; texte et titres sur les colonnes 2 à 11 (`.column`, 1145 px en 1440). **Les paragraphes prennent toute la largeur de la colonne, et les cartes (fiches, téléphones, piles, aperçus) se calent sur ses bords** : pas de décalage ni de débordement.
 - Tokens (`tokens.css`) appliqués à **toutes** les sections : `--section-space` (≈ 64 px, haut et bas de chaque section ; bord granuleux 104 px),
   `--space-heading` (≈ 32 px, titre → texte), `--space-block` (≈ 64 px, texte → contenu et entre blocs).
 - Un fond à bord granuleux commence **sous** son grain : blanc après le contenu, puis grain, puis couleur, puis le titre.
@@ -83,7 +83,7 @@ cartes questions inclinées · panneau à points (9 px, 40 %) · grain ·
 **fiche format = carte blanche** (rayon 8, ombre, sans trou) qui se soulève au survol et se détache au clic.
 Pas de nav sur l'Accueil (les verbes sont les liens ; la photo du ballet de Lyon apparaît au survol de « Raconter »).
 Lien dans un texte : violet intense, violet plus clair au survol + infobulle (champ « Infobulle » du lien dans Sanity).
-Pied de page : nom, téléphone, e-mail, bouton « Télécharger le CV (PDF) » (Réglages → CV), liste de toutes les pages (dont le plan de communication), « Continuer la lecture : » + page suivante.
+Pied de page : nom, téléphone, e-mail, bouton « Télécharger le CV (PDF) » (Réglages → CV), liste de toutes les pages (dont le plan de communication), lien vers la page suivante.
 
 ## 4. Structure du site
 
@@ -95,7 +95,7 @@ Pages, chacune composée de sections (liste dans `src/lib/routes.ts`) :
 - **Raconter** : « Je repars avec » (carte de l'œuvre « Suspended Chorus » + Reel + fiche) · Histoires de danse (fiche + pile de visuels à 70 %).
 - **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels ») · La pratiquante (frise 12 / 22 / 26 ans)
   · Les stages pratiqués au CCNT (texte + carte CV avec bouton PDF). Peut être masquée (« Page visible » dans Sanity).
-- **Plan de communication** (hors nav) : bandeau « Spectacle mis en avant », calendrier de février 2027, aperçu de la publication choisie.
+- **Plan de communication** (hors nav) : phrase « Spectacle mis en avant : … », calendrier de février 2027 sur panneau à points, aperçu en carte blanche (intitulés surlignés comme les fiches). Bas de casse partout, pas de pastilles en capitales.
 
 Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture : » + page suivante). Les bandeaux « Respiration » = fond dégradé + citation, révélés par une arche au scroll.
 

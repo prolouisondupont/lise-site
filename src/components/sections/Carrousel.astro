@@ -101,16 +101,14 @@ const slides = section.slides ?? [];
       align-items: start;
     }
 
+    /* Fiche calée sur le bord gauche de la grille, pile sur le bord droit, en haut toutes les deux. */
     .carrousel__body :global(.fiche) {
       justify-self: start;
       inline-size: min(100%, 25.5rem); /* 408 px */
-      margin-inline-start: 3.75rem;
     }
 
     .carrousel__deck {
-      justify-self: start;
-      margin-block-start: 2rem;
-      margin-inline-start: 7.5rem;
+      justify-self: end;
     }
 
   }

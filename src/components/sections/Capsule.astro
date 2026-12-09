@@ -268,39 +268,30 @@ const LONG = 40;
 
   @media (min-width: 64rem) {
     .capsule--questions .capsule__body {
-      grid-template-columns: minmax(0, 531fr) minmax(0, 614fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
-      margin-inline-end: -4.0625rem;
     }
 
     .capsule--questions .capsule__body :global(.fiche) {
       grid-area: 1 / 1;
       justify-self: start;
-      inline-size: min(100%, 32.75rem); /* 524 px */
+      inline-size: min(100%, 32.75rem); /* 524 px, calée sur le bord gauche de la grille */
       margin-block-start: 9.25rem;
-      margin-inline-start: 2.5rem;
     }
 
     .capsule--questions .capsule__reel {
       grid-area: 1 / 2;
-      justify-items: start;
-      padding-inline-start: 11.125rem;
     }
 
-    /* Le corps déborde à droite : le pli reste centré sur la page. */
-    .capsule--questions .capsule__fold {
-      inset-inline-end: 4.0625rem;
-    }
-
-    .capsule--plain .capsule__fold {
-      inset-inline-end: 2.6875rem;
+    .capsule--questions .capsule__reel,
+    .capsule--questions .capsule__reel > div {
+      justify-items: end; /* Reel calé sur le bord droit de la grille */
     }
 
     .capsule--plain .capsule__body {
       grid-template-columns: minmax(0, 1fr) 20rem minmax(0, 25.5rem);
       align-items: start;
       column-gap: 2.5rem;
-      margin-inline-end: -2.6875rem;
     }
 
     .capsule--plain .capsule__reel {
@@ -312,18 +303,16 @@ const LONG = 40;
       margin-block-start: 6.5rem;
     }
 
-    /* Maquette 189:787 : œuvre 279 px (décalée de 32 px), Reel 320 px, fiche 408 px qui déborde de 36 px à droite. */
+    /* Maquette 189:787 : œuvre 279 px, Reel 320 px, fiche 408 px ; l'œuvre et la fiche sont calées sur les bords de la grille. */
     .capsule--work .capsule__body {
       grid-template-columns: minmax(0, 1fr) 20rem minmax(0, 25.5rem);
       align-items: start;
       justify-items: start;
       column-gap: clamp(1.5rem, 2.85vw, 2.5625rem);
-      margin-inline-end: -2.25rem;
     }
 
     .capsule--work .capsule__work {
       margin-block-start: 8.5rem; /* 137 px sous le haut du Reel */
-      margin-inline-start: 2rem;
     }
 
     .capsule--work .capsule__body :global(.fiche) {

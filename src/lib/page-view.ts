@@ -41,7 +41,7 @@ export function buildMeta(data: PAGE_VIEW_QUERY_RESULT, slug: PageSlug) {
 
   const title =
     stegaClean(pageSeo?.title) ||
-    (slug === 'accueil' ? stegaClean(defaultSeo?.title) || siteName : `${pageTitle} — ${siteName}`);
+    (slug === 'accueil' ? stegaClean(defaultSeo?.title) || siteName : `${pageTitle} · ${siteName}`);
 
   return {
     title,

@@ -6,6 +6,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-09, suite)
+- Tirets cadratins « — » retirés de tous les textes (Sanity et site) ; titre d'onglet « Page · Lise Oudda · Candidature CCNT ».
+- Cartes calées sur les bords de la grille sur toutes les pages (fiches, Reels, pile, œuvre) ; titre des fiches à 40 px.
+- Pied de page : « Continuer la lecture » retiré.
+- Plan de com refait dans la DA du site : phrase pour le spectacle mis en avant, panneau à points, aperçu en carte blanche, intitulés surlignés, bas de casse (dates, onglets, légende, boutons), cases blanches.
 - Raconter, « Je repars avec » : la carte de l'œuvre (Suspended Chorus, ©Andrea Macchia) revient à gauche du Reel (Figma 189:787), crédit dans la photo.
 - Coulisses : panneau à points derrière la bascule et tout ce qui suit (page web, carrousel, fiche).
 - Rythme vertical resserré : --section-space ≈ 64 px (au lieu de 80), bord granuleux 104 px (au lieu de 136).

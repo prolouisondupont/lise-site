@@ -2,10 +2,10 @@ import { defineArrayMember, defineField } from 'sanity';
 
 /** Fonds de section (composant Backdrop) — Style Guide v2 « Rythme des fonds ». */
 export const TONES = [
-  { title: 'Tension — rose pâle', value: 'rose' },
-  { title: 'Tension — lilas', value: 'lilas' },
-  { title: 'Relâchement — blanc', value: 'blanc' },
-  { title: 'Pause — crème', value: 'creme' },
+  { title: 'Tension : rose pâle', value: 'rose' },
+  { title: 'Tension : lilas', value: 'lilas' },
+  { title: 'Relâchement : blanc', value: 'blanc' },
+  { title: 'Pause : crème', value: 'creme' },
 ] as const;
 
 export const toneField = (initialValue: (typeof TONES)[number]['value']) =>
