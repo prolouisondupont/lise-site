@@ -61,7 +61,7 @@ Les anciennes teintes ne servent plus qu'aux halos des dégradés. Vérifier le 
 
 ### Rythme des fonds (composants `GradientBackground` et `Backdrop`)
 Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections s'enchaînent sur des fonds de couleurs différentes : tensions et relâchements, comme en danse.
-- **Souffle** : hero **plein écran (100svh)**, titre et chapeau centrés, un dégradé par page — Lavande (accueil), Aube (Danser,
+- **Souffle** : hero **d'environ deux tiers d'écran** (clamp 30–44 rem, 72svh ; réduit le 2026-12-09), titre et chapeau centrés, un dégradé par page — Lavande (accueil), Aube (Danser,
   À propos), Rose (Regarder), Rose mauve (Raconter). Le dégradé **se dissout en blanc** sur le dernier tiers (fondu, sans grain).
 - **Ordre des fonds sur toutes les pages à hero (règle du 2026-12-08)** : hero → **1re section blanche** (sans bord) →
   **2e section sur une couleur claire** (rose pâle par défaut) → ensuite alterner. Les couleurs se règlent dans Sanity (« Fond »).
@@ -75,6 +75,7 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
   `--space-heading` (≈ 32 px, titre → texte), `--space-block` (≈ 64 px, texte → contenu et entre blocs).
 - Un fond à bord granuleux commence **sous** son grain : blanc après le contenu, puis grain, puis couleur, puis le titre.
 - Le pied de page prend la couleur de la dernière section (le fond va jusqu'en bas).
+- **Panneau à points** : uniquement derrière la zone « fiche format + maquettes » de sa section (ni derrière le texte qui précède, ni sur la section suivante).
 
 ### Éléments récurrents
 Nav centrée (Accueil, Danser, Regarder, Raconter, À propos), page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px ·
@@ -82,7 +83,7 @@ cartes questions inclinées · panneau à points (9 px, 40 %) · grain ·
 **fiche format = carte blanche** (rayon 8, ombre, petit trou en haut) qui se soulève au survol et se détache au clic.
 Pas de nav sur l'Accueil (les verbes sont les liens ; la photo du ballet de Lyon apparaît au survol de « Regarder »).
 Lien dans un texte : violet intense, violet plus clair au survol + infobulle (champ « Infobulle » du lien dans Sanity).
-Pied de page : nom, téléphone, e-mail, bouton « Télécharger le CV (PDF) » (Réglages → CV), « Continuer la lecture : » + page suivante.
+Pied de page : nom, téléphone, e-mail, bouton « Télécharger le CV (PDF) » (Réglages → CV), liste de toutes les pages (dont le plan de communication), « Continuer la lecture : » + page suivante.
 
 ## 4. Structure du site
 

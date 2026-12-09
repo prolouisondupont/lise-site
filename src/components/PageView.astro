@@ -48,6 +48,14 @@ const hasHero = Boolean(hero?.title || hero?.lines?.some((line) => line.text));
 const background = (stegaClean(hero?.background) || 'aube') as GradientVariant;
 const sections = data.page?.sections ?? [];
 const [first, ...rest] = sections;
+// Pied de page : les pages du menu, puis le plan de communication (hors menu).
+const planVisible = !hidden.has('plan-de-communication');
+const footerLinks = [
+  ...links,
+  ...(planVisible && !links.some((link) => link.key === 'plan-de-communication')
+    ? [{ key: 'plan-de-communication', label: 'Plan de communication', href: pagePath('plan-de-communication', { preview }), current: slug === 'plan-de-communication' }]
+    : []),
+];
 const lastTone = sections.length ? sectionTones(sections.at(-1)!).end : 'creme';
 const contact = data.settings?.contact;
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
@@ -92,7 +100,7 @@ const animate = !draftMode;
               <SectionView section={section} animate={animate} previousTone={sectionTones(sections[index]!).end} />
             ))}
           </main>
-          {next && <PageFooter next={next} tone={lastTone} email={contact?.email} phone={contact?.phone} cv={data.settings?.cv} />}
+          {next && <PageFooter next={next} links={footerLinks} tone={lastTone} email={contact?.email} phone={contact?.phone} cv={data.settings?.cv} />}
         </div>
       </>
     )
@@ -108,12 +116,12 @@ const animate = !draftMode;
     overflow-x: clip;
   }
 
-  /* Hero plein écran : titre et chapeau centrés verticalement, sur fond blanc où le dégradé se dissout. */
+  /* Hero : environ les deux tiers de l'écran (réduit le 2026-12-09), titre et chapeau centrés ; le dégradé se dissout en blanc. */
   .opening {
     position: relative;
     display: grid;
     align-content: center;
-    min-block-size: 100svh;
+    min-block-size: clamp(30rem, 72svh, 44rem);
   }
 
   .souffle {
@@ -129,8 +137,8 @@ const animate = !draftMode;
     position: absolute;
     inset: 0;
     background-color: #e3cbcb; /* base des dégradés */
-    -webkit-mask: linear-gradient(#000 55%, rgb(0 0 0 / 0.55) 75%, rgb(0 0 0 / 0.15) 90%, transparent);
-    mask: linear-gradient(#000 55%, rgb(0 0 0 / 0.55) 75%, rgb(0 0 0 / 0.15) 90%, transparent);
+    -webkit-mask: linear-gradient(#000 62%, rgb(0 0 0 / 0.5) 82%, rgb(0 0 0 / 0.12) 94%, transparent);
+    mask: linear-gradient(#000 62%, rgb(0 0 0 / 0.5) 82%, rgb(0 0 0 / 0.12) 94%, transparent);
   }
 
   .page__header {

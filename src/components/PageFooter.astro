@@ -6,13 +6,14 @@ import type { NavItem } from './Nav.astro';
 
 interface Props {
   next: NavItem;
+  links?: NavItem[];
   tone?: Tone;
   email?: string | null | undefined;
   phone?: string | null | undefined;
   cv?: string | null | undefined;
 }
 
-const { next, tone = 'creme', email, phone, cv } = Astro.props;
+const { next, links = [], tone = 'creme', email, phone, cv } = Astro.props;
 // 06 84 60 62 36 → +33684606236
 const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
 ---
@@ -46,6 +47,22 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
         )
       }
     </div>
+
+    {
+      links.length > 0 && (
+        <nav class="page-footer__pages" aria-label="Toutes les pages">
+          <ul role="list">
+            {links.map((link) => (
+              <li>
+                <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
     <p class="page-footer__next">
       <span class="page-footer__lead">Continuer la lecture :</span>
@@ -148,9 +165,35 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
     color: var(--violet-intense);
   }
 
+  .page-footer__pages ul {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .page-footer__pages a {
+    font-family: var(--font-display);
+    font-size: var(--step-surtitre);
+    line-height: 1;
+    letter-spacing: var(--tracking-nav);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .page-footer__pages a:hover,
+  .page-footer__pages a[aria-current='page'] {
+    color: var(--violet-intense);
+  }
+
+  .page-footer__pages a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
   @media (min-width: 48rem) {
     .page-footer__grid {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
+      column-gap: clamp(2rem, 6vw, 6rem);
       align-items: start;
     }
 

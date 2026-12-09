@@ -5,6 +5,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Retouches (2026-12-09, suite)
+- Panneaux à points limités à la zone fiche + maquettes de leur section.
+- Hero moins haut (≈ deux tiers d'écran) et moins de blanc avant la première section.
+- Pied de page : toutes les pages, dont le plan de communication.
+- Plan de com : le 12 février (J-14) est toujours ouvert à l'arrivée (le navigateur restaurait le dernier jour cliqué).
+
 ### Grille, espacements, pied de page (2026-12-09)
 - **Rythme vertical commun** à toutes les sections (`--section-space` ≈ 80 px, `--space-heading` ≈ 32 px, `--space-block` ≈ 64 px) ;
   un fond granuleux commence sous son grain (espace blanc après le contenu, puis la couleur).

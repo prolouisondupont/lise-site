@@ -133,6 +133,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
   (Reel), J-1 « À la rencontre de Michèle Murray » (story) ; seuls les textes de J-14 viennent de la maquette, les autres reprennent
   les fiches format.
+- [x] **Retouches (2026-12-09, suite)** : points limités à la zone fiche, hero ≈ 2/3 d'écran, toutes les pages dans le pied de page, jour du plan réinitialisé au chargement.
 - [x] **Grille et espacements (2026-12-09)** : tokens de rythme vertical appliqués à toutes les sections, pied de page complet
   (contact, CV, « Continuer la lecture »), titres h2 identiques, étiquettes « Proposition de contenu » supprimées, alignement optique
   des heros, infobulle sur les liens internes. Contenu Sanity modifié avec `sanity exec --with-user-token` (connecteur MCP indisponible).

@@ -157,6 +157,7 @@ const banner = pieceTitle
                 <label class="plan__cell plan__cell--pub" data-kind={kind}>
                   <input
                     type="radio"
+                    autocomplete="off"
                     name={`${id}-day`}
                     id={`${id}-d${day}`}
                     value={day}
@@ -199,7 +200,7 @@ const banner = pieceTitle
                     <legend class="visually-hidden">Choisir la publication</legend>
                     {pubs.map((pub, i) => (
                       <label class="plan__tab">
-                        <input type="radio" name={`${id}-tab-${day}`} id={`${id}-t${day}-${i}`} checked={i === 0} />
+                        <input type="radio" autocomplete="off" name={`${id}-tab-${day}`} id={`${id}-t${day}-${i}`} checked={i === 0} />
                         <span>{KINDS[pub.kind].tab}</span>
                       </label>
                     ))}
@@ -296,6 +297,15 @@ const banner = pieceTitle
   import { revealIn } from '../../lib/reveal';
   document.querySelectorAll<HTMLElement>('.plan').forEach((plan) => {
     revealIn(plan);
+    // Au rechargement ou au retour arrière, le navigateur remet le dernier jour cliqué : on revient au jour prévu.
+    const reset = () =>
+      plan.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input) => {
+        input.checked = input.defaultChecked;
+      });
+    reset();
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) reset();
+    });
     // « J-7 · … → » : le jour suivant est choisi ; on garde l'aperçu à l'écran (mobile).
     plan.querySelectorAll<HTMLLabelElement>('.plan__next').forEach((label) => {
       label.addEventListener('click', () => {

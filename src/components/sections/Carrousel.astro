@@ -29,7 +29,6 @@ const slides = section.slides ?? [];
 <section class="carrousel" data-carrousel aria-labelledby={titleId}>
   {!first && <Backdrop tone={tone} flush={flush} />}
   <div class="column carrousel__inner">
-    <DotPanel class="carrousel__panel" />
     <h2 id={titleId} class:list={['t-section carrousel__title', told]} data-reveal>
       <TellTitle text={section.title ?? ''} animate={animate} start={0} />
     </h2>
@@ -41,6 +40,7 @@ const slides = section.slides ?? [];
       )
     }
     <div class="carrousel__body">
+      <DotPanel class="carrousel__panel" />
       {section.format && <Fiche format={section.format} animate={animate} />}
       {
         slides.length > 0 && (
@@ -66,8 +66,9 @@ const slides = section.slides ?? [];
     padding-block: calc(var(--section-space) + var(--edge, 0px)) var(--section-space);
   }
 
-  .carrousel__inner :global(.carrousel__panel) {
-    inset: -1.25rem calc(-0.6 * var(--page-inset)) -2rem;
+  /* Points : derrière la fiche et la pile seulement. */
+  .carrousel__body :global(.carrousel__panel) {
+    inset: -2rem calc(-0.6 * var(--page-inset));
   }
 
   .carrousel__intro {
@@ -77,6 +78,7 @@ const slides = section.slides ?? [];
   .carrousel__body {
     display: grid;
     justify-items: center;
+    position: relative;
     gap: 3rem;
     margin-block-start: var(--space-block);
   }
@@ -111,8 +113,5 @@ const slides = section.slides ?? [];
       margin-inline-start: 7.5rem;
     }
 
-    .carrousel__inner :global(.carrousel__panel) {
-      inset: -1.25rem -5.5rem -2rem -4rem;
-    }
   }
 </style>

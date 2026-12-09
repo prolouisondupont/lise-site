@@ -238,8 +238,9 @@ const LONG = 40;
     justify-self: stretch;
   }
 
+  /* Points : derrière la fiche et le Reel seulement (ni le texte au-dessus, ni la section suivante). */
   .capsule__body :global(.capsule__panel) {
-    inset: 2.3125rem calc(-0.6 * var(--page-inset)) -1rem;
+    inset: -2rem calc(-0.6 * var(--page-inset));
   }
 
   .capsule__reel,
@@ -315,14 +316,6 @@ const LONG = 40;
     .capsule--plain .capsule__body :global(.fiche) {
       grid-column: 3;
       margin-block-start: 6.5rem;
-    }
-
-    .capsule--plain .capsule__body :global(.capsule__panel) {
-      inset: 16rem calc(-0.6 * var(--page-inset)) -2rem;
-    }
-
-    .capsule--questions .capsule__body :global(.capsule__panel) {
-      inset: 2.3125rem 0 2.5rem -0.5rem;
     }
 
     .capsule--work .capsule__body {
