@@ -71,11 +71,11 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
 
 ### Grille et rythme vertical (règle du 2026-12-09)
 - Grille de 12 colonnes ; texte et titres sur les colonnes 2 à 11 (`.column`, 1145 px en 1440). **Les paragraphes prennent toute la largeur de la colonne.**
-- Tokens (`tokens.css`) appliqués à **toutes** les sections : `--section-space` (≈ 80 px, haut et bas de chaque section),
+- Tokens (`tokens.css`) appliqués à **toutes** les sections : `--section-space` (≈ 64 px, haut et bas de chaque section ; bord granuleux 104 px),
   `--space-heading` (≈ 32 px, titre → texte), `--space-block` (≈ 64 px, texte → contenu et entre blocs).
 - Un fond à bord granuleux commence **sous** son grain : blanc après le contenu, puis grain, puis couleur, puis le titre.
 - Le pied de page prend la couleur de la dernière section (le fond va jusqu'en bas).
-- **Panneau à points** : uniquement derrière la zone « fiche format + maquettes » de sa section (ni derrière le texte qui précède, ni sur la section suivante).
+- **Panneau à points** : uniquement derrière la zone interactive de sa section (onglets ou bascule, maquettes, fiche format) (ni derrière le texte qui précède, ni sur la section suivante).
 
 ### Éléments récurrents
 Nav centrée (Accueil, Danser, Regarder, Raconter, À propos), page active en pastille de verre (blanc 40 %, rayon 20) · courbe-fil rose thé 10 px ·

@@ -87,16 +87,16 @@
   --radius-pill: 999px;
 
   /* ---- Rythme vertical (règle du 2026-12-09, appliquée à toutes les sections) ----
-   * --section-space : haut et bas de chaque section (≈ 80 px en 1440) ; un fond à bord granuleux ajoute
+   * --section-space : haut et bas de chaque section (≈ 64 px en 1440) ; un fond à bord granuleux ajoute
    *                   la hauteur du grain en haut (--edge), pour que le grain ne touche jamais un contenu.
    * --space-heading : titre de section → texte de présentation (≈ 32 px).
    * --space-block   : texte de présentation → contenu, et entre deux blocs (≈ 64 px). */
-  --section-space: clamp(3.5rem, 2.75rem + 2.5vw, 5rem);
+  --section-space: clamp(2.75rem, 2.1rem + 2.1vw, 4rem); /* ≈ 64 px en 1440 (réduit le 2026-12-09) */
   --space-heading: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
   --space-block: clamp(2.5rem, 1.6rem + 2.45vw, 4rem);
 
   /* ---- Rythme des fonds (composant Backdrop) ---- */
-  --grain-edge: 8.5rem; /* 136 px : hauteur de la texture */
+  --grain-edge: 6.5rem; /* 104 px : hauteur du bord granuleux (136 px avant le 2026-12-09) */
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
