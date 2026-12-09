@@ -20,7 +20,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 - **Titres de section** identiques partout (Danser et À propos : « Les stages pratiqués au CCNT »).
 - **Étiquette « Proposition de contenu » supprimée** (contenu, composants et schémas).
 - Danser : les 4 questions en une rangée sur toute la largeur. Paragraphes sur toute la largeur de la colonne.
-- Accueil : bouton « À propos » retiré ; photo du ballet de Lyon au survol de « Regarder » ; lien violet, violet clair au survol,
+- Accueil : bouton « À propos » retiré ; photo du ballet de Lyon au survol de « Raconter » ; lien violet, violet clair au survol,
   infobulle « Découvrir le plan de communication → » (nouveau champ « Infobulle » sur les liens).
 - Regarder : visuels « À voir, à entendre » et « Avant de venir » (Figma 202:390) ; la carte des coulisses descend pour laisser voir la page web.
 - Texte courant en Kalice quand elle est installée, sinon Newsreader. Menu un peu plus petit (18 px).
