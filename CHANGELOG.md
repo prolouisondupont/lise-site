@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-10)
+- Plan de com, 23 février (« À voir, à entendre ») : photo des danseur·euse·s sur le ponton (Figma 251:395, Blandine Soulage) en « Image dans le plan de communication » ; la carte de Regarder garde la photo de Danse noire.
 - Passe mobile (390 et 360 px, toutes les pages) : aucun débordement horizontal. Liens du pied de page et de la nav plus faciles à toucher (zones d'environ 40 px). Titres en une ligne des cartes (« CNSMD de Lyon ») réduits pour ne plus toucher le bord. Plan de com : texte de l'aperçu aligné à gauche sur téléphone (justifié dès la tablette), étiquette du visuel qui ne passe plus sous la pastille. Espace insécable avant « : » (et fine avant ; ! ?) dans les titres du navigateur et du plan ().
 - Plan de com, 12 février : « À la rencontre de Zoé Lakhnati » (photo Figma 222:747), nouvelle publication propre au plan ; Michèle Murray reste sur Regarder mais sort du calendrier.
 - Danser, La scène aux amateur.rice.s : le Reel est centré entre la fiche et le bord droit de la grille (marges égales, 151 px en 1440) au lieu d'être calé à droite.
