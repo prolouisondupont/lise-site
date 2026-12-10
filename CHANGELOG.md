@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Retouches (2026-12-10)
+- Passe mobile (390 et 360 px, toutes les pages) : aucun débordement horizontal. Liens du pied de page et de la nav plus faciles à toucher (zones d'environ 40 px). Titres en une ligne des cartes (« CNSMD de Lyon ») réduits pour ne plus toucher le bord. Plan de com : texte de l'aperçu aligné à gauche sur téléphone (justifié dès la tablette), étiquette du visuel qui ne passe plus sous la pastille. Espace insécable avant « : » (et fine avant ; ! ?) dans les titres du navigateur et du plan ().
 - Plan de com, 12 février : « À la rencontre de Zoé Lakhnati » (photo Figma 222:747), nouvelle publication propre au plan ; Michèle Murray reste sur Regarder mais sort du calendrier.
 - Danser, La scène aux amateur.rice.s : le Reel est centré entre la fiche et le bord droit de la grille (marges égales, 151 px en 1440) au lieu d'être calé à droite.
 - Raconter, Histoires de danse : la pile de cartes est centrée dans l'espace à droite de la fiche, en largeur et en hauteur (au lieu d'être calée en haut à droite). Les cartes reprennent leur taille d'origine (400 × 500 au lieu de 280 × 350) ; la pile reste dans le panneau à points, et sur mobile elle est moins décalée pour ne pas déborder de l'écran.

@@ -97,9 +97,16 @@ const { items } = Astro.props;
       padding-inline: 0.25rem;
     }
     .nav__link {
+      position: relative;
       padding-inline: 0.3rem;
       font-size: min(var(--step-nav), 3vw);
       letter-spacing: 0.03em;
+    }
+    /* Zone tactile agrandie (44 px de haut) sans changer la taille de la barre. */
+    .nav__link::after {
+      content: "";
+      position: absolute;
+      inset: -0.5rem 0;
     }
   }
 

@@ -182,6 +182,29 @@ const tel = phone ? phone.replace(/[^\d+]/g, '').replace(/^0/, '+33') : null;
     text-underline-offset: 0.3em;
   }
 
+  /* Mobile : liens plus hauts, faciles à toucher (environ 40 px). */
+  @media (max-width: 47.99rem) {
+    .page-footer__pages ul {
+      gap: 0;
+    }
+
+    .page-footer__pages a,
+    .page-footer__contact a {
+      display: inline-block;
+      padding-block: 0.75rem;
+    }
+
+    .page-footer__contact {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .page-footer__next a {
+      display: inline-block;
+      padding-block: 0.5rem;
+    }
+  }
+
   @media (min-width: 64rem) {
     .page-footer__name {
       white-space: nowrap;

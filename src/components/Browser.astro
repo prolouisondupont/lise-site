@@ -3,6 +3,7 @@
 // à sa largeur (--b = 1 px de la maquette) ; sous 480 px, le texte passe sous les photos.
 import type { SectionOf } from '../lib/sections';
 import { srcSetFor, urlFor } from '../sanity/lib/image';
+import { fr } from '../lib/typo';
 
 interface Props {
   page: NonNullable<SectionOf<'coulisses'>['regards']>[number];
@@ -19,7 +20,7 @@ const { page } = Astro.props;
     </div>
     <div class="browser__page">
       {page.kicker && <p class="browser__kicker">{page.kicker}</p>}
-      <p class="browser__title">{page.pageTitle}</p>
+      <p class="browser__title">{fr(page.pageTitle)}</p>
       <div class="browser__grid">
         <div class="browser__photo browser__photo--main">
           {
