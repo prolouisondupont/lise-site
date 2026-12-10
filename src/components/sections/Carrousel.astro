@@ -101,14 +101,14 @@ const slides = section.slides ?? [];
       align-items: start;
     }
 
-    /* Fiche calée sur le bord gauche de la grille, pile sur le bord droit, en haut toutes les deux. */
+    /* Fiche calée sur le bord gauche de la grille, pile centrée dans l'espace de droite (demande du 2026-12-10). */
     .carrousel__body :global(.fiche) {
       justify-self: start;
       inline-size: min(100%, 25.5rem); /* 408 px */
     }
 
     .carrousel__deck {
-      justify-self: end;
+      justify-self: center;
     }
 
   }

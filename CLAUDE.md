@@ -94,7 +94,8 @@ Pages, chacune composée de sections (liste dans `src/lib/routes.ts`) :
   page spectacle dans un navigateur + carrousel + fiche).
 - **Raconter** : « Je repars avec » (carte de l'œuvre « Suspended Chorus » + Reel + fiche) · Histoires de danse (fiche + pile de visuels à 70 %).
 - **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels ») · La pratiquante (frise 12 / 22 / 26 ans)
-  · Les stages pratiqués au CCNT (texte + carte CV avec bouton PDF). Peut être masquée (« Page visible » dans Sanity).
+  · dernière section à venir : CV à télécharger + lettre de motivation (en cours de réalisation ; la section des stages a été retirée
+  le 2026-12-10, le texte reste sur Danser). Peut être masquée (« Page visible » dans Sanity).
 - **Plan de communication** (hors nav) : phrase « Spectacle mis en avant : … », calendrier de février 2027 sur panneau à points, aperçu en carte blanche (intitulés surlignés comme les fiches). Bas de casse partout, pas de pastilles en capitales.
 
 Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture : » + page suivante). Les bandeaux « Respiration » = fond dégradé + citation, révélés par une arche au scroll.
