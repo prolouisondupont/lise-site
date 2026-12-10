@@ -1,6 +1,6 @@
 ---
 // Carrousel « Histoires de danse » — Figma 189:787 (v2) : texte pleine largeur, puis fiche format à gauche
-// et pile de visuels réduite (70 %) à droite, panneau à points derrière.
+// et pile de visuels en taille d’origine (400 × 500) à droite, panneau à points derrière.
 // Effet : la pile se fait glisser carte par carte (Deck).
 import type { SectionOf } from '../../lib/sections';
 import { sectionTones } from '../../lib/sections';
@@ -83,15 +83,17 @@ const slides = section.slides ?? [];
     margin-block-start: var(--space-block);
   }
 
-  .carrousel__body :global(.fiche) {
+  .carrousel__body :global(.fiche),
+  .carrousel__deck {
     justify-self: stretch;
   }
 
-  /* Pile à 70 % : cartes de 280 × 350. */
-  .carrousel__deck {
-    --deck-w: 17.5rem;
-    --step-x: 1.1375rem;
-    --step-y: 0.9625rem;
+  /* Mobile : pile moins décalée, pour garder des cartes larges dans la colonne. */
+  @media (max-width: 63.99rem) {
+    .carrousel__deck {
+      --step-x: 0.875rem;
+      --step-y: 0.75rem;
+    }
   }
 
   @media (min-width: 64rem) {
@@ -107,8 +109,8 @@ const slides = section.slides ?? [];
       inline-size: min(100%, 25.5rem); /* 408 px */
     }
 
+    /* La pile prend toute la largeur de sa colonne et s’y centre ; centrée aussi en hauteur. */
     .carrousel__deck {
-      justify-self: center;
       align-self: center; /* centrée aussi sur la hauteur de la fiche */
     }
 

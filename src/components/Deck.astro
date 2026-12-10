@@ -156,7 +156,8 @@ const { slides, label } = Astro.props;
 
   .deck__stack {
     position: relative;
-    inline-size: min(100%, var(--deck-w, 25rem));
+    /* La largeur tient compte du décalage de la pile, pour ne jamais déborder sur mobile. */
+    inline-size: min(100% - var(--n) * var(--step-x, 1.625rem), var(--deck-w, 25rem));
     aspect-ratio: 4 / 5;
     margin-inline-end: calc(var(--n) * var(--step-x, 1.625rem));
     margin-block-end: calc(var(--n) * var(--step-y, 1.375rem));
