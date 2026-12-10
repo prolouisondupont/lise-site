@@ -70,7 +70,7 @@ Chaque page s'ouvre sur un hero en dégradé flouté + grain, puis les sections 
 - Dégradés : base + 5 halos floutés (σ 55 px non étiré) qui dérivent lentement, grain ; immobiles avec `prefers-reduced-motion`.
 
 ### Grille et rythme vertical (règle du 2026-12-09)
-- Grille de 12 colonnes ; texte et titres sur les colonnes 2 à 11 (`.column`, 1145 px en 1440). **Les paragraphes prennent toute la largeur de la colonne, et les cartes (fiches, téléphones, piles, aperçus) se calent sur ses bords** : pas de décalage ni de débordement.
+- Grille de 12 colonnes ; texte et titres sur les colonnes 2 à 11 (`.column`, 1145 px en 1440). **Les paragraphes prennent toute la largeur de la colonne, et les cartes (fiches, téléphones, piles, aperçus) se calent sur ses bords** : pas de décalage ni de débordement. Exception (2026-12-10) : à droite d'une fiche, le Reel de Danser et la pile d'Histoires de danse sont centrés dans l'espace restant.
 - Tokens (`tokens.css`) appliqués à **toutes** les sections : `--section-space` (≈ 64 px, haut et bas de chaque section ; bord granuleux 104 px),
   `--space-heading` (≈ 32 px, titre → texte), `--space-block` (≈ 64 px, texte → contenu et entre blocs).
 - Un fond à bord granuleux commence **sous** son grain : blanc après le contenu, puis grain, puis couleur, puis le titre.
