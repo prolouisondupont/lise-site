@@ -101,7 +101,7 @@ const slides = section.slides ?? [];
       align-items: start;
     }
 
-    /* Fiche calée sur le bord gauche de la grille, pile centrée dans l'espace de droite (demande du 2026-12-10). */
+    /* Fiche calée sur le bord gauche de la grille, pile centrée (largeur et hauteur) dans l'espace de droite (2026-12-10). */
     .carrousel__body :global(.fiche) {
       justify-self: start;
       inline-size: min(100%, 25.5rem); /* 408 px */
@@ -109,6 +109,7 @@ const slides = section.slides ?? [];
 
     .carrousel__deck {
       justify-self: center;
+      align-self: center; /* centrée aussi sur la hauteur de la fiche */
     }
 
   }

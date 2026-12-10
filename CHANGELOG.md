@@ -7,7 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ### Retouches (2026-12-10)
 - Plan de com, 12 février : « À la rencontre de Zoé Lakhnati » (photo Figma 222:747), nouvelle publication propre au plan ; Michèle Murray reste sur Regarder mais sort du calendrier.
-- Raconter, Histoires de danse : la pile de cartes est centrée dans l'espace à droite de la fiche (au lieu d'être calée sur le bord).
+- Raconter, Histoires de danse : la pile de cartes est centrée dans l'espace à droite de la fiche, en largeur et en hauteur (au lieu d'être calée en haut à droite).
 - À propos : chapeau sans point final ; photo des 12 ans remplacée (Studio Jan, Limoges 2012, Figma 192:492) ; section « Les stages pratiqués au CCNT » supprimée (place réservée au CV et à la lettre de motivation, en cours).
 
 ### Retouches (2026-12-09, retours de Lise 16h24)
