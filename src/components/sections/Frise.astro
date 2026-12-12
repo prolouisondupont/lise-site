@@ -74,7 +74,7 @@ const steps = (section.steps ?? []).map((step, index) => {
           <li class="frise__step" data-step data-layout={step.layout}>
             {index > 0 && step.tone !== steps[index - 1]?.tone && <Backdrop tone={step.tone} />}
 
-            <div class:list={['frise__head', told]} data-reveal>
+            <div class:list={['frise__head', step.layout !== 0 && 'frise__flow', told]} data-reveal>
               <h3 class="frise__age">
                 {animate ? (
                   <>
@@ -95,7 +95,7 @@ const steps = (section.steps ?? []).map((step, index) => {
             </div>
 
             {step.blocks.length > 0 && (
-              <div class:list={['frise__text t-recit', told]} data-reveal>
+              <div class:list={['frise__text frise__flow t-recit', told]} data-reveal>
                 <TellText blocks={step.blocks} pace={0.6} />
               </div>
             )}
@@ -108,7 +108,7 @@ const steps = (section.steps ?? []).map((step, index) => {
 
             {step.frames.map(({ photo, format }, i) => (
               <div
-                class:list={['frise__photo', `frise__photo--${i + 1}`, told]}
+                class:list={['frise__photo', `frise__photo--${i + 1}`, (i > 0 || step.layout === 0) && 'frise__flow', told]}
                 style={`--ratio: ${format.width} / ${format.height}`}
                 data-reveal
                 data-photo
@@ -422,6 +422,9 @@ const steps = (section.steps ?? []).map((step, index) => {
       min-block-size: calc(var(--h) * var(--u));
     }
 
+    /* Positions de la maquette (unités de 1145). Les éléments empilés (repère, texte, photos qui les suivent)
+       restent dans le flux : quand un texte prend plus de lignes que sur la maquette (écran intermédiaire, zoom),
+       il pousse ce qui est dessous au lieu de passer dessous. Hauteur minimale = position de la maquette. */
     .frise__head,
     .frise__text,
     .frise__photo,
@@ -430,6 +433,12 @@ const steps = (section.steps ?? []).map((step, index) => {
       margin: 0;
       inset-block-start: calc(var(--y) * var(--u));
       inset-inline-start: calc(var(--x) * var(--u));
+    }
+
+    .frise__flow {
+      position: relative;
+      inset: auto;
+      margin-inline-start: calc(var(--x) * var(--u));
     }
 
     .frise__text {
@@ -450,7 +459,7 @@ const steps = (section.steps ?? []).map((step, index) => {
       inline-size: 100%;
     }
 
-    /* Texte à gauche, repère à droite, photo au centre. */
+    /* 12 ans : texte à gauche, repère à droite, photo au centre (sous le texte), seconde photo dessous. */
     [data-layout='0'] {
       --h: 704;
     }
@@ -460,31 +469,32 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
     [data-layout='0'] .frise__text {
       --x: 0;
-      --y: 0;
       --w: 568;
+      min-block-size: calc((203 - 32) * var(--u)); /* photo à y 203 */
     }
     [data-layout='0'] .frise__photo--1 {
       --x: 393;
-      --y: 203;
       --pw: 337;
+      margin-block-start: calc(32 * var(--u));
     }
     [data-layout='0'] .frise__photo--2 {
       --x: 0;
-      --y: 360;
+      margin-block-start: calc(32 * var(--u));
     }
 
-    /* Repère et texte à gauche, photo à droite. */
+    /* 22 ans : repère puis texte à gauche, photo à droite, seconde photo sous le texte. */
     [data-layout='1'] {
       --h: 558;
     }
     [data-layout='1'] .frise__head {
       --x: 7;
-      --y: 0;
+      min-block-size: calc((134 - 16) * var(--u)); /* texte à y 134 */
     }
     [data-layout='1'] .frise__text {
       --x: 2;
-      --y: 134;
       --w: 566;
+      margin-block-start: calc(16 * var(--u));
+      min-block-size: calc((300 - 32 - 134) * var(--u)); /* seconde photo à y 300 */
     }
     [data-layout='1'] .frise__photo--1 {
       --x: 681;
@@ -493,21 +503,23 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
     [data-layout='1'] .frise__photo--2 {
       --x: 60;
-      --y: 300;
+      margin-block-start: calc(32 * var(--u));
     }
 
-    /* Photo à gauche, repère et texte à droite, seconde photo dessous. */
+    /* 26 ans : photo à gauche, repère puis texte à droite, seconde photo sous le texte. */
     [data-layout='2'] {
       --h: 753;
     }
     [data-layout='2'] .frise__head {
       --x: 543;
-      --y: 143;
+      min-block-size: calc((295 - 16) * var(--u)); /* texte à y 295 */
+      padding-block-start: calc(143 * var(--u));
     }
     [data-layout='2'] .frise__text {
       --x: 501;
-      --y: 295;
       --w: 643;
+      margin-block-start: calc(16 * var(--u));
+      min-block-size: calc((444 - 32 - 295) * var(--u)); /* seconde photo à y 444 */
     }
     [data-layout='2'] .frise__photo--1 {
       --x: 43;
@@ -516,7 +528,7 @@ const steps = (section.steps ?? []).map((step, index) => {
     }
     [data-layout='2'] .frise__photo--2 {
       --x: 543;
-      --y: 444;
+      margin-block-start: calc(32 * var(--u));
     }
   }
 </style>

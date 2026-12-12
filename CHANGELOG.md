@@ -5,6 +5,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Correctif (2026-12-12)
+- À propos, frise : sur les écrans intermédiaires (≈ 1024 à 1400 px, ou navigateur zoomé), la seconde photo des 26 ans passait sur la fin du texte, la photo des 12 ans sur son texte et le texte des 22 ans collait au repère. Repère, texte et photos qui les suivent sont désormais dans le flux : un texte plus long pousse ce qui est dessous. Rendu identique à la maquette en 1440 px et au-delà.
+
 ### Retouches (2026-12-10)
 - Plan de com, 23 février (« À voir, à entendre ») : photo des danseur·euse·s sur le ponton (Figma 251:395, Blandine Soulage) en « Image dans le plan de communication » ; la carte de Regarder garde la photo de Danse noire.
 - Passe mobile (390 et 360 px, toutes les pages) : aucun débordement horizontal. Liens du pied de page et de la nav plus faciles à toucher (zones d'environ 40 px). Titres en une ligne des cartes (« CNSMD de Lyon ») réduits pour ne plus toucher le bord. Plan de com : texte de l'aperçu aligné à gauche sur téléphone (justifié dès la tablette), étiquette du visuel qui ne passe plus sous la pastille. Espace insécable avant « : » (et fine avant ; ! ?) dans les titres du navigateur et du plan ().
