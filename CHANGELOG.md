@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 ## [Non publié]
 
 ### Correctif (2026-12-12)
+- Reels (Danser, Raconter) : vidéos plus longues avec le son (Raconter : les deux premières questions et leurs réponses, 25,6 s ; Danser : 17,6 s), toujours lancées sans le son à l'arrivée à l'écran (règle des navigateurs). Bouton « Activer le son » en haut à droite du téléphone : reprend la vidéo au début avec le son, coupe le son des autres Reels ; une fois actif, il devient une simple icône « Couper le son ». Avec prefers-reduced-motion, la vidéo ne démarre qu'au clic.
 - À propos, frise : sur les écrans intermédiaires (≈ 1024 à 1400 px, ou navigateur zoomé), la seconde photo des 26 ans passait sur la fin du texte, la photo des 12 ans sur son texte et le texte des 22 ans collait au repère. Repère, texte et photos qui les suivent sont désormais dans le flux : un texte plus long pousse ce qui est dessous. Rendu identique à la maquette en 1440 px et au-delà.
 
 ### Retouches (2026-12-10)

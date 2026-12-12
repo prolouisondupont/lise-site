@@ -132,7 +132,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   Démo à valider par Lise : J-21 « Le plié », J-7 Coulisses (carrousel, la maquette le colore en Reel), J-3 « 1 élément à observer »
   (Reel), J-1 « À la rencontre de Michèle Murray » (story) ; seuls les textes de J-14 viennent de la maquette, les autres reprennent
   les fiches format.
-- [x] **Correctif (2026-12-12)** : frise d'À propos sans chevauchement texte / photos sur les écrans intermédiaires.
+- [x] **Correctif (2026-12-12)** : Reels avec le son (bouton « Activer le son », boucles plus longues) ; frise d'À propos sans chevauchement texte / photos sur les écrans intermédiaires.
 - [x] **Retouches (2026-12-10)** : 12 février = À la rencontre de Zoé Lakhnati (`post-plan-rencontre-zoe`) ; Reel de Danser centré entre la fiche et le bord ; passe mobile (zones tactiles, titres, plan) ; pile d'Histoires de danse en taille d'origine (400 × 500),
   centrée ; À propos : chapeau sans point, photo des 12 ans, section des stages retirée.
 - [ ] **À propos, dernière section** : CV à télécharger + lettre de motivation (fichiers en cours chez Lise).

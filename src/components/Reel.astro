@@ -1,9 +1,10 @@
 ---
 // Reel Instagram du CCNT (simulé) — Figma 125:1029 / 112:3070 : 320 × 659, coins 42, photo voilée de lilas,
 // phrase en sous-titre rouge, bouton lecture, compte et légende en bas.
-// Vidéo (champ « Vidéo » de la publication) : muette, en boucle, lancée quand le téléphone est à l'écran ;
-// la photo sert d'image d'attente et reste seule sans JavaScript ou avec prefers-reduced-motion.
-// Le bouton lecture est un décor (non cliquable).
+// Vidéo (champ « Vidéo » de la publication) : en boucle, lancée sans le son quand le téléphone est à l'écran
+// (les navigateurs interdisent le son sans geste de l'utilisateur). Le bouton « Activer le son » la reprend
+// au début avec le son (un seul Reel sonore à la fois) ; avec prefers-reduced-motion, rien ne bouge avant ce clic.
+// Sans JavaScript : la photo seule, pas de bouton. Le bouton lecture au centre est un décor (non cliquable).
 import type { PostData } from '../lib/sections';
 import { urlFor } from '../sanity/lib/image';
 import { captionParts } from '../lib/caption';
@@ -53,6 +54,18 @@ const RATIO = 320 / 659;
       )
     }
     <p class="reel__brand" aria-hidden="true">Reels</p>
+    {
+      post.video && (
+        <button type="button" class="reel__sound" aria-pressed="false" data-reel-sound hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path class="reel__speaker" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z" />
+            <path class="reel__muted" d="m15.5 9.5 5 5m0-5-5 5" />
+            <path class="reel__waves" d="M15 9a4.2 4.2 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6" />
+          </svg>
+          <span class="reel__sound-label" data-reel-sound-label>Activer le son</span>
+        </button>
+      )
+    }
     {post.label && <p class="reel__subtitle">{post.label}</p>}
     <span class="reel__play" aria-hidden="true">
       <svg viewBox="0 0 30 30"><path d="M10 7.5v15l12.5-7.5z" /></svg>
@@ -73,22 +86,67 @@ const RATIO = 320 / 659;
 </figure>
 
 <script>
-  // Lecture seulement quand le Reel est visible, et jamais si l'utilisateur limite les animations.
-  const videos = document.querySelectorAll<HTMLVideoElement>('[data-reel-video]');
+  // Lecture sans le son quand le Reel est visible (jamais si l'utilisateur limite les animations) ;
+  // le bouton son reprend la vidéo au début avec le son, et coupe le son des autres Reels.
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (videos.length && !still.matches && 'IntersectionObserver' in window) {
+  const reels = [...document.querySelectorAll<HTMLElement>('.reel__screen')].flatMap((screen) => {
+    const video = screen.querySelector<HTMLVideoElement>('[data-reel-video]');
+    const button = screen.querySelector<HTMLButtonElement>('[data-reel-sound]');
+    const label = screen.querySelector<HTMLElement>('[data-reel-sound-label]');
+    return video && button && label ? [{ video, button, label, chosen: false }] : [];
+  });
+
+  type ReelItem = (typeof reels)[number];
+
+  const setSound = (reel: ReelItem, on: boolean) => {
+    reel.video.muted = !on;
+    reel.button.setAttribute('aria-pressed', String(on));
+    reel.label.textContent = on ? 'Couper le son' : 'Activer le son';
+  };
+
+  const play = (reel: ReelItem) => {
+    const { video } = reel;
+    video.preload = 'auto';
+    video
+      .play()
+      .then(() => video.classList.add('is-playing'))
+      .catch(() => {
+        // Son refusé par le navigateur : on continue sans le son.
+        if (video.muted) return;
+        setSound(reel, false);
+        if (!still.matches) play(reel);
+      });
+  };
+
+  reels.forEach((reel) => {
+    reel.button.hidden = false;
+    reel.button.addEventListener('click', () => {
+      if (reel.video.muted) {
+        reels.filter((other) => other !== reel).forEach((other) => setSound(other, false));
+        // Premier clic : depuis le début, pour entendre les questions.
+        if (!reel.chosen) reel.video.currentTime = 0;
+        reel.chosen = true;
+        setSound(reel, true);
+        play(reel);
+      } else {
+        setSound(reel, false);
+        if (still.matches) reel.video.pause();
+      }
+    });
+  });
+
+  if (reels.length && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ target, isIntersecting }) => {
-          const video = target as HTMLVideoElement;
-          if (isIntersecting) {
-            video.preload = 'auto';
-            video.play().then(() => video.classList.add('is-playing')).catch(() => {});
-          } else video.pause();
+          const reel = reels.find((item) => item.video === target);
+          if (!reel) return;
+          if (!isIntersecting) reel.video.pause();
+          else if (!still.matches || !reel.video.muted) play(reel);
         }),
       { threshold: 0.25 },
     );
-    videos.forEach((video) => observer.observe(video));
+    reels.forEach(({ video }) => observer.observe(video));
   }
 </script>
 
@@ -180,6 +238,71 @@ const RATIO = 320 / 659;
   .reel__play svg {
     inline-size: 30px;
     fill: #fff;
+  }
+
+  /* Bouton son : pastille de verre en haut à droite, libellé visible tant que le son est coupé. */
+  .reel__sound {
+    position: absolute;
+    inset: 14px 14px auto auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 36px;
+    padding: 0 12px 0 9px;
+    border: 0;
+    border-radius: 18px;
+    background-color: rgb(255 255 255 / 0.28);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font: 600 13px/1 var(--font-ui);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .reel__sound[hidden] {
+    display: none;
+  }
+
+  .reel__sound:hover {
+    background-color: rgb(255 255 255 / 0.42);
+  }
+
+  .reel__sound:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .reel__sound svg {
+    inline-size: 20px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .reel__speaker {
+    fill: #fff;
+  }
+
+  .reel__sound[aria-pressed='true'] .reel__muted,
+  .reel__sound[aria-pressed='false'] .reel__waves {
+    display: none;
+  }
+
+  /* Son actif : icône seule (le libellé reste lu par les lecteurs d'écran). */
+  .reel__sound[aria-pressed='true'] {
+    padding-inline: 8px;
+  }
+
+  .reel__sound[aria-pressed='true'] .reel__sound-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .reel__side {

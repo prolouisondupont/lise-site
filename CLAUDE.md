@@ -126,7 +126,7 @@ Un seul effet fort par section. Prévus :
 - Respirations : arche qui s'ouvre au scroll.
 - Angles éditoriaux : onglets avec rebond (bouncy tabs).
 - Carrousels : pile de cartes / glisser comme sur mobile.
-- Reels : vidéo courte muette en boucle dans le téléphone (champ « Vidéo »), lancée quand il est visible ; photo fixe avec prefers-reduced-motion.
+- Reels : vidéo en boucle dans le téléphone (champ « Vidéo »), lancée sans le son quand il est visible ; bouton « Activer le son » (reprend au début, un seul Reel sonore à la fois). Avec prefers-reduced-motion : photo fixe jusqu'au clic sur le bouton. Boucles avec le son depuis le 2026-12-12 (Raconter 0 à 25,6 s : les deux premières questions ; Danser 8 à 25,6 s).
 - Souvenir de stage : effet sticker au clic.
 - Plan de com : calendrier → aperçu à côté (boutons radio, clavier, sans JS).
 - Fiches format : la carte se soulève au survol et se détache au clic.
