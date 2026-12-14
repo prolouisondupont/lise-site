@@ -141,6 +141,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] **Correctif (2026-12-12)** : Reels avec le son (bouton « Activer le son », boucles plus longues) ; frise d'À propos sans chevauchement texte / photos sur les écrans intermédiaires.
 - [x] **Retouches (2026-12-10)** : 12 février = À la rencontre de Zoé Lakhnati (`post-plan-rencontre-zoe`) ; Reel de Danser centré entre la fiche et le bord ; passe mobile (zones tactiles, titres, plan) ; pile d'Histoires de danse en taille d'origine (400 × 500),
   centrée ; À propos : chapeau sans point, photo des 12 ans, section des stages retirée.
+- [x] **SEO et partage (2026-12-14)** : favicons, manifeste, aperçu des liens (og-ccnt.jpg, Open Graph, Twitter / X), une description
+  par page, « Partage du lien » sur les offres ; noindex conservé, pas de sitemap (CLAUDE.md §11).
 - [x] **À propos, « Ma candidature » (2026-12-14)** : CV et lettre de motivation (aperçu, « Voir » en grand, « Télécharger (PDF) ») ;
   chapeau « Mon lien avec la danse » ; Reels à coins de 8 px, Danser sans son (case « Proposer le son »).
 - [x] **Commentaires de Lise sur le plan (2026-12-09)** : 5 plié · 12 À la rencontre de (Michèle Murray) · 19 Coulisses ·

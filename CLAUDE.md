@@ -113,7 +113,7 @@ Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture
 - `post` : une publication simulée — type (post | carrousel | reel | story | web), visuels / vidéo (+ « Proposer le son »), légende, hashtags, position relative au Jour J (ex. -21), format lié. **Une seule source** pour les maquettes de téléphone, le calendrier et la modale.
 - `piece` (« Spectacle mis en avant ») : titre, titre court (légende), mot du calendrier (case du Jour J), lieu, mention (« date fictive »),
   date et heure. **Les dates des publications en découlent** (Jour J + décalage du post).
-- `version` (« Offre », créé le 2026-12-14) : une offre d'emploi = un sous-domaine. Champs : nom interne, sous-domaine (slug), offre ciblée (notes), `isDefault`. Prévu : sections masquées par page, textes surchargés (démarche, accroches).
+- `version` (« Offre », créé le 2026-12-14) : une offre d'emploi = un sous-domaine. Champs : nom interne, sous-domaine (slug), offre ciblée (notes), `isDefault`, `seo` (« Partage du lien », voir §11). Prévu : sections masquées par page, textes surchargés (démarche, accroches).
 
 Routage des offres : `{offre}.liseoudda.com` (voir §10). Aucune page n'est indexée.
 
@@ -200,9 +200,28 @@ document « Offre », type `version`) est `{offre}`. L'adresse visible ne change
 
 **Ajouter une offre :**
 1. Studio → « Offres (sous-domaines) » → créer une offre : nom interne, sous-domaine (minuscules, chiffres, tirets ; pas un
-   nom de page ni `admin`, `api`, `www`…), offre ciblée. Une seule offre cochée « Offre par défaut ».
+   nom de page ni `admin`, `api`, `www`…), offre ciblée. Une seule offre cochée « Offre par défaut ». Facultatif : « Partage du lien »
+   (titre de l'accueil, description, image 1200 × 630 propres à l'offre, §11).
 2. Publier : le webhook relance le build Vercel, qui construit les pages de l'offre et ajoute sa règle de routage
    (si le webhook Sanity filtre par type de document, y inclure `version`).
 3. Ouvrir `https://{offre}.liseoudda.com` : le domaine joker `*.liseoudda.com` couvre déjà le sous-domaine, rien à faire
    dans Vercel. C'est ce lien qu'on envoie au recruteur.
 4. Dépublier ou supprimer l'offre la fait passer en 404 au build suivant.
+
+## 11. SEO et partage (depuis le 2026-12-14)
+
+Le site est une candidature : **jamais indexé**, mais un lien partagé (e-mail, LinkedIn, Slack, iMessage…) doit bien s'afficher.
+- **Pas d'indexation** : `noindex, nofollow` en balise meta et en en-tête `X-Robots-Tag` (§10). `robots.txt` garde `Allow: /` :
+  jamais `Disallow: /`, certains robots d'aperçu (LinkedIn) le respectent et n'afficheraient plus l'image.
+- **Pas de sitemap** (il inviterait à l'indexation) : ne pas installer `@astrojs/sitemap`.
+- **En-tête commun** (`BaseLayout`) : favicons (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`), `site.webmanifest`
+  (`icon-192.png`, `icon-512.png`), `theme-color` encre ; Open Graph complet (`og:site_name` « Lise Oudda », `og:url` = canonical,
+  `og:image` absolue + largeur, hauteur, type, texte alternatif) et Twitter / X (`summary_large_image`, mêmes valeurs).
+- **Ordre de priorité** (`src/lib/seo.ts`, `buildMeta`) : champ « Référencement » de la page dans Sanity, puis « Partage du lien »
+  de l'offre, puis les valeurs par défaut : titre et description de l'accueil dans Réglages → SEO par défaut, une description par
+  page dans `PAGE_DESCRIPTIONS` (150 caractères au plus), image `public/og-ccnt.jpg` (1200 × 630). Le titre de l'offre ne sert qu'à
+  l'accueil (les autres pages gardent « Page · nom du site »).
+- **Adresses absolues** : l'image par défaut est servie sur le sous-domaine de l'offre (`https://ccnt.liseoudda.com/og-ccnt.jpg`) ;
+  une image Sanity est recadrée en 1200 × 630, JPEG (`?w=1200&h=630&fit=crop&fm=jpg`).
+- Tester un aperçu : https://www.opengraph.xyz et le Post Inspector de LinkedIn (https://www.linkedin.com/post-inspector/), qui vide
+  aussi le cache de LinkedIn après un changement d'image.

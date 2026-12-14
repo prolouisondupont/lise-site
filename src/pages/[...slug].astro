@@ -11,6 +11,7 @@ import PageView from '../components/PageView.astro';
 import { splitOffres } from '../lib/offres';
 import { loadPageView } from '../lib/page-view';
 import { PAGES, type PageSlug } from '../lib/routes';
+import type { SeoValues } from '../lib/seo';
 import { loadQuery } from '../sanity/lib/load-query';
 import { OFFRES_QUERY } from '../sanity/lib/queries';
 
@@ -26,19 +27,20 @@ export const getStaticPaths = (async () => {
   const pages = PAGES.filter((page) => !hidden.has(page.slug));
   const { defaultSlug, others } = splitOffres(offres);
 
-  return [defaultSlug, ...others].flatMap((offre) =>
-    pages.map((page) => {
+  return [defaultSlug, ...others].flatMap((offre) => {
+    const offreSeo = offres.find((item) => item.slug === offre)?.seo ?? null;
+    return pages.map((page) => {
       const parts = [offre === defaultSlug ? '' : offre, page.slug === 'accueil' ? '' : page.slug].filter(Boolean);
       return {
         params: { slug: parts.length ? parts.join('/') : undefined },
-        props: { slug: page.slug, offre },
+        props: { slug: page.slug, offre, offreSeo },
       };
-    }),
-  );
+    });
+  });
 }) satisfies GetStaticPaths;
 
-const { slug, offre } = Astro.props as { slug: PageSlug; offre: string };
+const { slug, offre, offreSeo } = Astro.props as { slug: PageSlug; offre: string; offreSeo: SeoValues | null };
 const { data } = await loadPageView(slug);
 ---
 
-<PageView data={data} slug={slug} offre={offre} />
+<PageView data={data} slug={slug} offre={offre} offreSeo={offreSeo} />

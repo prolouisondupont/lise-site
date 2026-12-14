@@ -5,6 +5,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### SEO et partage (2026-12-14)
+- Favicons et icônes du site (favicon, icône Apple, manifeste, couleur encre de la barre du navigateur sur mobile), à la place de
+  l'icône par défaut d'Astro.
+- Aperçu des liens partagés : image `og-ccnt.jpg` (1200 × 630), nom du site « Lise Oudda », adresse de la page, balises Twitter / X ;
+  une description par page (Accueil, Danser, Regarder, Raconter, Plan de communication, À propos).
+- Sanity : « Partage du lien » sur les offres (titre de l'accueil, description, image) ; priorité : la page, puis l'offre, puis les
+  valeurs par défaut. Toujours aucune indexation, aucun sitemap.
+- CV et lettre de motivation : titre des PDF « Lise Oudda · CV » et « Lise Oudda · Lettre de motivation » (au lieu du nom du calque
+  Figma), autrice Lise Oudda.
+
 ### Retouches (2026-12-14, suite)
 - **À propos, « Ma candidature »** : CV et lettre de motivation (maquettes Figma 278:533 et 274:365) en cartes blanches sur le panneau
   à points : aperçu de la page, taille du PDF, « Voir » (le document en grand dans une fenêtre, fermeture par la croix, Échap ou clic

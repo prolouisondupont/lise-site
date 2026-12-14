@@ -18,6 +18,7 @@ import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
 import { sectionTones } from '../lib/sections';
 import { offreOrigin } from '../lib/offres';
+import type { SeoValues } from '../lib/seo';
 import { PAGES, pagePath, type PageSlug } from '../lib/routes';
 
 interface Props {
@@ -25,12 +26,16 @@ interface Props {
   slug: PageSlug;
   preview?: boolean;
   draftMode?: boolean;
-  /** Offre (sous-domaine) de la page publique : sert à l'adresse canonique. */
+  /** Offre (sous-domaine) de la page publique : sert à l'adresse canonique et à l'image de partage. */
   offre?: string;
+  /** Partage du lien propre à l'offre (Sanity), si renseigné. */
+  offreSeo?: SeoValues | null;
 }
 
-const { data, slug, preview = false, draftMode = false, offre } = Astro.props;
-const meta = buildMeta(data, slug);
+const { data, slug, preview = false, draftMode = false, offre, offreSeo } = Astro.props;
+// Origine des adresses absolues : sous-domaine de l'offre ; en prévisualisation, l'offre par défaut (option site).
+const origin = offre ? offreOrigin(offre) : (Astro.site?.origin ?? '');
+const meta = buildMeta(data, slug, { origin, offre: offreSeo });
 const isHome = slug === 'accueil';
 const links = buildNav(data, slug, preview);
 // Accueil : pas de nav, les verbes du hero mènent aux pages.

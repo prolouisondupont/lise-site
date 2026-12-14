@@ -4,12 +4,14 @@ import { VisualEditing } from '@sanity/astro/visual-editing';
 import Nav, { type NavItem } from '../components/Nav.astro';
 import DisableDraftMode from '../components/DisableDraftMode.astro';
 import FilmGrain from '../components/FilmGrain.astro';
+import { SITE_NAME, THEME_COLOR, type ShareImage } from '../lib/seo';
 
 interface Props {
   /** Valeurs déjà nettoyées du stega (jamais de stega dans <head>). */
   title: string;
   description?: string | undefined;
-  image?: string | undefined;
+  /** Image de partage, adresse absolue (lib/seo.ts : page, offre, puis og-ccnt.jpg). */
+  image?: ShareImage | undefined;
   /** Adresse canonique absolue (sous-domaine de l'offre) ; absente en prévisualisation et sur la 404. */
   canonical?: string | undefined;
   draftMode?: boolean;
@@ -33,16 +35,36 @@ const { title, description, image, canonical, draftMode = false, filmGrain = fal
     <meta name="robots" content="noindex, nofollow" />
     {canonical && <link rel="canonical" href={canonical} />}
 
+    <!-- Partage du lien (CLAUDE.md §11) : Open Graph, puis Twitter / X avec les mêmes valeurs. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     {canonical && <meta property="og:url" content={canonical} />}
     {description && <meta property="og:description" content={description} />}
-    {image && <meta property="og:image" content={`${image}?w=1200&h=630&fit=crop`} />}
+    {
+      image && (
+        <>
+          <meta property="og:image" content={image.url} />
+          <meta property="og:image:width" content={String(image.width)} />
+          <meta property="og:image:height" content={String(image.height)} />
+          <meta property="og:image:type" content={image.type} />
+          <meta property="og:image:alt" content={image.alt} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    {image && <meta name="twitter:image" content={image.url} />}
+    {image && <meta name="twitter:image:alt" content={image.alt} />}
 
     <link rel="preload" href="/fonts/apfel-grotezk/ApfelGrotezk-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={THEME_COLOR} />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

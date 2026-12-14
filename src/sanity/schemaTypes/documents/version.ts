@@ -49,6 +49,13 @@ export const version = defineType({
       type: 'boolean',
       initialValue: false,
     }),
+    defineField({
+      name: 'seo',
+      title: 'Partage du lien',
+      description:
+        'Facultatif. Titre (page d’accueil), description et image (1200 × 630) affichés quand le lien de cette offre est partagé. La valeur saisie sur une page reste prioritaire ; sans rien, les valeurs par défaut du site et og-ccnt.jpg.',
+      type: 'seo',
+    }),
   ],
   preview: {
     select: { title: 'title', slug: 'slug.current', isDefault: 'isDefault' },

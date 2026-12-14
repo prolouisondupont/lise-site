@@ -8,7 +8,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
     contact{ email, phone },
     "cv": cv.asset->url,
     nav[]{ _key, label, "slug": page->slug.current },
-    seo{ title, description, "image": image.asset->url }
+    seo{ title, description, "image": image.asset->url, "imageAlt": image.alt }
   },
   "page": *[_type == "page" && slug.current == $slug][0]{
     _id,
@@ -242,9 +242,9 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
         }
       }
     },
-    seo{ title, description, "image": image.asset->url }
+    seo{ title, description, "image": image.asset->url, "imageAlt": image.alt }
   }
 }`);
 
 /** Offres publiées (une par sous-domaine), la première étant celle par défaut. */
-export const OFFRES_QUERY = defineQuery(`*[_type == "version" && defined(slug.current)] | order(isDefault desc, _createdAt asc){ "slug": slug.current, isDefault }`);
+export const OFFRES_QUERY = defineQuery(`*[_type == "version" && defined(slug.current)] | order(isDefault desc, _createdAt asc){ "slug": slug.current, isDefault, seo{ title, description, "image": image.asset->url, "imageAlt": image.alt } }`);
