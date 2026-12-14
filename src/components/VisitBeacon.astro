@@ -1,0 +1,26 @@
+---
+// Signale la consultation d'une page publique à /api/visit (suivi par offre, CLAUDE.md §7 et §10).
+// Sans cookie ni identifiant : l'offre est lue côté serveur dans le nom de domaine.
+// Absent du HTML tant que VISITS_TRACKING_ENABLED n'est pas à true au moment du build.
+import { VISITS_TRACKING_ENABLED } from 'astro:env/server';
+import type { PageSlug } from '../lib/routes';
+
+interface Props {
+  page: PageSlug;
+}
+
+const { page } = Astro.props;
+---
+
+{
+  VISITS_TRACKING_ENABLED && (
+    <script is:inline define:vars={{ page }}>
+      fetch('/api/visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ page, referrer: document.referrer }),
+        keepalive: true,
+      }).catch(() => {});
+    </script>
+  )
+}

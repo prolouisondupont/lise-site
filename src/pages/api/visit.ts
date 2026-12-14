@@ -1,20 +1,18 @@
 import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VISITS_TRACKING_ENABLED } from 'astro:env/server';
+import { offreFromHost } from '../../lib/offres';
 import { isPageSlug } from '../../lib/routes';
 
-// Enregistre une consultation dans Supabase (table `visits`, cf. supabase/migrations).
-// PAS ENCORE ACTIVÉ : aucun script client n'appelle cet endpoint, et il ne fait rien
-// tant que VISITS_TRACKING_ENABLED n'est pas à true.
+// Enregistre une consultation dans Supabase (table `visits`, cf. supabase/migrations et CLAUDE.md §7).
+// Appelé par VisitBeacon sur les pages publiques ; ne fait rien tant que VISITS_TRACKING_ENABLED n'est pas à true.
+//   fetch('/api/visit', { method: 'POST', body: JSON.stringify({ page: 'danser', referrer: document.referrer }) })
 //
-// Appel prévu côté client :
-//   fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-//     body: JSON.stringify({ version: 'default', page: 'accueil', referrer: document.referrer }),
-//     keepalive: true })
+// L'offre (version_slug) est lue dans le nom de domaine, jamais dans la requête :
+// ccnt.liseoudda.com → « ccnt ». Hors du domaine des offres (vercel.app, localhost) : rien n'est enregistré.
+// Les sous-domaines sans offre publiée n'arrivent pas jusqu'ici (404, intégration offres-routing).
 
 export const prerender = false;
-
-const VERSION_SLUG = /^[a-z0-9-]{1,64}$/;
 
 function noContent() {
   return new Response(null, { status: 204 });
@@ -54,10 +52,13 @@ export const POST: APIRoute = async ({ request, url }) => {
     return new Response(null, { status: 400 });
   }
 
-  const { version, page, referrer } = (body ?? {}) as Record<string, unknown>;
-  const versionSlug = version === undefined ? 'default' : version;
+  const versionSlug = offreFromHost(url.hostname);
+  if (!versionSlug) {
+    return noContent();
+  }
 
-  if (typeof versionSlug !== 'string' || !VERSION_SLUG.test(versionSlug) || !isPageSlug(page)) {
+  const { page, referrer } = (body ?? {}) as Record<string, unknown>;
+  if (!isPageSlug(page)) {
     return new Response(null, { status: 400 });
   }
 

@@ -12,6 +12,7 @@ import FilmGrain from './FilmGrain.astro';
 import GradientBackground, { type GradientVariant } from './GradientBackground.astro';
 import PageFooter from './PageFooter.astro';
 import SectionView from './SectionView.astro';
+import VisitBeacon from './VisitBeacon.astro';
 import HeroInner from './sections/HeroInner.astro';
 import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
@@ -110,6 +111,7 @@ const canonical = !preview && offre ? `${offreOrigin(offre)}${pagePath(slug)}` :
       </>
     )
   }
+  {!preview && <VisitBeacon page={slug} />}
 </BaseLayout>
 
 <style>
