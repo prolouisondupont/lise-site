@@ -112,9 +112,9 @@ Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture
 - `post` : une publication simulée — type (post | carrousel | reel | story | web), visuels / vidéo, légende, hashtags, position relative au Jour J (ex. -21), format lié. **Une seule source** pour les maquettes de téléphone, le calendrier et la modale.
 - `piece` (« Spectacle mis en avant ») : titre, titre court (légende), mot du calendrier (case du Jour J), lieu, mention (« date fictive »),
   date et heure. **Les dates des publications en découlent** (Jour J + décalage du post).
-- `version` : version du site adaptée à une offre — slug, titre interne, offre ciblée (notes), `isDefault`, `noindex`, sections masquées par page, textes surchargés (démarche, accroches).
+- `version` (« Offre », créé le 2026-12-14) : une offre d'emploi = un sous-domaine. Champs : nom interne, sous-domaine (slug), offre ciblée (notes), `isDefault`. Prévu : sections masquées par page, textes surchargés (démarche, accroches).
 
-Routage des versions : `/` = version par défaut ; `/[version]/`, `/[version]/danser`, etc. pour les autres (non indexées).
+Routage des offres : `{offre}.liseoudda.com` (voir §10). Aucune page n'est indexée.
 
 Le Studio doit rester simple pour Lise : libellés et descriptions en français, aperçus clairs, ordre des sections en drag & drop, action « Dupliquer » pour créer une version.
 
@@ -139,12 +139,13 @@ Toujours : `prefers-reduced-motion` respecté, contenu lisible sans JS, navigati
 Objectif : savoir si une version envoyée à un recruteur a été consultée.
 - Table `visits` : `id`, `created_at`, `version_slug`, `page`, `referrer`, `user_agent_hash`. RLS activé, aucune lecture publique.
 - Insertion uniquement côté serveur (endpoint Astro, clé service role jamais exposée au client).
+- `version_slug` = slug de l'offre, lu dans le sous-domaine par `/api/visit` (`ccnt.liseoudda.com` → `ccnt`), jamais dans la requête ; rien n'est enregistré hors du domaine des offres. Les pages publiques appellent l'endpoint (`VisitBeacon`) si `VISITS_TRACKING_ENABLED` est à true au build.
 - Pas de cookie ni de donnée personnelle (pas d'IP stockée) ; mentionner le suivi dans les mentions légales.
 
 ## 8. Variables d'environnement
 
 ```
-PUBLIC_SITE_URL=                # canonical / Open Graph
+PUBLIC_SITE_URL=https://ccnt.liseoudda.com  # option site d'Astro (offre par défaut) ; canonical par offre (§10)
 PUBLIC_SANITY_PROJECT_ID=l6lwv33x
 PUBLIC_SANITY_DATASET=production
 SANITY_API_READ_TOKEN=          # lecture des brouillons (preview)
@@ -168,3 +169,39 @@ On avance **section par section, page par page**. Pour chaque section :
 6. Commit clair, puis passer à la suivante.
 
 Ne pas anticiper les sections suivantes. Demander avant toute décision structurante non couverte ici.
+
+## 10. Domaines et offres (depuis le 2026-12-14)
+
+Un sous-domaine = une offre d'emploi : `{offre}.liseoudda.com` montre le site pour l'offre dont le sous-domaine (slug du
+document « Offre », type `version`) est `{offre}`. L'adresse visible ne change jamais. Seule `ccnt` existe aujourd'hui.
+
+- **Domaines** (Vercel, projet `lise-site`, déjà configurés : **ne pas y toucher**) : `ccnt.liseoudda.com` et `*.liseoudda.com`
+  en production ; `liseoudda.com` et `www.liseoudda.com` redirigent (307) vers `ccnt.liseoudda.com`.
+  `lise-site-phi.vercel.app` sert l'offre par défaut (aperçus).
+- **Aiguillage** : intégration `src/integrations/offres-routing.ts`. Les pages publiques sont des fichiers statiques : les
+  réécritures de `vercel.json` passent après la recherche de fichier et le middleware Astro ne tourne pas pour les pages
+  pré-rendues. L'intégration ajoute donc, en fin de build, des règles en tête de `.vercel/output/config.json` (Build Output API) :
+  1. en-tête `X-Robots-Tag: noindex, nofollow` sur toutes les adresses ;
+  2. sous-domaine de `liseoudda.com` sans offre publiée → 404 (toutes les adresses) ;
+  3. sur un sous-domaine, les dossiers `/{offre}/` des autres offres → 404 ;
+  4. offre `o` autre que celle par défaut : `o.liseoudda.com/danser` sert le fichier `/o/danser/`.
+  L'offre par défaut (`isDefault`, sinon la plus ancienne) est construite à la racine, les autres sous `/{offre}/`
+  (`src/pages/[...slug].astro`). Sans offre publiée, le build échoue et le déploiement en place reste en ligne.
+- **noindex** : en-tête `X-Robots-Tag` et `<meta name="robots" content="noindex, nofollow">` sur toutes les pages.
+  `robots.txt` autorise l'exploration (pour que la consigne soit lue) et ne liste aucune adresse ; pas de sitemap.
+  Aucune page ne mentionne une autre offre.
+- **Adresses** : canonical et `og:url` = sous-domaine de l'offre de la page (`https://ccnt.liseoudda.com/danser`), calculées
+  dans `PageView` (`offreOrigin`, `src/lib/offres.ts`) ; aucune en prévisualisation ni sur la 404.
+- **Studio et aperçu** : ouvrir le Studio sur `https://ccnt.liseoudda.com/admin`. L'Aperçu en direct s'ouvre sur le même
+  sous-domaine (Studio ouvert ailleurs : sur celui de l'offre par défaut). CORS Sanity : `https://liseoudda.com` et
+  `https://*.liseoudda.com`, avec identifiants.
+- **Suivi Supabase** : voir §7 (offre lue dans le sous-domaine).
+
+**Ajouter une offre :**
+1. Studio → « Offres (sous-domaines) » → créer une offre : nom interne, sous-domaine (minuscules, chiffres, tirets ; pas un
+   nom de page ni `admin`, `api`, `www`…), offre ciblée. Une seule offre cochée « Offre par défaut ».
+2. Publier : le webhook relance le build Vercel, qui construit les pages de l'offre et ajoute sa règle de routage
+   (si le webhook Sanity filtre par type de document, y inclure `version`).
+3. Ouvrir `https://{offre}.liseoudda.com` : le domaine joker `*.liseoudda.com` couvre déjà le sous-domaine, rien à faire
+   dans Vercel. C'est ce lien qu'on envoie au recruteur.
+4. Dépublier ou supprimer l'offre la fait passer en 404 au build suivant.

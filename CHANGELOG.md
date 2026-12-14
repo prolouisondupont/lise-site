@@ -5,6 +5,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Domaine personnalisé et offres (2026-12-14)
+- **Un sous-domaine par offre d'emploi** : `ccnt.liseoudda.com` montre la version CCNT ; nouveau type « Offre » dans le Studio
+  (« Offres (sous-domaines) ») : nom interne, sous-domaine, offre ciblée, offre par défaut. Un sous-domaine sans offre publiée
+  (ex. `test.liseoudda.com`) renvoie une page 404 sobre. Aiguillage : intégration `offres-routing` (règles ajoutées au routage
+  Vercel en fin de build ; détail et marche à suivre dans CLAUDE.md §10).
+- **Jamais indexé** : en-tête `X-Robots-Tag: noindex, nofollow` et balise meta robots sur toutes les pages ; `robots.txt` sans
+  aucune adresse.
+- **Adresses** : canonical et `og:url` sur le sous-domaine de l'offre (`https://ccnt.liseoudda.com/danser`) ;
+  `PUBLIC_SITE_URL` = `https://ccnt.liseoudda.com`.
+- **Studio** : l'Aperçu en direct s'ouvre sur le sous-domaine de l'offre ; CORS Sanity `https://liseoudda.com` et
+  `https://*.liseoudda.com`.
+- **Suivi des consultations** : l'offre est lue dans le sous-domaine (`ccnt`), les pages publiques appellent `/api/visit`
+  quand le suivi est activé ; migration Supabase pour suivre les six pages. Reste à brancher Supabase (variables Vercel).
+
 ### Correctif (2026-12-12)
 - Reels (Danser, Raconter) : vidéos plus longues avec le son (Raconter : les deux premières questions et leurs réponses, 25,6 s ; Danser : 17,6 s), toujours lancées sans le son à l'arrivée à l'écran (règle des navigateurs). Bouton « Activer le son » en haut à droite du téléphone : reprend la vidéo au début avec le son, coupe le son des autres Reels ; une fois actif, il devient une simple icône « Couper le son ». Avec prefers-reduced-motion, la vidéo ne démarre qu'au clic.
 - À propos, frise : sur les écrans intermédiaires (≈ 1024 à 1400 px, ou navigateur zoomé), la seconde photo des 26 ans passait sur la fin du texte, la photo des 12 ans sur son texte et le texte des 22 ans collait au repère. Repère, texte et photos qui les suivent sont désormais dans le flux : un texte plus long pousse ce qui est dessous. Rendu identique à la maquette en 1440 px et au-delà.

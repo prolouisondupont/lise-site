@@ -1,6 +1,6 @@
 # Avancement du projet — site candidature de Lise (CCNT)
 
-> **Dernière mise à jour : 2026-12-08** · Version 0.2.0 · Étape : v2 après les commentaires de Lise (Figma 189:327) — page À propos, fiches en cartes, polices provisoires.
+> **Dernière mise à jour : 2026-12-14** · Version 0.2.0 · Étape : domaine personnalisé, un sous-domaine par offre (`ccnt.liseoudda.com`).
 >
 > Ce fichier résume l'état réel du projet pour un·e collaborateur·rice (dont Claude chat) qui n'a pas
 > accès au code en direct. Il est tenu à jour par Claude Code à chaque étape.
@@ -16,8 +16,9 @@
 | Cahier des charges (brut) | https://raw.githubusercontent.com/prolouisondupont/lise-site/main/CLAUDE.md |
 | Changelog (brut) | https://raw.githubusercontent.com/prolouisondupont/lise-site/main/CHANGELOG.md |
 | Maquettes Figma | https://www.figma.com/design/RDPIuKVZb1aeO2bza9b2Ke/Lise---Site |
-| Site (Vercel, production) | https://lise-site-louison-dupont-s-projects.vercel.app |
-| Studio Sanity | https://lise-site-louison-dupont-s-projects.vercel.app/admin (local : http://localhost:4321/admin) |
+| Site (offre CCNT, production) | https://ccnt.liseoudda.com (`liseoudda.com` y redirige) |
+| Studio Sanity | https://ccnt.liseoudda.com/admin (local : http://localhost:4321/admin) |
+| Aperçus Vercel | https://lise-site-phi.vercel.app (offre par défaut) |
 
 ## Le projet en bref
 
@@ -64,6 +65,9 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 5. **Variables d'environnement** déclarées et validées par `astro:env` (`astro.config.mjs`).
    Le project ID et le dataset Sanity (publics) ont une valeur par défaut.
 6. **CSS natif** : tokens en custom properties (`src/styles/tokens.css`), styles scopés Astro, pas de framework CSS.
+7. **Un sous-domaine par offre** (2026-12-14) : `{offre}.liseoudda.com`, offre = document « Offre » (type `version`) dans Sanity.
+   Aiguillage par une intégration Astro qui ajoute des règles au routage Vercel en fin de build (ni `vercel.json`, ni middleware :
+   les pages sont statiques). Aucune page indexée (en-tête et balise noindex). Détail et marche à suivre : CLAUDE.md §10.
 
 ## Ce qui est fait
 
@@ -74,7 +78,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] Webhook Sanity → Deploy Hook Vercel (publication = rebuild).
 - [x] **Testé en production le 2026-12-01** : Aperçu en direct (clic-pour-éditer, rechargement à la modification) et publication → rebuild Vercel → site public mis à jour. La chaîne Sanity → Astro → Vercel est validée.
 - [x] Projet Sanity `l6lwv33x` (organisation Glas Design), dataset `production` (public).
-- [x] CORS Sanity (avec credentials) : `http://localhost:4321`, `http://localhost:3333`, URL de production Vercel.
+- [x] CORS Sanity (avec credentials) : `http://localhost:4321`, `http://localhost:3333`, URL de production Vercel, `https://liseoudda.com`, `https://*.liseoudda.com`.
+- [x] Domaine `liseoudda.com` (2026-12-14) : `ccnt.liseoudda.com` + joker `*.liseoudda.com` ; un sous-domaine par offre, 404 pour un sous-domaine inconnu, noindex partout.
 
 ### Sanity
 - [x] Schéma `settings` (singleton « Réglages du site ») : nom du site, CV (PDF), menu de navigation
@@ -166,11 +171,14 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans (la photo de 12 ans et un nouveau placement sont dans Figma 114:318, pas encore intégrés) ; « Pourquoi dansez-vous ? » × 3 ; chapeau
   de Regarder (copie de Danser) ; 4 angles identiques ; fiche format de Regarder (copie de Danser).
 
-### Supabase (préparé, inactif)
-- [x] Migration SQL `supabase/migrations/20261201000000_create_visits.sql` : table `visits`
-      (id, created_at, version_slug, page, referrer, user_agent_hash), RLS activé sans policy.
+### Supabase (prêt, pas encore branché)
+- [x] Migrations SQL `supabase/migrations/` : table `visits`
+      (id, created_at, version_slug, page, referrer, user_agent_hash), RLS activé sans policy ; six pages suivies (2026-12-14).
 - [x] Endpoint `POST /api/visit` : ne fait rien tant que `VISITS_TRACKING_ENABLED` n'est pas à `true`.
-      Pas d'IP, pas de cookie, user agent haché, referrer réduit au domaine.
+      Offre lue dans le sous-domaine (`ccnt`). Pas d'IP, pas de cookie, user agent haché, referrer réduit au domaine.
+- [x] Appel depuis les pages publiques (`VisitBeacon`), présent seulement si le suivi est activé au build.
+- [ ] Projet Supabase, migrations appliquées, variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISITS_TRACKING_ENABLED` dans Vercel.
+- [ ] Mention du suivi dans les mentions légales.
 
 ## En cours / bloquants
 
@@ -180,7 +188,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2`, `Kalice-Medium.woff2` et `Kalice-Bold.woff2` dans
   `public/fonts/kalice/` (rien d'autre à changer). Aucun fichier Trial n'est publié.
 - **CV** : image d'aperçu et PDF à déposer par Lise dans Sanity (page À propos → section « Mes stages au CCNT » → CV).
-- **Versions du site** : le type `version` n'existe pas encore ; « Page visible » est pour l'instant un réglage global.
+- **Offres** : le type « Offre » (`version`) existe (sous-domaine, offre par défaut) ; pas encore de contenu propre à une offre
+  (sections masquées, textes surchargés) ; « Page visible » reste un réglage global.
 
 ## Prochaines étapes
 
@@ -188,12 +197,11 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
    lire la section dans Figma → schéma Sanity + contenu de démo → composant Astro + requête GROQ →
    animation → vérifications (desktop/mobile, contraste, clavier, `prefers-reduced-motion`, Lighthouse) → commit.
    Prochaine étape : suite de **Regarder**, puis **Raconter** (dégradé à définir), au fil des maquettes.
-2. Plus tard : schémas `post`, `piece`, `version` ; routage des versions `/[version]/…` ;
-   activation du suivi Supabase.
+2. Plus tard : contenu propre à chaque offre (sections masquées, textes surchargés) ; activation du suivi Supabase.
 
 ## Questions ouvertes
 
-- Achat de la licence web Kalice (prévu par Louison). Domaine personnalisé ?
+- Achat de la licence web Kalice (prévu par Louison).
 - Textes et photos définitifs (liste « Contenus provisoires » ci-dessus) ; photos en plus haute définition (celles-ci font 543 et 664 px de large).
 - Photo de survol pour Raconter. Dégradé du hero de Raconter.
 - Panneau à points : couleur alignée sur l'encre (question posée dans le style guide), à confirmer.
