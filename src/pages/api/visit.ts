@@ -64,7 +64,8 @@ export const POST: APIRoute = async ({ request, url }) => {
 
   const userAgent = request.headers.get('user-agent');
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  // Adresse du projet seule (https://xxxx.supabase.co), même si la variable contient l'adresse de l'API (…/rest/v1/).
+  const supabase = createClient(new URL(SUPABASE_URL).origin, SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 

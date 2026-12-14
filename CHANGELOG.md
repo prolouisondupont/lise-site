@@ -17,7 +17,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 - **Studio** : l'Aperçu en direct s'ouvre sur le sous-domaine de l'offre ; CORS Sanity `https://liseoudda.com` et
   `https://*.liseoudda.com`.
 - **Suivi des consultations** : l'offre est lue dans le sous-domaine (`ccnt`), les pages publiques appellent `/api/visit`
-  quand le suivi est activé ; migration Supabase pour suivre les six pages. Reste à brancher Supabase (variables Vercel).
+  quand le suivi est activé ; migration Supabase pour suivre les six pages. Projet Supabase branché (variables Vercel) ; l'endpoint accepte aussi une adresse de projet saisie avec /rest/v1/.
 
 ### Correctif (2026-12-12)
 - Reels (Danser, Raconter) : vidéos plus longues avec le son (Raconter : les deux premières questions et leurs réponses, 25,6 s ; Danser : 17,6 s), toujours lancées sans le son à l'arrivée à l'écran (règle des navigateurs). Bouton « Activer le son » en haut à droite du téléphone : reprend la vidéo au début avec le son, coupe le son des autres Reels ; une fois actif, il devient une simple icône « Couper le son ». Avec prefers-reduced-motion, la vidéo ne démarre qu'au clic.

@@ -172,13 +172,13 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - **Contenus provisoires repris tels quels des maquettes** : même photo pour 12 / 22 / 26 ans (la photo de 12 ans et un nouveau placement sont dans Figma 114:318, pas encore intégrés) ; « Pourquoi dansez-vous ? » × 3 ; chapeau
   de Regarder (copie de Danser) ; 4 angles identiques ; fiche format de Regarder (copie de Danser).
 
-### Supabase (prêt, pas encore branché)
+### Supabase (branché le 2026-12-14)
 - [x] Migrations SQL `supabase/migrations/` : table `visits`
       (id, created_at, version_slug, page, referrer, user_agent_hash), RLS activé sans policy ; six pages suivies (2026-12-14).
 - [x] Endpoint `POST /api/visit` : ne fait rien tant que `VISITS_TRACKING_ENABLED` n'est pas à `true`.
       Offre lue dans le sous-domaine (`ccnt`). Pas d'IP, pas de cookie, user agent haché, referrer réduit au domaine.
 - [x] Appel depuis les pages publiques (`VisitBeacon`), présent seulement si le suivi est activé au build.
-- [ ] Projet Supabase, migrations appliquées, variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISITS_TRACKING_ENABLED` dans Vercel.
+- [x] Projet Supabase `lise-site` (organisation lise-site, offre gratuite : pause après une semaine sans activité, à relancer avec « Restore »), table `visits` créée (les deux migrations), variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VISITS_TRACKING_ENABLED` dans Vercel (Production) et en local.
 - [ ] Mention du suivi dans les mentions légales.
 
 ## En cours / bloquants
