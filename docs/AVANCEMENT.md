@@ -80,6 +80,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] Projet Sanity `l6lwv33x` (organisation Glas Design), dataset `production` (public).
 - [x] CORS Sanity (avec credentials) : `http://localhost:4321`, `http://localhost:3333`, URL de production Vercel, `https://liseoudda.com`, `https://*.liseoudda.com`.
 - [x] Domaine `liseoudda.com` (2026-12-14) : `ccnt.liseoudda.com` + joker `*.liseoudda.com` ; un sous-domaine par offre, 404 pour un sous-domaine inconnu, noindex partout.
+- [x] **Testé en production le 2026-12-14** : ccnt.liseoudda.com en 200 (HTTPS, en-tête et balise noindex, canonical sur ccnt) ; liseoudda.com et www en 307 vers ccnt ; test.liseoudda.com en 404 (toutes les adresses) ; lise-site-phi.vercel.app en 200 ; Aperçu en direct sur ccnt (brouillon affiché dans /preview, page publique inchangée).
 
 ### Sanity
 - [x] Schéma `settings` (singleton « Réglages du site ») : nom du site, CV (PDF), menu de navigation
