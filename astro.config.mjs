@@ -4,6 +4,7 @@ import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import sanity from '@sanity/astro';
 import { loadEnv } from 'vite';
+import { offresRouting } from './src/integrations/offres-routing.ts';
 
 // astro.config est évalué avant le chargement des variables par Astro :
 // on lit les variables publiques Sanity via loadEnv (fichiers .env + process.env).
@@ -35,6 +36,8 @@ export default defineConfig({
       stega: { studioUrl: '/admin' },
     }),
     react(),
+    // Aiguillage par sous-domaine ({offre}.liseoudda.com) : règles ajoutées au routage Vercel en fin de build.
+    offresRouting(),
   ],
 
   env: {

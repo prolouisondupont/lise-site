@@ -1,24 +1,43 @@
 ---
 // Pages publiques : pré-rendues au build (contenu publié uniquement).
 // Rebuild déclenché par le webhook Sanity → Deploy Hook Vercel.
+//
+// Offres (CLAUDE.md §10) : l'offre par défaut est construite à la racine (/, /danser…), les autres sous
+// /{offre}/, /{offre}/danser… L'intégration offres-routing sert chaque dossier sur son sous-domaine
+// ({offre}.liseoudda.com/danser), sans que l'adresse visible change.
 import type { GetStaticPaths } from 'astro';
+import type { OFFRES_QUERY_RESULT } from '../../sanity.types';
 import PageView from '../components/PageView.astro';
+import { splitOffres } from '../lib/offres';
 import { loadPageView } from '../lib/page-view';
 import { PAGES, type PageSlug } from '../lib/routes';
+import { loadQuery } from '../sanity/lib/load-query';
+import { OFFRES_QUERY } from '../sanity/lib/queries';
 
 export const prerender = true;
 
 // Pages masquées dans Sanity (« Page visible » décoché) : pas générées.
 export const getStaticPaths = (async () => {
-  const { data } = await loadPageView('accueil');
+  const [{ data }, { data: offres }] = await Promise.all([
+    loadPageView('accueil'),
+    loadQuery<OFFRES_QUERY_RESULT>({ query: OFFRES_QUERY }),
+  ]);
   const hidden = new Set(data.hidden ?? []);
-  return PAGES.filter((page) => !hidden.has(page.slug)).map((page) => ({
-    params: { slug: page.slug === 'accueil' ? undefined : page.slug },
-    props: { slug: page.slug },
-  }));
+  const pages = PAGES.filter((page) => !hidden.has(page.slug));
+  const { defaultSlug, others } = splitOffres(offres);
+
+  return [defaultSlug, ...others].flatMap((offre) =>
+    pages.map((page) => {
+      const parts = [offre === defaultSlug ? '' : offre, page.slug === 'accueil' ? '' : page.slug].filter(Boolean);
+      return {
+        params: { slug: parts.length ? parts.join('/') : undefined },
+        props: { slug: page.slug, offre },
+      };
+    }),
+  );
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.props as { slug: PageSlug };
+const { slug } = Astro.props as { slug: PageSlug; offre: string };
 const { data } = await loadPageView(slug);
 ---
 
