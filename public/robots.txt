@@ -1,0 +1,5 @@
+# Site de candidature : aucune page ne doit être indexée.
+# Chaque page porte « noindex, nofollow » (balise meta et en-tête X-Robots-Tag).
+# L'exploration reste permise pour que les moteurs lisent cette consigne ; aucune adresse n'est listée ici.
+User-agent: *
+Allow: /

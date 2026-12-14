@@ -31,6 +31,9 @@ export function offresRoutes(defaultSlug: string, others: readonly string[]): Ro
   const known = [defaultSlug, ...others].map((slug) => `${slug}.${OFFRES_DOMAIN}`);
 
   return [
+    // 0. Aucune page du site ne doit être indexée (offres comprises, adresse vercel.app des aperçus aussi) ;
+    //    doublé par la balise meta robots de BaseLayout.
+    { src: '^/.*$', headers: { 'X-Robots-Tag': 'noindex, nofollow' }, continue: true },
     // 1. Sous-domaine sans offre publiée → 404 (toutes les adresses, API comprise).
     {
       src: '^/.*$',
