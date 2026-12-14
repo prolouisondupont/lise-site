@@ -1,12 +1,17 @@
 ---
-// Texte — Figma 192:546 → 192:552 (À propos) : surtitre violet, titre, texte riche, carte CV inclinée avec
-// aperçu et bouton de téléchargement du PDF (comme les fiches format : la carte se soulève au survol).
+// Texte — Figma 192:546 → 192:552 (À propos) : surtitre violet, titre, texte riche.
+// Documents (CV, lettre de motivation, demande du 2026-12-14, maquettes Figma 278:533 et 274:365) : cartes blanches
+// sur le panneau à points, calées sur la colonne (aperçu de la page, titre, « Voir » et « Télécharger (PDF) »).
+// « Voir » ouvre le document en grand dans une fenêtre (<dialog>, Échap ou clic à côté pour fermer) ;
+// sans JavaScript, le lien ouvre le PDF. Comme les fiches format, la carte se soulève au survol.
 import type { SectionOf } from '../../lib/sections';
 import { sectionTones } from '../../lib/sections';
 import Backdrop from '../Backdrop.astro';
+import DotPanel from '../DotPanel.astro';
 import SectionHeading from '../SectionHeading.astro';
 import TellText from '../TellText.astro';
 import { urlFor } from '../../sanity/lib/image';
+import { fr } from '../../lib/typo';
 
 interface Props {
   section: SectionOf<'texte'>;
@@ -20,8 +25,11 @@ const id = `texte-${section._key}`;
 const told = animate && 'is-told tell-on-scroll';
 const tone = sectionTones(section).start;
 const blocks = Array.isArray(section.body) ? section.body : [];
-const cv = section.cv;
-const pdf = cv?.file?.url;
+const documents = (section.documents ?? []).filter((doc) => doc.image?.asset);
+
+const sizeLabel = (bytes: number | null | undefined) =>
+  bytes ? `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: bytes < 1e6 ? 0 : 1 }).format(bytes < 1e6 ? bytes / 1e3 : bytes / 1e6)} ${bytes < 1e6 ? 'ko' : 'Mo'}` : '';
+const ratio = (doc: (typeof documents)[number]) => doc.image?.asset?.metadata?.dimensions?.aspectRatio ?? 595 / 842;
 ---
 
 <section class="texte" {id} aria-labelledby={`${id}-title`}>
@@ -38,28 +46,80 @@ const pdf = cv?.file?.url;
     }
 
     {
-      cv && (cv.image?.asset || pdf) && (
-        <figure class:list={['texte__cv', told]} data-reveal>
-          <div class="told-card">
-            {cv.title && <figcaption class="texte__cv-title">{cv.title}</figcaption>}
-            {cv.image?.asset && (
-              <img
-                class="texte__cv-image"
-                src={urlFor(cv.image).width(644).url()}
-                width="322"
-                height="417"
-                alt={cv.image.alt ?? 'Aperçu du CV'}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-            {pdf && (
-              <a class="texte__cv-button" href={`${pdf}?dl=`} download>
-                {cv.buttonLabel || 'Télécharger le CV (PDF)'} <span aria-hidden="true">↓</span>
-              </a>
-            )}
-          </div>
-        </figure>
+      documents.length > 0 && (
+        <div class="texte__docs">
+          <DotPanel class="texte__panel" />
+          <ul class="texte__doc-list" role="list">
+            {documents.map((doc) => {
+              const viewer = `${id}-${doc._key}`;
+              const pdf = doc.file?.url;
+              const image = doc.image!;
+              const h = (w: number) => Math.round(w / ratio(doc));
+              const title = fr(doc.title ?? '');
+              const meta = ['PDF', sizeLabel(doc.file?.size)].filter(Boolean).join(' · ');
+              return (
+                <li class:list={['texte__doc', told]} data-reveal>
+                  <article class="told-card texte__card" aria-labelledby={`${viewer}-title`}>
+                    <a class="texte__thumb" href={pdf ?? image.asset!.url} target="_blank" rel="noopener" data-doc-open={viewer} tabindex="-1" aria-hidden="true">
+                      <img
+                        src={urlFor(image).width(416).url()}
+                        srcset={[208, 416, 624].map((w) => `${urlFor(image).width(w).url()} ${w}w`).join(', ')}
+                        sizes="(min-width: 48rem) 13rem, 7.5rem"
+                        width="208"
+                        height={h(208)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                    <div class="texte__doc-text">
+                      <h3 class="texte__doc-title" id={`${viewer}-title`}>{title}</h3>
+                      {meta && <p class="texte__doc-meta">{meta}</p>}
+                      <div class="texte__doc-actions">
+                        <a class="texte__button texte__button--ligne" href={pdf ?? image.asset!.url} target="_blank" rel="noopener" data-doc-open={viewer}>
+                          Voir <span class="visually-hidden">{title}</span>
+                        </a>
+                        {pdf && (
+                          <a class="texte__button" href={`${pdf}?dl=`} download>
+                            Télécharger <span class="visually-hidden">{title}</span> (PDF) <span aria-hidden="true">↓</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+
+                  <dialog class="texte__viewer" id={viewer} aria-labelledby={`${viewer}-viewer-title`}>
+                    <div class="texte__viewer-bar">
+                      <p class="texte__viewer-title" id={`${viewer}-viewer-title`}>{title}</p>
+                      {pdf && (
+                        <a class="texte__button" href={`${pdf}?dl=`} download>
+                          Télécharger (PDF) <span aria-hidden="true">↓</span>
+                        </a>
+                      )}
+                      <form method="dialog">
+                        <button class="texte__viewer-close" type="submit" aria-label="Fermer">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                        </button>
+                      </form>
+                    </div>
+                    <div class="texte__viewer-page">
+                      <img
+                        src={urlFor(image).width(1400).url()}
+                        srcset={[700, 1000, 1400, 1800].map((w) => `${urlFor(image).width(w).url()} ${w}w`).join(', ')}
+                        sizes="min(100vw - 2rem, 56rem)"
+                        width="1400"
+                        height={h(1400)}
+                        alt={image.alt ?? title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </dialog>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )
     }
   </div>
@@ -68,6 +128,25 @@ const pdf = cv?.file?.url;
 <script>
   import { revealIn } from '../../lib/reveal';
   document.querySelectorAll<HTMLElement>('.texte').forEach(revealIn);
+
+  // « Voir » : le document en grand dans la page (sans JavaScript, le lien ouvre le PDF).
+  document.querySelectorAll<HTMLAnchorElement>('[data-doc-open]').forEach((link) => {
+    const dialog = document.getElementById(link.dataset.docOpen ?? '');
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      dialog.showModal();
+      dialog.querySelector('.texte__viewer-page')?.scrollTo(0, 0);
+    });
+  });
+
+  // Clic à côté du document : fermeture.
+  document.querySelectorAll<HTMLDialogElement>('.texte__viewer').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
 </script>
 
 <style>
@@ -92,51 +171,102 @@ const pdf = cv?.file?.url;
     margin-block-start: var(--space-heading);
   }
 
-  /* ---- Carte CV : blanche, coins 20 px, légèrement inclinée ---- */
-  .texte__cv {
-    inline-size: min(100%, 23.625rem); /* 378 px */
-    margin: var(--space-block) 0 0;
+  /* ---- Documents : cartes blanches sur le panneau à points, calées sur la colonne ---- */
+  .texte__docs {
+    position: relative;
+    isolation: isolate;
+    margin-block-start: var(--space-block);
   }
 
-  .texte__cv > div {
+  .texte__docs :global(.texte__panel) {
+    inset: -2rem calc(-0.6 * var(--page-inset));
+  }
+
+  .texte__doc-list {
     display: grid;
-    gap: 1.25rem;
-    padding: 1.5rem 1.625rem 1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .texte__card {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: clamp(1.25rem, 0.8rem + 1.5vw, 2rem);
+    align-items: center;
+    block-size: 100%;
+    padding: clamp(1rem, 0.7rem + 1vw, 1.5rem);
     border: 1px solid rgb(43 9 92 / 0.1);
-    border-radius: 20px;
+    border-radius: 8px;
     background-color: var(--blanc);
     box-shadow: 0 18px 40px -8px rgb(43 9 92 / 0.16);
-    rotate: -1.5deg;
     transition:
-      rotate 0.7s var(--ease-bounce),
-      translate 0.7s var(--ease-bounce),
+      transform 0.7s var(--ease-bounce),
       box-shadow 0.5s var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .texte__cv > div:hover {
-      rotate: 1deg;
-      translate: 0 -6px;
+    .texte__card:hover {
+      transform: translateY(-6px) rotate(-1deg);
       box-shadow: 0 30px 50px -14px rgb(43 9 92 / 0.24);
     }
   }
 
-  .texte__cv-title {
+  .texte__thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px rgb(43 9 92 / 0.08),
+      0 8px 20px -10px rgb(43 9 92 / 0.3);
+    cursor: zoom-in;
+  }
+
+  .texte__thumb img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .texte__doc-text {
+    display: grid;
+    gap: 0.75rem;
+    align-content: center;
+  }
+
+  .texte__doc-title {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem); /* 36 px */
+    font-size: var(--step-carte);
+    font-weight: 400;
     line-height: 1;
   }
 
-  .texte__cv-image {
-    inline-size: 100%;
-    block-size: auto;
-    border-radius: 4px;
-    box-shadow: 0 0 0 1px rgb(43 9 92 / 0.08);
+  .texte__doc-meta {
+    margin: 0;
+    color: rgb(43 9 92 / 0.75);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    line-height: 1.2;
   }
 
-  .texte__cv-button {
-    justify-self: start;
-    padding: 0.875rem 1.375rem;
+  .texte__doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-block-start: 0.75rem;
+  }
+
+  /* Boutons : pastille encre (comme « Télécharger le CV » du pied de page) ; « Voir » en contour. */
+  .texte__button {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--encre);
     border-radius: var(--radius-pill);
     background-color: var(--encre);
     color: var(--rose-pale);
@@ -146,16 +276,193 @@ const pdf = cv?.file?.url;
     letter-spacing: var(--tracking-surtitre);
     text-decoration: none;
     text-transform: uppercase;
-    transition: background-color var(--duration-fast);
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      color var(--duration-fast);
   }
 
-  .texte__cv-button:hover {
+  .texte__button:hover {
+    border-color: var(--violet-intense);
     background-color: var(--violet-intense);
   }
 
+  .texte__button--ligne {
+    background-color: transparent;
+    color: var(--encre);
+  }
+
+  .texte__button--ligne:hover {
+    color: var(--blanc);
+  }
+
+  .texte__button:focus-visible,
+  .texte__viewer-close:focus-visible {
+    outline: 2px solid var(--violet-intense);
+    outline-offset: 3px;
+  }
+
+  /* ---- Fenêtre de lecture ---- */
+  .texte__viewer {
+    margin: auto; /* centrée (la remise à zéro des marges du site annule celle du navigateur) */
+    inline-size: min(100% - 2rem, 56rem);
+    max-inline-size: none;
+    max-block-size: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--creme-50);
+    box-shadow: 0 40px 80px -20px rgb(26 6 55 / 0.5);
+    color: var(--encre);
+  }
+
+  .texte__viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    animation: texte-viewer-in 0.45s var(--ease-out);
+  }
+
+  .texte__viewer::backdrop {
+    background-color: rgb(43 9 92 / 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .texte__viewer-bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border-block-end: 1px solid rgb(43 9 92 / 0.1);
+  }
+
+  .texte__viewer-title {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+    line-height: 1.1;
+  }
+
+  .texte__viewer-bar form {
+    display: contents;
+  }
+
+  .texte__viewer-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--encre);
+    cursor: pointer;
+    transition: background-color var(--duration-fast);
+  }
+
+  .texte__viewer-close:hover {
+    background-color: rgb(43 9 92 / 0.08);
+  }
+
+  .texte__viewer-close svg {
+    inline-size: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .texte__viewer-page {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .texte__viewer-page img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 4px;
+    background-color: var(--blanc);
+    box-shadow: 0 10px 30px -12px rgb(43 9 92 / 0.35);
+  }
+
+  :global(html:has(.texte__viewer[open])) {
+    overflow: hidden;
+  }
+
+  @keyframes texte-viewer-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.98);
+    }
+  }
+
+  /* Téléphone : aperçu et titre côte à côte, les deux boutons en dessous sur toute la largeur de la carte ;
+     fenêtre de lecture en plein écran (zoom aux doigts). */
+  @media (max-width: 47.99rem) {
+    .texte__card {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 1.125rem;
+      row-gap: 0.5rem;
+      align-items: start;
+    }
+
+    .texte__thumb {
+      grid-row: 1 / 4;
+    }
+
+    .texte__doc-text {
+      display: contents;
+    }
+
+    .texte__doc-title {
+      align-self: end;
+      font-size: 1.375rem;
+    }
+
+    .texte__doc-actions {
+      grid-column: 2;
+      flex-direction: column;
+      align-items: stretch;
+      margin-block-start: 0.5rem;
+    }
+
+    .texte__button {
+      justify-content: center;
+      padding-inline: 0.875rem;
+      font-size: 0.75rem;
+    }
+
+    .texte__viewer {
+      inline-size: 100%;
+      max-block-size: 100dvh;
+      block-size: 100dvh;
+      border-radius: 0;
+    }
+
+    .texte__viewer-bar .texte__button {
+      display: none; /* le bouton de la carte suffit ; la barre garde le titre et la croix */
+    }
+
+    .texte__viewer-page {
+      padding: 0.5rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .texte__cv > div {
+    .texte__card {
       transition: none;
+    }
+
+    .texte__viewer[open] {
+      animation: none;
     }
   }
 </style>

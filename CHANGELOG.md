@@ -5,6 +5,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; da
 
 ## [Non publié]
 
+### Retouches (2026-12-14, suite)
+- **À propos, « Ma candidature »** : CV et lettre de motivation (maquettes Figma 278:533 et 274:365) en cartes blanches sur le panneau
+  à points : aperçu de la page, taille du PDF, « Voir » (le document en grand dans une fenêtre, fermeture par la croix, Échap ou clic
+  à côté ; plein écran sur téléphone) et « Télécharger (PDF) » (« Lise-Oudda-CV.pdf », « Lise-Oudda-Lettre-de-motivation.pdf »).
+  Sans JavaScript, « Voir » ouvre le PDF. Section Texte : l'ancienne carte CV devient une liste de documents.
+- Le bouton « Télécharger le CV (PDF) » du pied de page apparaît (CV déposé dans Réglages).
+- À propos : chapeau du hero « Mon lien avec la danse ».
+- Reels : coins de 8 px. Nouvelle case « Proposer le son » sur les publications : Danser n'a plus de bouton son (la vidéo n'est pas
+  la bonne), Raconter le garde.
+
 ### Domaine personnalisé et offres (2026-12-14)
 - **Un sous-domaine par offre d'emploi** : `ccnt.liseoudda.com` montre la version CCNT ; nouveau type « Offre » dans le Studio
   (« Offres (sous-domaines) ») : nom interne, sous-domaine, offre ciblée, offre par défaut. Un sous-domaine sans offre publiée

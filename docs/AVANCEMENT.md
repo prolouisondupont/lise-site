@@ -141,7 +141,8 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - [x] **Correctif (2026-12-12)** : Reels avec le son (bouton « Activer le son », boucles plus longues) ; frise d'À propos sans chevauchement texte / photos sur les écrans intermédiaires.
 - [x] **Retouches (2026-12-10)** : 12 février = À la rencontre de Zoé Lakhnati (`post-plan-rencontre-zoe`) ; Reel de Danser centré entre la fiche et le bord ; passe mobile (zones tactiles, titres, plan) ; pile d'Histoires de danse en taille d'origine (400 × 500),
   centrée ; À propos : chapeau sans point, photo des 12 ans, section des stages retirée.
-- [ ] **À propos, dernière section** : CV à télécharger + lettre de motivation (fichiers en cours chez Lise).
+- [x] **À propos, « Ma candidature » (2026-12-14)** : CV et lettre de motivation (aperçu, « Voir » en grand, « Télécharger (PDF) ») ;
+  chapeau « Mon lien avec la danse » ; Reels à coins de 8 px, Danser sans son (case « Proposer le son »).
 - [x] **Commentaires de Lise sur le plan (2026-12-09)** : 5 plié · 12 À la rencontre de (Michèle Murray) · 19 Coulisses ·
   23 À voir, à entendre · 25 Avant de venir · 26 Jour J (story infos pratiques) · 27 Je repars avec un geste (image de la vidéo de Lise).
   Les angles de Regarder servent directement au calendrier (champs « Jour » et « Titre » renseignés sur ces publications).
@@ -188,7 +189,6 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
 - **Polices Kalice** : licence web pas encore achetée (prévu). Les visiteurs sans Kalice installée voient Newsreader.
   Après achat : déposer `Kalice-Regular.woff2`, `Kalice-Italic.woff2`, `Kalice-Medium.woff2` et `Kalice-Bold.woff2` dans
   `public/fonts/kalice/` (rien d'autre à changer). Aucun fichier Trial n'est publié.
-- **CV** : image d'aperçu et PDF à déposer par Lise dans Sanity (page À propos → section « Mes stages au CCNT » → CV).
 - **Offres** : le type « Offre » (`version`) existe (sous-domaine, offre par défaut) ; pas encore de contenu propre à une offre
   (sections masquées, textes surchargés) ; « Page visible » reste un réglage global.
 

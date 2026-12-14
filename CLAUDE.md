@@ -93,9 +93,10 @@ Pages, chacune composée de sections (liste dans `src/lib/routes.ts`) :
 - **Regarder** : Les clés d'un spectacle (3 angles + téléphone + fiche) · Coulisses en scène (vues de l'extérieur / de l'intérieur :
   page spectacle dans un navigateur + carrousel + fiche).
 - **Raconter** : « Je repars avec » (carte de l'œuvre « Suspended Chorus » + Reel + fiche) · Histoires de danse (fiche + pile de visuels en taille d’origine, 400 × 500, depuis le 2026-12-10).
-- **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels ») · La pratiquante (frise 12 / 22 / 26 ans)
-  · dernière section à venir : CV à télécharger + lettre de motivation (en cours de réalisation ; la section des stages a été retirée
-  le 2026-12-10, le texte reste sur Danser). Peut être masquée (« Page visible » dans Sanity).
+- **À propos** : hero (surtitre « Lise Oudda · chargée de communication et de projets culturels », chapeau « Mon lien avec la danse »)
+  · La pratiquante (frise 12 / 22 / 26 ans) · Ma candidature (2026-12-14) : CV et lettre de motivation (Figma 278:533 et 274:365)
+  en cartes blanches sur panneau à points, aperçu, « Voir » (document en grand dans une fenêtre) et « Télécharger (PDF) »
+  (la section des stages a été retirée le 2026-12-10, le texte reste sur Danser). Peut être masquée (« Page visible » dans Sanity).
 - **Plan de communication** (hors nav) : phrase « Spectacle mis en avant : … », calendrier de février 2027 sur panneau à points, aperçu en carte blanche (intitulés surlignés comme les fiches). Bas de casse partout, pas de pastilles en capitales.
 
 Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture : » + page suivante). Les bandeaux « Respiration » = fond dégradé + citation, révélés par une arche au scroll.
@@ -106,10 +107,10 @@ Chaque page se termine par le pied de page (contact, CV, « Continuer la lecture
 - `page` (documents fixes : accueil, danser, regarder, raconter, plan-de-communication, a-propos) : hero (surtitre, titre, chapeau, dégradé)
   + tableau de **sections** (page builder) + **« Page visible »** (une page masquée sort de la nav, du pied de page et du build).
 - Types de sections : `heroPage`, `frise`, `capsule` (texte + questions + Reel + fiche ; fond de début et de fin), `onglets` (angles éditoriaux),
-  `carrousel` (pile + fiche), `coulisses`, `planDeCom`, `texte` (surtitre, titre, texte riche, carte CV). Prévu : `respiration`.
+  `carrousel` (pile + fiche), `coulisses`, `planDeCom`, `texte` (surtitre, titre, texte riche, documents : aperçu + PDF). Prévu : `respiration`.
 - Textes riches : gras, italique, puces, **lien vers une page** (annotation `internalLink`).
 - `format` : fiche format (concept, objectif, publication, réalisation, déclinaison, mention sous la fiche en italique).
-- `post` : une publication simulée — type (post | carrousel | reel | story | web), visuels / vidéo, légende, hashtags, position relative au Jour J (ex. -21), format lié. **Une seule source** pour les maquettes de téléphone, le calendrier et la modale.
+- `post` : une publication simulée — type (post | carrousel | reel | story | web), visuels / vidéo (+ « Proposer le son »), légende, hashtags, position relative au Jour J (ex. -21), format lié. **Une seule source** pour les maquettes de téléphone, le calendrier et la modale.
 - `piece` (« Spectacle mis en avant ») : titre, titre court (légende), mot du calendrier (case du Jour J), lieu, mention (« date fictive »),
   date et heure. **Les dates des publications en découlent** (Jour J + décalage du post).
 - `version` (« Offre », créé le 2026-12-14) : une offre d'emploi = un sous-domaine. Champs : nom interne, sous-domaine (slug), offre ciblée (notes), `isDefault`. Prévu : sections masquées par page, textes surchargés (démarche, accroches).
@@ -126,7 +127,7 @@ Un seul effet fort par section. Prévus :
 - Respirations : arche qui s'ouvre au scroll.
 - Angles éditoriaux : onglets avec rebond (bouncy tabs).
 - Carrousels : pile de cartes / glisser comme sur mobile.
-- Reels : vidéo en boucle dans le téléphone (champ « Vidéo »), lancée sans le son quand il est visible ; bouton « Activer le son » (reprend au début, un seul Reel sonore à la fois). Avec prefers-reduced-motion : photo fixe jusqu'au clic sur le bouton. Boucles avec le son depuis le 2026-12-12 (Raconter 0 à 25,6 s : les deux premières questions ; Danser 8 à 25,6 s).
+- Reels : vidéo en boucle dans le téléphone (champ « Vidéo »), lancée sans le son quand il est visible ; bouton « Activer le son » (reprend au début, un seul Reel sonore à la fois). Avec prefers-reduced-motion : photo fixe jusqu'au clic sur le bouton. Bouton son seulement si « Proposer le son » est coché (Raconter, 0 à 25,6 s : les deux premières questions) ; Danser sans son depuis le 2026-12-14. Coins de 8 px.
 - Souvenir de stage : effet sticker au clic.
 - Plan de com : calendrier → aperçu à côté (boutons radio, clavier, sans JS).
 - Fiches format : la carte se soulève au survol et se détache au clic.

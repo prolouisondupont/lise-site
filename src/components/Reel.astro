@@ -1,9 +1,10 @@
 ---
-// Reel Instagram du CCNT (simulé) — Figma 125:1029 / 112:3070 : 320 × 659, coins 42, photo voilée de lilas,
+// Reel Instagram du CCNT (simulé) — Figma 125:1029 / 112:3070 : 320 × 659, coins 8, photo voilée de lilas,
 // phrase en sous-titre rouge, bouton lecture, compte et légende en bas.
 // Vidéo (champ « Vidéo » de la publication) : en boucle, lancée sans le son quand le téléphone est à l'écran
-// (les navigateurs interdisent le son sans geste de l'utilisateur). Le bouton « Activer le son » la reprend
-// au début avec le son (un seul Reel sonore à la fois) ; avec prefers-reduced-motion, rien ne bouge avant ce clic.
+// (les navigateurs interdisent le son sans geste de l'utilisateur). Si « Proposer le son » est coché, le bouton
+// « Activer le son » la reprend au début avec le son (un seul Reel sonore à la fois) ; avec prefers-reduced-motion,
+// rien ne bouge avant ce clic. Coins de 8 px (demande du 2026-12-14).
 // Sans JavaScript : la photo seule, pas de bouton. Le bouton lecture au centre est un décor (non cliquable).
 import type { PostData } from '../lib/sections';
 import { urlFor } from '../sanity/lib/image';
@@ -11,7 +12,7 @@ import { captionParts } from '../lib/caption';
 
 interface Props {
   /** La vidéo vient du champ « Vidéo » (requête des capsules). */
-  post: PostData & { video?: string | null };
+  post: PostData & { video?: string | null; videoSound?: boolean | null };
 }
 
 const { post } = Astro.props;
@@ -55,7 +56,7 @@ const RATIO = 320 / 659;
     }
     <p class="reel__brand" aria-hidden="true">Reels</p>
     {
-      post.video && (
+      post.video && post.videoSound && (
         <button type="button" class="reel__sound" aria-pressed="false" data-reel-sound hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path class="reel__speaker" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z" />
@@ -87,21 +88,21 @@ const RATIO = 320 / 659;
 
 <script>
   // Lecture sans le son quand le Reel est visible (jamais si l'utilisateur limite les animations) ;
-  // le bouton son reprend la vidéo au début avec le son, et coupe le son des autres Reels.
+  // le bouton son (s'il est proposé) reprend la vidéo au début avec le son, et coupe le son des autres Reels.
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reels = [...document.querySelectorAll<HTMLElement>('.reel__screen')].flatMap((screen) => {
     const video = screen.querySelector<HTMLVideoElement>('[data-reel-video]');
     const button = screen.querySelector<HTMLButtonElement>('[data-reel-sound]');
     const label = screen.querySelector<HTMLElement>('[data-reel-sound-label]');
-    return video && button && label ? [{ video, button, label, chosen: false }] : [];
+    return video ? [{ video, button, label, chosen: false }] : [];
   });
 
   type ReelItem = (typeof reels)[number];
 
   const setSound = (reel: ReelItem, on: boolean) => {
     reel.video.muted = !on;
-    reel.button.setAttribute('aria-pressed', String(on));
-    reel.label.textContent = on ? 'Couper le son' : 'Activer le son';
+    reel.button?.setAttribute('aria-pressed', String(on));
+    if (reel.label) reel.label.textContent = on ? 'Couper le son' : 'Activer le son';
   };
 
   const play = (reel: ReelItem) => {
@@ -119,6 +120,7 @@ const RATIO = 320 / 659;
   };
 
   reels.forEach((reel) => {
+    if (!reel.button) return;
     reel.button.hidden = false;
     reel.button.addEventListener('click', () => {
       if (reel.video.muted) {
@@ -161,7 +163,7 @@ const RATIO = 320 / 659;
     isolation: isolate;
     aspect-ratio: 320 / 659;
     overflow: hidden;
-    border-radius: 42px;
+    border-radius: 8px;
     background-color: var(--encre);
     box-shadow: 0 5px 60px -20px var(--encre);
     color: #fff;

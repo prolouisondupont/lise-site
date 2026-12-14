@@ -53,10 +53,19 @@ export const post = defineType({
       name: 'video',
       title: 'Vidéo (Reel)',
       description:
-        'MP4 court, sans le son, qui tourne en boucle dans le téléphone (quelques secondes, 640 px de large, moins de 2 Mo). Le premier visuel sert d’image d’attente.',
+        'MP4 court qui tourne en boucle dans le téléphone, lancé sans le son (640 px de large, quelques Mo au plus). Le premier visuel sert d’image d’attente.',
       type: 'file',
       group: 'visuel',
       options: { accept: 'video/mp4' },
+    }),
+    defineField({
+      name: 'videoSound',
+      title: 'Proposer le son',
+      description: 'Ajoute le bouton « Activer le son » sur le Reel. À laisser décoché si la bande-son n’apporte rien.',
+      type: 'boolean',
+      group: 'visuel',
+      initialValue: false,
+      hidden: ({ document }) => !document?.video,
     }),
     defineField({
       name: 'label',

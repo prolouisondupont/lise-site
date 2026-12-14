@@ -74,6 +74,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
           _type,
           kind,
           "video": video.asset->url,
+          videoSound,
           label,
           headline,
           subline,
@@ -198,7 +199,7 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
         title,
         tone,
         body[]{ _key, _type, style, listItem, markDefs[]{ _key, _type, "href": select(page->slug.current == "accueil" => "/", "/" + page->slug.current), tooltip, "pageTitle": page->title }, children[]{ _key, _type, text, marks } },
-        cv{ title, buttonLabel, "file": file.asset->{ url, originalFilename }, image{ alt, asset->{ _id, url }, hotspot, crop } }
+        documents[]{ _key, title, "file": file.asset->{ url, originalFilename, size }, image{ alt, asset->{ _id, url, metadata{ lqip, dimensions{ width, height, aspectRatio } } } } }
       },
       _type == "planDeCom" => {
         title,
