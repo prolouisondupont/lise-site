@@ -143,6 +143,7 @@ GSAP 3.15 installé (hero). Prévu plus tard : ScrollTrigger, Lenis, View Transi
   centrée ; À propos : chapeau sans point, photo des 12 ans, section des stages retirée.
 - [x] **SEO et partage (2026-12-14)** : favicons, manifeste, aperçu des liens (og-ccnt.jpg, Open Graph, Twitter / X), une description
   par page, « Partage du lien » sur les offres ; noindex conservé, pas de sitemap (CLAUDE.md §11).
+  Vérifié en production : X-Robots-Tag, image et icônes en 200, sitemaps en 404, balises og/twitter absolues sur ccnt. Reste à tester l’aperçu sur opengraph.xyz et le Post Inspector de LinkedIn.
 - [x] **À propos, « Ma candidature » (2026-12-14)** : CV et lettre de motivation (aperçu, « Voir » en grand, « Télécharger (PDF) ») ;
   chapeau « Mon lien avec la danse » ; Reels à coins de 8 px, Danser sans son (case « Proposer le son »).
 - [x] **Commentaires de Lise sur le plan (2026-12-09)** : 5 plié · 12 À la rencontre de (Michèle Murray) · 19 Coulisses ·
