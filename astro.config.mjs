@@ -16,7 +16,8 @@ const SANITY_PROJECT_ID = env.PUBLIC_SANITY_PROJECT_ID || 'l6lwv33x';
 const SANITY_DATASET = env.PUBLIC_SANITY_DATASET || 'production';
 
 export default defineConfig({
-  site: env.PUBLIC_SITE_URL || undefined,
+  // Adresse de l'offre par défaut. Chaque page calcule sa canonical sur le sous-domaine de son offre (PageView).
+  site: env.PUBLIC_SITE_URL || 'https://ccnt.liseoudda.com',
 
   // Pages publiques pré-rendues ; les routes /preview/* et /api/* passent en SSR
   // (`export const prerender = false`) sur des fonctions Vercel.

@@ -37,8 +37,8 @@ export const getStaticPaths = (async () => {
   );
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.props as { slug: PageSlug; offre: string };
+const { slug, offre } = Astro.props as { slug: PageSlug; offre: string };
 const { data } = await loadPageView(slug);
 ---
 
-<PageView data={data} slug={slug} />
+<PageView data={data} slug={slug} offre={offre} />

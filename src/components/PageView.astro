@@ -16,6 +16,7 @@ import HeroInner from './sections/HeroInner.astro';
 import HeroPage from './sections/HeroPage.astro';
 import { buildMeta, buildNav } from '../lib/page-view';
 import { sectionTones } from '../lib/sections';
+import { offreOrigin } from '../lib/offres';
 import { PAGES, pagePath, type PageSlug } from '../lib/routes';
 
 interface Props {
@@ -23,9 +24,11 @@ interface Props {
   slug: PageSlug;
   preview?: boolean;
   draftMode?: boolean;
+  /** Offre (sous-domaine) de la page publique : sert à l'adresse canonique. */
+  offre?: string;
 }
 
-const { data, slug, preview = false, draftMode = false } = Astro.props;
+const { data, slug, preview = false, draftMode = false, offre } = Astro.props;
 const meta = buildMeta(data, slug);
 const isHome = slug === 'accueil';
 const links = buildNav(data, slug, preview);
@@ -60,9 +63,11 @@ const lastTone = sections.length ? sectionTones(sections.at(-1)!).end : 'creme';
 const contact = data.settings?.contact;
 const heading = data.page?.title || PAGES.find((page) => page.slug === slug)?.title;
 const animate = !draftMode;
+// Chaque page a pour canonical son propre sous-domaine : https://ccnt.liseoudda.com/danser.
+const canonical = !preview && offre ? `${offreOrigin(offre)}${pagePath(slug)}` : undefined;
 ---
 
-<BaseLayout {...meta} nav={nav} noindex={preview} draftMode={draftMode} filmGrain={isHome}>
+<BaseLayout {...meta} nav={nav} canonical={canonical} draftMode={draftMode} filmGrain={isHome}>
   {
     isHome && hasHero && hero ? (
       <main id="contenu" class="page">
