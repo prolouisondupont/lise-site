@@ -244,3 +244,6 @@ export const PAGE_VIEW_QUERY = defineQuery(`{
     seo{ title, description, "image": image.asset->url }
   }
 }`);
+
+/** Offres publiées (une par sous-domaine), la première étant celle par défaut. */
+export const OFFRES_QUERY = defineQuery(`*[_type == "version" && defined(slug.current)] | order(isDefault desc, _createdAt asc){ "slug": slug.current, isDefault }`);

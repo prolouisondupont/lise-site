@@ -4,6 +4,7 @@ import { DocumentIcon } from '@sanity/icons/Document';
 import { ClipboardIcon } from '@sanity/icons/Clipboard';
 import { ImagesIcon } from '@sanity/icons/Images';
 import { DocumentsIcon } from '@sanity/icons/Documents';
+import { EarthGlobeIcon } from '@sanity/icons/EarthGlobe';
 import { PAGES } from '../lib/routes';
 
 export const structure: StructureResolver = (S) =>
@@ -31,6 +32,7 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('post').title('Publications').icon(ImagesIcon),
       S.documentTypeListItem('format').title('Fiches format').icon(ClipboardIcon),
       S.divider(),
+      S.documentTypeListItem('version').title('Offres (sous-domaines)').icon(EarthGlobeIcon),
       S.listItem()
         .title('Réglages du site')
         .id('settings')
